@@ -3,6 +3,7 @@ import type {
   BilingualText,
   DreamEntry,
   DreamSymbol,
+  Lang,
   MindfulPractice,
   SymbolicSynthesis,
 } from '../types';
@@ -75,35 +76,35 @@ const SYMBOL_TRIGGERS: Record<string, string[]> = {
   sym_058: ['bãi cát', 'bờ cát', 'cát trắng', 'bãi biển', 'cát', 'beach', 'sand', 'sandy', 'dunes', 'shore'],
   // 8 core psychological dream symbols
   sym_059: [
-    'rụng răng', 'răng lung lay', 'răng rụng', 'gãy răng', 'mất răng', 'sâu răng', 'răng',
+    'rụng răng', 'răng lung lay', 'răng rụng', 'gãy răng', 'mất răng', 'sâu răng', 'nhổ răng', 'vỡ răng', 'răng',
     'losing teeth', 'lost tooth', 'loose tooth', 'falling teeth', 'teeth falling out', 'broken tooth', 'tooth', 'teeth',
   ],
   sym_060: [
-    'bị rượt đuổi', 'rượt đuổi', 'bị đuổi', 'đuổi theo', 'chạy trốn', 'trốn chạy', 'chạy thoát', 'truy đuổi',
-    'being chased', 'chased', 'chasing', 'running away', 'flee', 'fleeing', 'pursued', 'escape', 'escaped',
+    'bị rượt đuổi', 'rượt đuổi', 'bị đuổi', 'đuổi theo', 'đuổi bắt', 'chạy trốn', 'trốn chạy', 'chạy thoát', 'truy đuổi', 'chạy mãi',
+    'being chased', 'chased', 'chasing', 'running away', 'run away', 'flee', 'fleeing', 'pursued', 'escape', 'escaped',
   ],
   sym_061: [
-    'con rắn', 'loài rắn', 'rắn', 'rắn cắn', 'rắn lột xác', 'mãng xà',
+    'con rắn', 'loài rắn', 'rắn', 'rắn cắn', 'rắn bò', 'rắn lột xác', 'mãng xà', 'rắn hổ mang',
     'snake', 'snakes', 'serpent', 'cobra', 'viper', 'python', 'shedding skin',
   ],
   sym_062: [
-    'người thân', 'người cũ', 'bạn cũ', 'người yêu cũ', 'ny cũ', 'cha mẹ', 'bố mẹ', 'mẹ', 'bố', 'ba', 'ông bà', 'gia đình', 'gặp lại', 'người đã mất',
+    'người thân', 'người cũ', 'bạn cũ', 'người yêu cũ', 'ny cũ', 'cha mẹ', 'bố mẹ', 'mẹ', 'bố', 'ba', 'ông bà', 'gia đình', 'gặp lại', 'người đã mất', 'người thương',
     'loved one', 'loved ones', 'ex', 'former partner', 'past figure', 'mother', 'mom', 'father', 'dad', 'parents', 'grandma', 'grandpa', 'family', 'reunion', 'old friend',
   ],
   sym_063: [
-    'thi cử', 'quên bài', 'đi thi', 'phòng thi', 'bài thi', 'kiểm tra', 'thi trượt', 'trễ giờ thi', 'trường học', 'lớp học', 'học sinh',
+    'thi cử', 'quên bài', 'đi thi', 'phòng thi', 'bài thi', 'kiểm tra', 'thi trượt', 'trễ giờ thi', 'không làm được bài', 'trường học', 'lớp học', 'học sinh',
     'exam', 'exams', 'test', 'tests', 'quiz', 'unprepared', 'forgot answers', 'classroom', 'school', 'late for exam', 'failing exam',
   ],
   sym_064: [
-    'nước dâng', 'lũ lụt', 'ngập lụt', 'nước lũ', 'ngập nước', 'sóng thần', 'tràn bờ', 'vỡ đê', 'lụt',
+    'nước dâng', 'lũ lụt', 'ngập lụt', 'nước lũ', 'ngập nước', 'nước ngập', 'sóng thần', 'tràn bờ', 'vỡ đê', 'lụt',
     'flood', 'flooding', 'flooded', 'rising water', 'tsunami', 'tidal wave', 'overflow', 'submerged', 'high tide',
   ],
   sym_065: [
-    'tiền bạc', 'tiền', 'mất tiền', 'mất ví', 'đánh mất', 'mất đồ', 'rơi ví', 'mất điện thoại', 'ví tiền', 'tài sản',
+    'tiền bạc', 'tiền', 'mất tiền', 'mất ví', 'đánh mất', 'mất đồ', 'rơi ví', 'mất điện thoại', 'mất chìa khóa', 'ví tiền', 'tài sản',
     'money', 'cash', 'wallet', 'lost wallet', 'losing valuables', 'lost keys', 'lost phone', 'lost bag', 'stolen', 'valuables', 'coins',
   ],
   sym_066: [
-    'trẻ em', 'em bé', 'đứa trẻ', 'đứa bé', 'con nít', 'trẻ nhỏ', 'bé sơ sinh', 'ẵm bé',
+    'trẻ em', 'em bé', 'đứa trẻ', 'đứa bé', 'con nít', 'trẻ nhỏ', 'bé sơ sinh', 'ẵm bé', 'bế em bé', 'tiếng khóc trẻ',
     'child', 'children', 'baby', 'infant', 'newborn', 'toddler', 'kid', 'inner child',
   ],
 };
@@ -424,8 +425,8 @@ export function analyzeDream(input: AnalyzeDreamInput): SymbolicSynthesis {
     };
   } else {
     summaryNote = {
-      vi: `Nội dung chưa trùng khớp trực tiếp với từ khóa có sẵn trong 58 biểu tượng — điều này hoàn toàn tự nhiên vì mỗi giấc mơ đều mang dấu ấn cá nhân riêng. ${moodNote.vi} ${phaseNote.vi} Trong tiết ${input.solarTerm.vi}, bạn có thể bấm “Sửa” để gắn thêm 1–2 biểu tượng gần với cảm giác giấc mơ nhất.`,
-      en: `No direct keyword matched our 58-symbol dictionary yet — completely natural since every dream carries personal texture. ${moodNote.en} ${phaseNote.en} During ${input.solarTerm.en}, feel free to tap Edit and tag 1–2 motifs that best fit the mood of your memory.`,
+      vi: `Nội dung chưa trùng khớp trực tiếp với từ khóa có sẵn trong 58 biểu tượng — điều này hoàn toàn tự nhiên vì mỗi giấc mơ đều mang dấu ấn cá nhân riêng. ${moodNote.vi} ${phaseNote.vi} Trong tiết ${input.solarTerm.vi}, bạn vẫn có thể lưu lại câu chuyện và tự chiêm nghiệm cùng bài tập tĩnh tâm gợi ý bên dưới.`,
+      en: `No direct keyword matched our 58-symbol dictionary yet — completely natural since every dream carries personal texture. ${moodNote.en} ${phaseNote.en} During ${input.solarTerm.en}, you can still save your story and unwind with the suggested gentle practice below.`,
     };
   }
 
@@ -478,4 +479,33 @@ export function getOrComputeSynthesis(entry: DreamEntry): SymbolicSynthesis {
     moonPhaseName: entry.lunarSnapshot.moonPhaseName,
     solarTerm: entry.lunarSnapshot.solarTerm,
   });
+}
+
+/**
+ * Generate a concise suggested dream title based on top detected symbols or date.
+ */
+export function suggestDreamTitle(
+  detectedSymbolIds: string[],
+  solarIso: string,
+  lang: Lang
+): string {
+  const parts = solarIso.split('-');
+  const shortDate = parts.length === 3 ? `${Number(parts[2])}/${Number(parts[1])}` : solarIso;
+
+  const symbols = detectedSymbolIds
+    .slice(0, 2)
+    .map((id) => DREAM_SYMBOLS.find((s) => s.id === id))
+    .filter((s): s is DreamSymbol => Boolean(s));
+
+  if (symbols.length === 0) {
+    return lang === 'vi' ? `Giấc mơ đêm ${shortDate}` : `Dream · ${shortDate}`;
+  }
+
+  const label = (sym: DreamSymbol) => sym.name[lang].split('/')[0].trim();
+  if (symbols.length === 1) {
+    return lang === 'vi' ? `Giấc mơ về ${label(symbols[0])}` : `Dream of ${label(symbols[0])}`;
+  }
+  return lang === 'vi'
+    ? `Giấc mơ ${label(symbols[0])} & ${label(symbols[1])}`
+    : `${label(symbols[0])} & ${label(symbols[1])}`;
 }

@@ -29,10 +29,11 @@ export default function App() {
   const [entrySheetOpen, setEntrySheetOpen] = useState(false);
   const [archiveSheetOpen, setArchiveSheetOpen] = useState(false);
   const [selectedEntry, setSelectedEntry] = useState<DreamEntry | null>(null);
-  const [isFreshReflection, setIsFreshReflection] = useState(false);
+  const [draftIsEdit, setDraftIsEdit] = useState(false);
+  const [isDraftReflection, setIsDraftReflection] = useState(false);
   const [editingEntry, setEditingEntry] = useState<DreamEntry | null>(null);
   const [openSymbolId, setOpenSymbolId] = useState<string | null>(null);
-  const [preselectedSymbolIds, setPreselectedSymbolIds] = useState<string[]>([]);
+  const [seedSymbolIds, setSeedSymbolIds] = useState<string[]>([]);
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
@@ -51,19 +52,36 @@ export default function App() {
     }, 2400);
   };
 
-  const handleSaveEntry = (saved: DreamEntry, isEdit: boolean) => {
+  const handleReflectDraft = (draft: DreamEntry, isEdit: boolean) => {
+    setEntrySheetOpen(false);
+    setDraftIsEdit(isEdit);
+    setIsDraftReflection(true);
+    setSelectedEntry(draft);
+  };
+
+  const handleCommitSave = (finalTitle: string) => {
+    if (!selectedEntry) return;
+    const saved: DreamEntry = {
+      ...selectedEntry,
+      title: finalTitle,
+    };
     setEntries((prev) =>
-      isEdit ? prev.map((e) => (e.id === saved.id ? saved : e)) : [saved, ...prev]
+      prev.some((e) => e.id === saved.id)
+        ? prev.map((e) => (e.id === saved.id ? saved : e))
+        : [saved, ...prev]
     );
     setEditingEntry(null);
-    setPreselectedSymbolIds([]);
-    setIsFreshReflection(true);
-    setSelectedEntry(saved);
+    setSeedSymbolIds([]);
+    setIsDraftReflection(false);
+    setDraftIsEdit(false);
+    setSelectedEntry(null);
+    setActiveTab('today');
     showToast(UI_COPY.today.savedToast[lang]);
   };
 
   const handleOpenExistingEntry = (entry: DreamEntry) => {
-    setIsFreshReflection(false);
+    setIsDraftReflection(false);
+    setDraftIsEdit(false);
     setSelectedEntry(entry);
   };
 
@@ -74,14 +92,16 @@ export default function App() {
 
   const handleOpenNewEntry = () => {
     setEditingEntry(null);
-    setPreselectedSymbolIds([]);
+    setSeedSymbolIds([]);
     setEntrySheetOpen(true);
   };
 
   const handleEditEntry = (entry: DreamEntry) => {
     setActiveDateIso(entry.solarIso);
     setEditingEntry(entry);
-    setPreselectedSymbolIds([]);
+    setSeedSymbolIds([]);
+    setSelectedEntry(null);
+    setIsDraftReflection(false);
     setEntrySheetOpen(true);
   };
 
@@ -92,14 +112,14 @@ export default function App() {
 
   const handleJournalWithSymbol = (symbolId: string) => {
     setEditingEntry(null);
-    setPreselectedSymbolIds([symbolId]);
+    setSeedSymbolIds([symbolId]);
     setEntrySheetOpen(true);
   };
 
   const handleWriteForDate = (iso: string) => {
     setActiveDateIso(iso);
     setEditingEntry(null);
-    setPreselectedSymbolIds([]);
+    setSeedSymbolIds([]);
     setEntrySheetOpen(true);
   };
 
@@ -256,13 +276,13 @@ export default function App() {
           lang={lang}
           activeDateIso={activeDateIso}
           editingEntry={editingEntry}
-          preselectedSymbolIds={preselectedSymbolIds}
+          seedSymbolIds={seedSymbolIds}
           onClose={() => {
             setEntrySheetOpen(false);
             setEditingEntry(null);
-            setPreselectedSymbolIds([]);
+            setSeedSymbolIds([]);
           }}
-          onSave={handleSaveEntry}
+          onReflect={handleReflectDraft}
         />
 
         <JournalArchiveSheet
@@ -278,14 +298,13 @@ export default function App() {
         <DreamDetailSheet
           entry={selectedEntry}
           lang={lang}
-          isFreshReflection={isFreshReflection}
+          isDraft={isDraftReflection}
           onClose={() => {
             setSelectedEntry(null);
-            setIsFreshReflection(false);
+            setIsDraftReflection(false);
+            setDraftIsEdit(false);
           }}
-          onConfirmSave={() => {
-            showToast(UI_COPY.today.savedNoticeBadge[lang]);
-          }}
+          onCommitSave={handleCommitSave}
           onEdit={handleEditEntry}
           onDelete={handleDeleteEntry}
           onOpenSymbol={handleOpenSymbol}

@@ -17,16 +17,16 @@ import {
 import {DREAM_SYMBOLS} from '../data/symbols';
 import {MOODS, UI_COPY, formatSolarHeaderDate} from '../lib/i18n';
 import {formatLunarShort, parseSolarIso} from '../lib/lunar';
-import {getOrComputeSynthesis} from '../lib/reflection';
+import {getOrComputeSynthesis, suggestDreamTitle} from '../lib/reflection';
 import type {DreamEntry, Lang} from '../types';
 import {MoodGlyph, MoonPhaseIcon} from './LunarIcons';
 
 interface DreamDetailSheetProps {
   entry: DreamEntry | null;
   lang: Lang;
-  isFreshReflection?: boolean;
+  isDraft?: boolean;
   onClose: () => void;
-  onConfirmSave?: () => void;
+  onCommitSave?: (finalTitle: string) => void;
   onEdit: (entry: DreamEntry) => void;
   onDelete: (id: string) => void;
   onOpenSymbol: (symbolId: string) => void;
@@ -41,14 +41,17 @@ function formatTimer(seconds: number): string {
 export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
   entry,
   lang,
-  isFreshReflection = false,
+  isDraft = false,
   onClose,
-  onConfirmSave,
+  onCommitSave,
   onEdit,
   onDelete,
   onOpenSymbol,
 }) => {
   const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [namingOpen, setNamingOpen] = useState(false);
+  const [draftTitle, setDraftTitle] = useState('');
+
   const synthesis = useMemo(() => (entry ? getOrComputeSynthesis(entry) : null), [entry]);
 
   const practiceDuration = synthesis?.mindfulPractice?.durationSeconds ?? 120;
@@ -59,7 +62,8 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
     setRemaining(practiceDuration);
     setTimerRunning(false);
     setConfirmingDelete(false);
-  }, [entry?.id, practiceDuration]);
+    setNamingOpen(false);
+  }, [entry?.id, entry?.content, practiceDuration]);
 
   useEffect(() => {
     if (!timerRunning) return;
@@ -89,12 +93,30 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
 
   const autoSet = new Set(synthesis.autoMatchedIds);
   const practice = synthesis.mindfulPractice;
-  const timerProgress = Math.min(100, Math.max(0, ((practiceDuration - remaining) / practiceDuration) * 100));
+  const timerProgress = Math.min(
+    100,
+    Math.max(0, ((practiceDuration - remaining) / practiceDuration) * 100)
+  );
+  const suggestedTitle = suggestDreamTitle(synthesis.detectedSymbolIds, entry.solarIso, lang);
 
   const handleClose = () => {
     setConfirmingDelete(false);
+    setNamingOpen(false);
     setTimerRunning(false);
     onClose();
+  };
+
+  const handleOpenNaming = () => {
+    setDraftTitle(entry.title?.trim() || suggestedTitle);
+    setNamingOpen(true);
+  };
+
+  const handleSubmitName = (e: React.FormEvent) => {
+    e.preventDefault();
+    const finalTitle = draftTitle.trim() || suggestedTitle;
+    setNamingOpen(false);
+    setTimerRunning(false);
+    onCommitSave?.(finalTitle);
   };
 
   return (
@@ -104,7 +126,7 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
       aria-modal="true"
       aria-labelledby="dream-detail-title"
       onClick={(e) => {
-        if (e.target === e.currentTarget) handleClose();
+        if (e.target === e.currentTarget && !namingOpen) handleClose();
       }}
     >
       <div className="animate-sheet-up flex max-h-[92dvh] w-full max-w-md flex-col rounded-t-[28px] border border-white/10 bg-[#0D121D]/95 shadow-[0_-20px_60px_rgba(0,0,0,0.72)] backdrop-blur-xl">
@@ -140,7 +162,7 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
         <div className="calm-scroll flex-1 overflow-y-auto px-5 py-5 space-y-5">
           {/* Original Dream Entry Card */}
           <div className="space-y-2.5">
-            <div className="flex items-start justify-between gap-2">
+            {!isDraft && entry.title && (
               <h2
                 id="dream-detail-title"
                 className="font-editorial text-2xl font-medium leading-snug text-[#F8FAFC]"
@@ -148,8 +170,16 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
               >
                 {entry.title}
               </h2>
-            </div>
-            <p className="whitespace-pre-wrap text-[14px] leading-[1.7] text-slate-200/95">
+            )}
+            {isDraft && (
+              <h2
+                id="dream-detail-title"
+                className="font-editorial text-xl font-medium text-[#FDE68A]"
+              >
+                {UI_COPY.today.synthesisHeading[lang]}
+              </h2>
+            )}
+            <p className="whitespace-pre-wrap rounded-2xl border border-white/[0.07] bg-white/[0.03] px-4 py-3 text-[13.5px] leading-[1.7] text-slate-200/95">
               {entry.content}
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs text-slate-300">
@@ -157,23 +187,19 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
                 <MoodGlyph value={entry.mood} size={14} />
                 <span>{moodObj[lang]}</span>
               </span>
-              {isFreshReflection && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/25 bg-emerald-400/[0.08] px-2.5 py-1 text-[11px] text-emerald-200">
-                  <Check className="h-3 w-3" strokeWidth={2} />
-                  <span>{UI_COPY.today.savedNoticeBadge[lang]}</span>
-                </span>
-              )}
             </div>
           </div>
 
-          {/* Report Title Divider */}
-          <div className="flex items-center gap-3 pt-1">
-            <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[#EAB308]/35" />
-            <span className="font-editorial text-[16px] font-medium text-[#FDE68A] text-center">
-              {UI_COPY.today.synthesisHeading[lang]}
-            </span>
-            <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[#EAB308]/35" />
-          </div>
+          {/* Report Title Divider (for saved view) */}
+          {!isDraft && (
+            <div className="flex items-center gap-3 pt-1">
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[#EAB308]/35" />
+              <span className="font-editorial text-[16px] font-medium text-[#FDE68A] text-center">
+                {UI_COPY.today.synthesisHeading[lang]}
+              </span>
+              <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[#EAB308]/35" />
+            </div>
+          )}
 
           {/* PART A: Context & Natural Rhythm Overview */}
           <section
@@ -208,10 +234,7 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
           </section>
 
           {/* PART B: Deep 4-Aspect Analysis per Symbol */}
-          <section
-            aria-label={UI_COPY.today.partBTitle[lang]}
-            className="space-y-3"
-          >
+          <section aria-label={UI_COPY.today.partBTitle[lang]} className="space-y-3">
             <h3 className="px-0.5 text-[11.5px] font-semibold tracking-wide text-[#FDE68A]">
               {UI_COPY.today.partBTitle[lang]}
             </h3>
@@ -311,7 +334,10 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
                                 className={`mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl ${aspect.bgClass}`}
                                 aria-hidden="true"
                               >
-                                <Icon className={`h-3.5 w-3.5 ${aspect.iconClass}`} strokeWidth={1.8} />
+                                <Icon
+                                  className={`h-3.5 w-3.5 ${aspect.iconClass}`}
+                                  strokeWidth={1.8}
+                                />
                               </span>
                               <div className="min-w-0 flex-1">
                                 <p className="text-[11.5px] font-semibold text-slate-100">
@@ -338,25 +364,23 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
             )}
           </section>
 
-          {/* PART C: Suggested 2-Minute Mindful Practice */}
+          {/* PART C: Suggested 2-Minute Practice */}
           {practice && (
             <section
               aria-label={UI_COPY.today.partCTitle[lang]}
               className="space-y-3 rounded-[22px] border border-[#EAB308]/25 bg-[#EAB308]/[0.055] p-4"
             >
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <p className="text-[11px] font-semibold tracking-wide text-[#FDE68A]">
-                    {UI_COPY.today.partCTitle[lang]}
-                  </p>
-                  <h4 className="mt-1 flex items-center gap-2 font-editorial text-[19px] font-medium text-[#F8FAFC]">
-                    <Wind className="h-4 w-4 shrink-0 text-[#EAB308]" strokeWidth={1.7} />
-                    <span>{practice.title[lang]}</span>
-                  </h4>
-                  <p className="mt-0.5 text-[12px] leading-relaxed text-slate-300">
-                    {practice.subtitle[lang]}
-                  </p>
-                </div>
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold tracking-wide text-[#FDE68A]">
+                  {UI_COPY.today.partCTitle[lang]}
+                </p>
+                <h4 className="mt-1 flex items-center gap-2 font-editorial text-[19px] font-medium text-[#F8FAFC]">
+                  <Wind className="h-4 w-4 shrink-0 text-[#EAB308]" strokeWidth={1.7} />
+                  <span>{practice.title[lang]}</span>
+                </h4>
+                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-300">
+                  {practice.subtitle[lang]}
+                </p>
               </div>
 
               {/* Interactive Gentle 2-Minute Timer */}
@@ -426,7 +450,10 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
 
               <ol className="space-y-2 pt-0.5">
                 {practice.steps.map((step, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-[12.5px] leading-relaxed text-slate-200">
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5 text-[12.5px] leading-relaxed text-slate-200"
+                  >
                     <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#EAB308]/35 bg-[#EAB308]/10 text-[10px] font-semibold text-[#FDE68A] tabular-nums">
                       {idx + 1}
                     </span>
@@ -442,35 +469,26 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
             {synthesis.disclaimer[lang]}
           </p>
 
-          {/* Bottom spacer so content clears sticky footer comfortably */}
           <div className="h-1" />
         </div>
 
         {/* Sticky Footer Action Bar */}
         <div className="shrink-0 border-t border-white/[0.08] bg-[#0D121D]/95 px-5 py-3 pb-safe backdrop-blur-lg">
           {!confirmingDelete ? (
-            isFreshReflection ? (
+            isDraft ? (
               <div className="flex items-center gap-2.5">
                 <button
                   type="button"
-                  onClick={() => {
-                    handleClose();
-                    onEdit(entry);
-                  }}
-                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-medium text-slate-200 transition-colors hover:bg-white/[0.08] cursor-pointer"
+                  onClick={() => onEdit(entry)}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-medium text-slate-200 transition-colors hover:bg-white/[0.08] cursor-pointer"
                 >
                   <Pencil className="h-3.5 w-3.5" strokeWidth={1.8} />
                   <span>{UI_COPY.today.editBtn[lang]}</span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    if (onConfirmSave) {
-                      onConfirmSave();
-                    }
-                    handleClose();
-                  }}
-                  className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-2xl bg-[#EAB308] px-5 py-2 text-sm font-semibold text-[#090D16] shadow-[0_6px_22px_rgba(234,179,8,0.22)] transition-colors hover:bg-[#FDE68A] cursor-pointer"
+                  onClick={handleOpenNaming}
+                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-2xl bg-[#EAB308] px-5 py-2 text-sm font-semibold text-[#090D16] shadow-[0_6px_22px_rgba(234,179,8,0.24)] transition-colors hover:bg-[#FDE68A] cursor-pointer"
                 >
                   <Check className="h-4 w-4" strokeWidth={2.2} />
                   <span>{UI_COPY.today.saveToJournalBtn[lang]}</span>
@@ -522,6 +540,59 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
           )}
         </div>
       </div>
+
+      {/* Dream Naming Popup Modal (shown strictly when clicking Save to Journal) */}
+      {namingOpen && (
+        <div
+          className="animate-fade-in fixed inset-0 z-[70] flex items-center justify-center bg-black/70 px-5 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="name-dream-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setNamingOpen(false);
+          }}
+        >
+          <form
+            onSubmit={handleSubmitName}
+            className="w-full max-w-sm rounded-[24px] border border-[#EAB308]/25 bg-[#101624] p-5 shadow-[0_24px_70px_rgba(0,0,0,0.8)]"
+          >
+            <h3
+              id="name-dream-modal-title"
+              className="font-editorial text-xl font-medium text-[#F8FAFC]"
+            >
+              {UI_COPY.today.nameDreamTitle[lang]}
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-slate-400">
+              {UI_COPY.today.nameDreamHint[lang]}
+            </p>
+
+            <input
+              type="text"
+              autoFocus
+              value={draftTitle}
+              onChange={(e) => setDraftTitle(e.target.value)}
+              placeholder={suggestedTitle}
+              className="mt-4 min-h-[48px] w-full rounded-2xl border border-white/15 bg-white/[0.05] px-4 py-2.5 text-sm text-[#F8FAFC] placeholder:text-slate-500 focus:border-[#EAB308]/70 focus:outline-none"
+            />
+
+            <div className="mt-4 flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setNamingOpen(false)}
+                className="min-h-[44px] rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-medium text-slate-200 hover:bg-white/[0.08] cursor-pointer"
+              >
+                {UI_COPY.today.cancelBtn[lang]}
+              </button>
+              <button
+                type="submit"
+                className="min-h-[44px] flex-1 rounded-2xl bg-[#EAB308] px-4 py-2 text-sm font-semibold text-[#090D16] shadow-[0_6px_18px_rgba(234,179,8,0.24)] hover:bg-[#FDE68A] cursor-pointer"
+              >
+                {UI_COPY.today.confirmSaveBtn[lang]}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 };
