@@ -1,0 +1,6 @@
+{
+  "name": "Lunar Dream & Mindful Journal",
+  "description": "Sổ Tay Giấc Mơ & Nhịp Âm Lịch — Offline bilingual dream journal with exact Vietnamese Lunar Calendar (UTC+7), 8 moon phases, solar terms, and 50 mindful psychological symbols.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

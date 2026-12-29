@@ -1,0 +1,210 @@
+import type {Lang, SymbolCategory} from '../types';
+
+export const UI_COPY = {
+  appName: {
+    vi: 'Sổ Tay Giấc Mơ',
+    en: 'Lunar Dream',
+  },
+  appFullName: {
+    vi: 'Sổ Tay Giấc Mơ & Nhịp Âm Lịch',
+    en: 'Lunar Dream & Mindful Journal',
+  },
+  tabs: {
+    today: {vi: 'Hôm nay', en: 'Today'},
+    symbols: {vi: 'Từ điển', en: 'Symbols'},
+    calendar: {vi: 'Lịch Âm', en: 'Calendar'},
+  },
+  today: {
+    lunarLabel: {vi: 'Âm lịch', en: 'Lunar Date'},
+    yearLabel: {vi: 'Năm', en: 'Year'},
+    monthLabel: {vi: 'Tháng', en: 'Month'},
+    dayLabel: {vi: 'Ngày', en: 'Day'},
+    solarTermLabel: {vi: 'Tiết khí', en: 'Solar Term'},
+    illuminationLabel: {vi: 'Độ sáng', en: 'Illumination'},
+    lunarAgeLabel: {vi: 'Tuổi trăng', en: 'Moon Age'},
+    daysUnit: {vi: 'ngày', en: 'days'},
+    quickEntryTitle: {vi: 'Ghi nhanh giấc mơ', en: 'Quick Dream Entry'},
+    editingDatePrefix: {vi: 'Ngày ghi', en: 'Entry date'},
+    resetToToday: {vi: 'Về hôm nay', en: 'Back to today'},
+    titlePlaceholder: {
+      vi: 'Tên giấc mơ ngắn gọn (vd: Bơi qua biển lặng dưới ánh trăng)',
+      en: 'Brief dream title (e.g., Swimming across a calm moonlit sea)',
+    },
+    contentPlaceholder: {
+      vi: 'Hãy ghi lại những hình ảnh, âm thanh, cảm xúc và chi tiết bạn còn nhớ…',
+      en: 'Describe the imagery, sounds, feelings, and details you still remember…',
+    },
+    moodLabel: {vi: 'Cảm xúc khi thức giấc', en: 'Waking Feeling'},
+    symbolsLabel: {vi: 'Biểu tượng xuất hiện', en: 'Symbols Present'},
+    symbolsToggleShow: {vi: 'Chọn biểu tượng', en: 'Choose symbols'},
+    symbolsToggleHide: {vi: 'Thu gọn biểu tượng', en: 'Hide symbols'},
+    saveBtn: {vi: 'Lưu giấc mơ', en: 'Save Dream'},
+    updateBtn: {vi: 'Cập nhật giấc mơ', en: 'Update Dream'},
+    cancelEditBtn: {vi: 'Hủy chỉnh sửa', en: 'Cancel Edit'},
+    savedToast: {vi: 'Đã lưu vào nhật ký cục bộ.', en: 'Saved locally to your journal.'},
+    deletedToast: {vi: 'Đã xóa bản ghi.', en: 'Entry removed.'},
+    importedToast: {vi: 'Đã nhập dữ liệu nhật ký.', en: 'Journal backup imported.'},
+    validationError: {
+      vi: 'Vui lòng nhập tiêu đề hoặc nội dung giấc mơ.',
+      en: 'Please enter a dream title or description.',
+    },
+    recentTitle: {vi: 'Nhật ký giấc mơ đã lưu', en: 'Saved Dream Entries'},
+    emptyTitle: {vi: 'Chưa có giấc mơ nào được lưu', en: 'No dreams recorded yet'},
+    emptyDesc: {
+      vi: 'Mọi ghi chép đều được lưu riêng tư trên thiết bị này cùng dữ liệu Âm lịch và pha Trăng.',
+      en: 'Every entry stays private on this device, automatically paired with lunar and moon data.',
+    },
+    exportJsonBtn: {vi: 'Xuất JSON', en: 'Export JSON'},
+    importJsonBtn: {vi: 'Nhập JSON', en: 'Import JSON'},
+    downloadHtmlBtn: {vi: 'Tải file HTML', en: 'Offline HTML'},
+    backupHeading: {vi: 'Sao lưu & ngoại tuyến', en: 'Backup & Offline Copy'},
+    deleteBtn: {vi: 'Xóa', en: 'Delete'},
+    confirmDeleteBtn: {vi: 'Xác nhận xóa', en: 'Confirm delete'},
+    cancelBtn: {vi: 'Hủy', en: 'Cancel'},
+    editBtn: {vi: 'Sửa', en: 'Edit'},
+    closeBtn: {vi: 'Đóng', en: 'Close'},
+    entriesCount: {vi: 'bản ghi', en: 'entries'},
+    entrySingle: {vi: 'bản ghi', en: 'entry'},
+  },
+  symbols: {
+    heading: {vi: 'Từ điển Biểu tượng Tâm lý', en: 'Mindful Symbol Dictionary'},
+    subtitle: {
+      vi: '50 hình ảnh phổ biến được tiếp cận theo hướng chánh niệm và tâm lý học tự chiêm nghiệm.',
+      en: '50 common dream motifs viewed through mindfulness and reflective psychology — never superstition.',
+    },
+    searchPlaceholder: {
+      vi: 'Tìm biểu tượng (vd: nước, bay, rừng, key, moon…)',
+      en: 'Search symbols (e.g., water, flying, forest, gương…)',
+    },
+    allCategories: {vi: 'Tất cả', en: 'All'},
+    insightLabel: {vi: 'Góc nhìn tâm lý', en: 'Psychological Insight'},
+    promptLabel: {vi: 'Câu hỏi tự chiêm nghiệm', en: 'Reflection Prompt'},
+    journalWithSymbolBtn: {
+      vi: 'Ghi giấc mơ với biểu tượng này',
+      en: 'Log a dream with this symbol',
+    },
+    noResults: {
+      vi: 'Không tìm thấy biểu tượng phù hợp. Thử từ khóa ngắn hơn.',
+      en: 'No matching symbols found. Try a shorter keyword.',
+    },
+  },
+  calendar: {
+    heading: {vi: 'Lịch Âm Dương & Giấc Mơ', en: 'Lunar & Dream Calendar'},
+    todayBtn: {vi: 'Hôm nay', en: 'Today'},
+    weekdays: {
+      vi: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
+      en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    },
+    legendDream: {vi: 'Có giấc mơ đã ghi', en: 'Has dream entry'},
+    legendLunarFirst: {vi: 'Mùng 1 ÂL', en: 'New Moon day'},
+    legendFullMoon: {vi: 'Rằm (15 ÂL)', en: 'Full Moon (15th)'},
+    selectedDayDreams: {vi: 'Giấc mơ trong ngày', en: 'Dreams on this date'},
+    noDreamsDay: {
+      vi: 'Chưa có giấc mơ nào trong ngày này.',
+      en: 'No dream entries logged for this date.',
+    },
+    addDreamDayBtn: {vi: 'Ghi giấc mơ cho ngày này', en: 'Write dream for this date'},
+    prevMonth: {vi: 'Tháng trước', en: 'Previous month'},
+    nextMonth: {vi: 'Tháng sau', en: 'Next month'},
+    monthEntriesSuffix: {vi: 'giấc mơ tháng này', en: 'dreams this month'},
+  },
+  install: {
+    button: {vi: 'Cài ứng dụng', en: 'Install App'},
+    iosButton: {vi: 'Cài trên iOS', en: 'Install on iOS'},
+    iosTitle: {vi: 'Cài đặt trên iPhone / iPad', en: 'Install on iPhone / iPad'},
+    iosStep1: {
+      vi: '1. Nhấn nút Chia sẻ (biểu tượng mũi tên lên) trên thanh Safari.',
+      en: '1. Tap the Share button in Safari’s toolbar.',
+    },
+    iosStep2: {
+      vi: '2. Cuộn xuống và chọn “Thêm vào Màn hình chính”.',
+      en: '2. Scroll down and tap “Add to Home Screen”.',
+    },
+  },
+  offline: {
+    banner: {
+      vi: 'Chế độ ngoại tuyến — Dữ liệu vẫn được lưu đầy đủ trên máy.',
+      en: 'Offline mode — All data remains saved locally on this device.',
+    },
+  },
+};
+
+export const MOODS: Array<{value: 1 | 2 | 3 | 4 | 5; vi: string; en: string}> = [
+  {value: 1, vi: 'Nặng nề', en: 'Heavy'},
+  {value: 2, vi: 'Bất an', en: 'Uneasy'},
+  {value: 3, vi: 'Bình lặng', en: 'Calm'},
+  {value: 4, vi: 'Nhẹ nhàng', en: 'Peaceful'},
+  {value: 5, vi: 'Rạng rỡ', en: 'Radiant'},
+];
+
+export const CATEGORY_LABELS: Record<SymbolCategory, {vi: string; en: string}> = {
+  nature: {vi: 'Thiên nhiên', en: 'Nature'},
+  elements: {vi: 'Nguyên tố', en: 'Elements'},
+  celestial: {vi: 'Bầu trời', en: 'Celestial'},
+  architecture: {vi: 'Không gian', en: 'Spaces'},
+  objects: {vi: 'Vật phẩm', en: 'Objects'},
+  sensations: {vi: 'Cảm giác', en: 'Sensations'},
+};
+
+const SOLAR_MONTHS_EN = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+const WEEKDAYS_LONG_VI = [
+  'Chủ nhật',
+  'Thứ hai',
+  'Thứ ba',
+  'Thứ tư',
+  'Thứ năm',
+  'Thứ sáu',
+  'Thứ bảy',
+];
+
+const WEEKDAYS_LONG_EN = [
+  'Sunday',
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+];
+
+export function formatSolarHeaderDate(year: number, month: number, day: number, lang: Lang): string {
+  const dt = new Date(year, month - 1, day);
+  const wd = dt.getDay();
+  if (lang === 'vi') {
+    return `${WEEKDAYS_LONG_VI[wd]}, ${day} tháng ${month}, ${year}`;
+  }
+  return `${WEEKDAYS_LONG_EN[wd]}, ${SOLAR_MONTHS_EN[month - 1]} ${day}, ${year}`;
+}
+
+export function formatMonthTitle(year: number, month: number, lang: Lang): string {
+  if (lang === 'vi') {
+    return `Tháng ${month}, ${year}`;
+  }
+  return `${SOLAR_MONTHS_EN[month - 1]} ${year}`;
+}
+
+/**
+ * Strip Vietnamese diacritics for forgiving client-side keyword search.
+ */
+export function normalizeText(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .trim();
+}

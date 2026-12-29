@@ -1,0 +1,1659 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0F172A" />
+<title>Lunar Dream &amp; Mindful Journal — Sổ Tay Giấc Mơ &amp; Nhịp Âm Lịch</title>
+<style>
+  :root {
+    --bg: #0F172A;
+    --surface: #151F35;
+    --surface-2: #1B2741;
+    --border: rgba(148, 163, 184, 0.16);
+    --gold: #FBBF24;
+    --gold-soft: #FDE68A;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --danger: #FB7185;
+    --sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --serif: Georgia, 'Times New Roman', serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100svh; color-scheme: dark; }
+  body {
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(251,191,36,0.08), transparent 65%),
+      radial-gradient(ellipse 60% 40% at 85% 95%, rgba(56,189,248,0.04), transparent 60%);
+    background-attachment: fixed;
+    padding-bottom: 84px;
+  }
+  button, input, textarea { font-family: inherit; color: inherit; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .header {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(15,23,42,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1080px; margin: 0 auto; height: 54px; padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { font-family: var(--serif); font-size: 18px; font-weight: 500; background: none; border: none; padding: 0; cursor: pointer; white-space: nowrap; }
+  .lang-btn {
+    min-height: 36px; padding: 4px 10px; border-radius: 8px;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .lang-active { color: var(--gold); }
+  .lang-muted { color: #64748B; }
+  .desktop-nav { display: none; gap: 24px; }
+  .desktop-nav button {
+    background: none; border: none; font-size: 14px; font-weight: 500;
+    color: var(--muted); cursor: pointer; padding: 6px 0; position: relative;
+  }
+  .desktop-nav button.active { color: var(--gold); }
+  .desktop-nav button.active::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -13px; height: 2px; background: var(--gold);
+  }
+  main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 24px; }
+  .grid-today, .grid-cal { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 22px; padding: 20px;
+  }
+  .stack { display: flex; flex-direction: column; gap: 18px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+  .gold { color: var(--gold); }
+  .gold-soft { color: var(--gold-soft); }
+  .serif { font-family: var(--serif); }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  .hero-body { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+  .hero-title { font-family: var(--serif); font-size: 24px; font-weight: 500; margin: 4px 0 0; line-height: 1.25; }
+  .hero-guidance { font-size: 13.5px; color: #CBD5E1; line-height: 1.55; margin: 8px 0 0; }
+  .meta-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    border-top: 1px solid var(--border); margin-top: 18px; padding-top: 16px;
+  }
+  .meta-label { font-size: 11px; color: var(--muted); margin: 0; }
+  .meta-val { font-size: 13.5px; font-weight: 500; margin: 2px 0 0; }
+  h2.section-title { font-family: var(--serif); font-size: 20px; font-weight: 500; margin: 0; }
+  input[type='text'], input[type='search'], textarea {
+    width: 100%; background: rgba(15,23,42,0.85); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 14px; font-size: 15px; color: var(--text);
+  }
+  textarea { resize: vertical; min-height: 104px; line-height: 1.6; }
+  input::placeholder, textarea::placeholder { color: #64748B; }
+  .mood-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+  .mood-btn {
+    min-height: 58px; border-radius: 12px; border: 1px solid var(--border);
+    background: rgba(15,23,42,0.6); color: #CBD5E1; font-size: 11px; font-weight: 500;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
+    padding: 6px 2px;
+  }
+  .mood-btn.active { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+  .tag-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+  .tag-btn {
+    min-height: 34px; border-radius: 8px; border: 1px solid var(--border);
+    background: rgba(15,23,42,0.6); color: #CBD5E1; font-size: 12px; font-weight: 500;
+    padding: 5px 11px; cursor: pointer;
+  }
+  .tag-btn.active { border-color: var(--gold); background: rgba(251,191,36,0.16); color: var(--gold-soft); }
+  .link-btn { background: none; border: none; color: var(--gold-soft); font-size: 12px; font-weight: 500; cursor: pointer; padding: 4px 0; }
+  .btn-primary {
+    min-height: 46px; border: none; border-radius: 12px; background: var(--gold); color: var(--bg);
+    font-size: 14px; font-weight: 600; padding: 10px 22px; cursor: pointer;
+  }
+  .btn-secondary {
+    min-height: 42px; border: 1px solid var(--border); border-radius: 12px; background: rgba(15,23,42,0.75);
+    color: #E2E8F0; font-size: 12.5px; font-weight: 500; padding: 8px 14px; cursor: pointer;
+  }
+  .btn-danger {
+    min-height: 42px; border: 1px solid rgba(251,113,133,0.35); border-radius: 12px; background: transparent;
+    color: #FDA4AF; font-size: 13px; font-weight: 500; padding: 8px 14px; cursor: pointer;
+  }
+  .entry-list { list-style: none; margin: 12px 0 0; padding: 0; }
+  .entry-item { border-top: 1px solid var(--border); }
+  .entry-item:first-child { border-top: none; }
+  .entry-btn {
+    width: 100%; background: none; border: none; padding: 14px 4px; text-align: left;
+    display: flex; gap: 12px; align-items: flex-start; cursor: pointer;
+  }
+  .entry-title { font-family: var(--serif); font-size: 16px; font-weight: 500; margin: 0; color: var(--text); }
+  .entry-meta { font-size: 12px; color: var(--muted); margin: 3px 0 0; }
+  .entry-snippet { font-size: 13px; color: #CBD5E1; margin: 6px 0 0; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .sym-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
+  .sym-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 18px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 6px;
+  }
+  .sym-card:hover { border-color: rgba(251,191,36,0.45); background: var(--surface-2); }
+  .cat-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .cat-btn {
+    min-height: 36px; border: none; border-radius: 8px; padding: 6px 12px;
+    background: var(--surface); color: #CBD5E1; font-size: 12px; font-weight: 500; cursor: pointer;
+  }
+  .cat-btn.active { background: var(--gold); color: var(--bg); }
+  .cal-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cal-nav { display: flex; gap: 6px; align-items: center; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 12px; }
+  .cal-wd { text-align: center; font-size: 11px; color: var(--muted); padding: 6px 0; font-weight: 500; }
+  .cal-cell {
+    min-height: 58px; border-radius: 12px; border: 1px solid var(--border);
+    background: rgba(15,23,42,0.45); padding: 7px; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: space-between; text-align: left;
+  }
+  .cal-cell.out { border-color: transparent; background: transparent; color: #475569; }
+  .cal-cell.today { border-color: rgba(251,191,36,0.5); }
+  .cal-cell.sel { border-color: var(--gold); background: rgba(251,191,36,0.16); }
+  .cal-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); display: inline-block; }
+  .cal-lunar { font-size: 10px; color: var(--muted); align-self: flex-end; }
+  .cal-lunar.m1 { color: var(--gold); font-weight: 600; }
+  .cal-lunar.r15 { color: var(--gold-soft); font-weight: 500; }
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    background: rgba(15,23,42,0.95); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .bottom-nav-grid { display: grid; grid-template-columns: repeat(3, 1fr); height: 62px; }
+  .bottom-nav button {
+    background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 500;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
+  }
+  .bottom-nav button.active { color: var(--gold); }
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 60; background: rgba(2,6,23,0.78);
+    backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center;
+  }
+  .modal {
+    width: 100%; max-width: 540px; max-height: 88svh; overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 24px 24px 0 0; padding: 22px;
+  }
+  .toast {
+    position: fixed; left: 50%; bottom: 78px; transform: translateX(-50%); z-index: 70;
+    background: var(--surface); border: 1px solid rgba(251,191,36,0.4); color: var(--gold-soft);
+    padding: 10px 16px; border-radius: 12px; font-size: 12.5px; font-weight: 500;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+  }
+  @media (min-width: 640px) {
+    .meta-grid { grid-template-columns: repeat(4, 1fr); }
+    .sym-grid { grid-template-columns: repeat(2, 1fr); }
+    .modal-backdrop { align-items: center; padding: 16px; }
+    .modal { border-radius: 20px; }
+  }
+  @media (min-width: 960px) {
+    body { padding-bottom: 32px; }
+    .bottom-nav { display: none; }
+    .desktop-nav { display: flex; }
+    .grid-today { grid-template-columns: 7fr 5fr; align-items: start; gap: 28px; }
+    .grid-cal { grid-template-columns: 7fr 5fr; align-items: start; gap: 28px; }
+    .sym-grid { grid-template-columns: repeat(3, 1fr); }
+    .toast { bottom: 24px; }
+  }
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <button class="brand" id="brandBtn" type="button">Sổ Tay Giấc Mơ</button>
+    <nav class="desktop-nav" id="desktopNav" aria-label="Primary"></nav>
+    <button class="lang-btn" id="langBtn" type="button"><span class="lang-active">VI</span> / <span class="lang-muted">EN</span></button>
+  </div>
+</header>
+<main id="app"></main>
+<nav class="bottom-nav" aria-label="Mobile navigation">
+  <div class="bottom-nav-grid" id="bottomNav"></div>
+</nav>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<input id="importInput" type="file" accept="application/json,.json" style="display:none" />
+
+<script>
+(function() {
+  const TZ = 7.0;
+  const PI = Math.PI;
+  const SYN = 29.530588853;
+  const CAN_VI = ['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'];
+  const CAN_ROM = ['Giap','At','Binh','Dinh','Mau','Ky','Canh','Tan','Nham','Quy'];
+  const CAN_EN = ['Wood+','Wood−','Fire+','Fire−','Earth+','Earth−','Metal+','Metal−','Water+','Water−'];
+  const CHI_VI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
+  const CHI_EN = ['Rat','Ox','Tiger','Cat','Dragon','Snake','Horse','Goat','Monkey','Rooster','Dog','Pig'];
+  const SOLAR_TERMS = [{"vi":"Xuân phân","en":"Spring Equinox"},{"vi":"Thanh minh","en":"Pure Brightness"},{"vi":"Cốc vũ","en":"Grain Rain"},{"vi":"Lập hạ","en":"Start of Summer"},{"vi":"Tiểu mãn","en":"Grain Full"},{"vi":"Mang chủng","en":"Grain in Ear"},{"vi":"Hạ chí","en":"Summer Solstice"},{"vi":"Tiểu thử","en":"Minor Heat"},{"vi":"Đại thử","en":"Major Heat"},{"vi":"Lập thu","en":"Start of Autumn"},{"vi":"Xử thử","en":"End of Heat"},{"vi":"Bạch lộ","en":"White Dew"},{"vi":"Thu phân","en":"Autumn Equinox"},{"vi":"Hàn lộ","en":"Cold Dew"},{"vi":"Sương giáng","en":"Frost’s Descent"},{"vi":"Lập đông","en":"Start of Winter"},{"vi":"Tiểu tuyết","en":"Minor Snow"},{"vi":"Đại tuyết","en":"Major Snow"},{"vi":"Đông chí","en":"Winter Solstice"},{"vi":"Tiểu hàn","en":"Minor Cold"},{"vi":"Đại hàn","en":"Major Cold"},{"vi":"Lập xuân","en":"Start of Spring"},{"vi":"Vũ thủy","en":"Rain Water"},{"vi":"Kinh trập","en":"Awakening of Insects"}];
+  const MOON_PHASES = [{"name":{"vi":"Trăng Non","en":"New Moon"},"guidance":{"vi":"Khoảng lặng để gieo ý định mới và lắng nghe những hạt mầm trong tâm trí.","en":"A quiet pause to set gentle intentions and notice new seeds of thought."}},{"name":{"vi":"Trăng Lưỡi Liềm Đầu Tháng","en":"Waxing Crescent"},"guidance":{"vi":"Năng lượng dần hé mở; hãy ghi nhận những hình ảnh thoáng qua khi vừa thức giấc.","en":"Subtle energy begins to gather; capture fleeting images right after waking."}},{"name":{"vi":"Thượng Huyền","en":"First Quarter"},"guidance":{"vi":"Điểm cân bằng giữa sáng và tối; phù hợp để nhìn lại điều đang thử thách bạn.","en":"A moment of equilibrium between light and shadow; notice emerging tensions."}},{"name":{"vi":"Trăng Khuyết Đầu Tháng","en":"Waxing Gibbous"},"guidance":{"vi":"Tâm trí đang tinh chỉnh và kết nối các mảnh ký ức thành câu chuyện rõ nét.","en":"Your mind refines details and weaves scattered impressions into clearer themes."}},{"name":{"vi":"Trăng Tròn (Rằm)","en":"Full Moon"},"guidance":{"vi":"Ánh sáng rạng tỏ; cảm xúc và giấc mơ thường sống động, sâu sắc hơn bình thường.","en":"Peak luminance; emotions and dream imagery often surface with greater clarity."}},{"name":{"vi":"Trăng Khuyết Cuối Tháng","en":"Waning Gibbous"},"guidance":{"vi":"Thời điểm chiêm nghiệm, chắt lọc bài học và chia sẻ sự biết ơn nhẹ nhàng.","en":"A window to digest insights, reflect gently, and acknowledge what you learned."}},{"name":{"vi":"Hạ Huyền","en":"Last Quarter"},"guidance":{"vi":"Hãy buông bớt những lo âu lặp lại để nhường chỗ cho sự nghỉ ngơi sâu.","en":"Soften recurring worries and release mental weight to invite deeper rest."}},{"name":{"vi":"Trăng Lưỡi Liềm Cuối Tháng","en":"Waning Crescent"},"guidance":{"vi":"Nhịp chậm trước chu kỳ mới; ưu tiên tĩnh lặng, hơi thở chậm và chăm sóc bản thân.","en":"Slow cadence before the cycle resets; favor stillness, calm breath, and recovery."}}];
+  const symbols_db = [
+  {
+    "id": "water",
+    "category": "elements",
+    "title": {
+      "vi": "Nước / Biển",
+      "en": "Water / Sea"
+    },
+    "keywords": {
+      "vi": "nước biển đại dương sóng cảm xúc lặng sâu",
+      "en": "water sea ocean waves emotion calm deep tide"
+    },
+    "psychological_meaning": {
+      "vi": "Trong tâm lý học chiều sâu, mặt nước thường phản ánh trạng thái cảm xúc hiện tại. Biển lặng gợi mở sự cân bằng nội tâm, trong khi sóng lớn cho thấy cảm xúc chưa được gọi tên đang muốn được lắng nghe.",
+      "en": "In depth psychology, water often mirrors your emotional climate. Still water reflects inner composure, while turbulent waves signal unacknowledged feelings seeking gentle attention."
+    },
+    "reflection_prompt": {
+      "vi": "Mặt nước trong giấc mơ mang trạng thái nào — êm ả, sâu thẳm hay cuộn sóng — và cảm xúc nào trong ngày hôm nay tương đồng với nó?",
+      "en": "What was the water’s texture — still, deep, or restless — and which waking emotion feels most like it today?"
+    }
+  },
+  {
+    "id": "flying",
+    "category": "sensations",
+    "title": {
+      "vi": "Bay lượn",
+      "en": "Flying"
+    },
+    "keywords": {
+      "vi": "bay lượn tự do bầu trời lơ lửng vượt qua",
+      "en": "flying soaring freedom sky floating perspective"
+    },
+    "psychological_meaning": {
+      "vi": "Giấc mơ bay thường gắn với nhu cầu mở rộng góc nhìn, cảm giác giải phóng khỏi áp lực hoặc mong muốn vượt lên trên một tình huống đang khiến bạn cảm thấy bó buộc.",
+      "en": "Dreams of flying commonly relate to expanding your perspective, releasing accumulated pressure, or craving autonomy beyond a situation that feels constraining."
+    },
+    "reflection_prompt": {
+      "vi": "Khi ở trên cao, bạn thấy nhẹ nhõm hay lo lắng? Lĩnh vực nào trong cuộc sống đang khiến bạn mong muốn có thêm không gian thở?",
+      "en": "Did flying feel liberating or precarious? Which area of life is inviting more breathing room right now?"
+    }
+  },
+  {
+    "id": "old-house",
+    "category": "architecture",
+    "title": {
+      "vi": "Ngôi nhà cũ",
+      "en": "Old House"
+    },
+    "keywords": {
+      "vi": "ngôi nhà cũ ký ức tuổi thơ căn phòng gốc rễ",
+      "en": "old house home memory childhood rooms identity"
+    },
+    "psychological_meaning": {
+      "vi": "Ngôi nhà thường tượng trưng cho cấu trúc nội tâm và bản sắc cá nhân. Những căn phòng cũ phản ánh ký ức, thói quen hoặc phần tính cách đã đồng hành cùng bạn suốt thời gian dài.",
+      "en": "Houses frequently represent the architecture of the self. Familiar or weathered rooms evoke memories, ingrained habits, and enduring facets of your personal history."
+    },
+    "reflection_prompt": {
+      "vi": "Bạn đã dừng lại ở căn phòng nào trong ngôi nhà đó, và điều gì từ quá khứ đang cần được đón nhận bằng sự bao dung?",
+      "en": "Which room lingered most clearly in memory, and what part of your past could use compassionate acknowledgment?"
+    }
+  },
+  {
+    "id": "forest",
+    "category": "nature",
+    "title": {
+      "vi": "Rừng cây",
+      "en": "Forest"
+    },
+    "keywords": {
+      "vi": "rừng cây xanh lạc lối hoang sơ yên tĩnh khám phá",
+      "en": "forest woods trees wilderness path quiet solitude"
+    },
+    "psychological_meaning": {
+      "vi": "Khu rừng gợi nhắc vùng vô thức màu mỡ nhưng chưa rõ đường đi. Cảm giác thư thái hay lạc lối trong rừng phản ánh mức độ thoải mái của bạn trước sự chưa chắc chắn.",
+      "en": "A forest symbolizes rich, uncharted inner territory. Whether you feel grounded or lost reflects your current comfort with uncertainty and slow discovery."
+    },
+    "reflection_prompt": {
+      "vi": "Điều gì trong cuộc sống hiện tại giống như một khu rừng chưa rõ lối ra, và bước nhỏ nhất bạn có thể quan sát là gì?",
+      "en": "What current situation feels like stepping into dense woods, and what is the smallest next observation you can make?"
+    }
+  },
+  {
+    "id": "moonlight",
+    "category": "celestial",
+    "title": {
+      "vi": "Ánh trăng",
+      "en": "Moonlight"
+    },
+    "keywords": {
+      "vi": "ánh trăng đêm dịu sáng trực giác chu kỳ nghỉ ngơi",
+      "en": "moonlight moon night glow intuition rhythm cycle"
+    },
+    "psychological_meaning": {
+      "vi": "Ánh trăng là ánh sáng dịu không chói gắt, biểu trưng cho sự quan sát tinh tế, trực giác và khả năng nhìn nhận cảm xúc ngay trong khoảng tối của đời sống.",
+      "en": "Moonlight illuminates without harsh glare, reflecting subtle awareness, intuition, and the capacity to sit peacefully with what is quiet or unclear."
+    },
+    "reflection_prompt": {
+      "vi": "Ánh sáng dịu ấy đang soi rõ điều gì mà ban ngày bận rộn bạn thường vô tình bỏ lỡ?",
+      "en": "What quiet truth becomes easier to notice in soft light that daytime busyness tends to obscure?"
+    }
+  },
+  {
+    "id": "path",
+    "category": "architecture",
+    "title": {
+      "vi": "Con đường",
+      "en": "The Road"
+    },
+    "keywords": {
+      "vi": "con đường lối đi hành trình lựa chọn ngã rẽ",
+      "en": "road path journey direction choice trail"
+    },
+    "psychological_meaning": {
+      "vi": "Con đường phản ánh cảm nhận của bạn về hướng đi, nhịp tiến triển và sự chuyển giao giai đoạn. Mặt đường gồ ghề hay thẳng tắp thường gợi lại cảm giác chủ động hiện tại.",
+      "en": "A path reflects how you experience momentum, transition, and personal direction. Its clarity or bends mirror how steadied you feel about upcoming choices."
+    },
+    "reflection_prompt": {
+      "vi": "Bạn đang đi với nhịp độ nào trên con đường đó, và điều gì khiến bạn muốn chậm lại hoặc rẽ hướng?",
+      "en": "At what pace were you traveling, and what might invite you to slow down or pause at a bend?"
+    }
+  },
+  {
+    "id": "falling",
+    "category": "sensations",
+    "title": {
+      "vi": "Rơi tự do",
+      "en": "Falling"
+    },
+    "keywords": {
+      "vi": "rơi tự do ngã trượt hụt hẫng kiểm soát bất an",
+      "en": "falling dropping slip control tension grounding"
+    },
+    "psychological_meaning": {
+      "vi": "Cảm giác rơi rất phổ biến trong giai đoạn căng thẳng hoặc thiếu ngủ. Tâm lý học coi đây là tín hiệu nhắc bạn để ý nơi cơ thể đang gồng giữ và cảm giác thiếu điểm tựa.",
+      "en": "Falling dreams often arise during heightened stress or fragmented sleep. Rather than omens, they highlight areas where you feel ungrounded or stretched thin."
+    },
+    "reflection_prompt": {
+      "vi": "Bạn đang cố giữ chặt điều gì trong đời thực? Một hành động giản dị nào giúp cơ thể bạn cảm thấy có điểm tựa hôm nay?",
+      "en": "Where are you gripping too tightly while awake? What simple habit could help you feel more grounded today?"
+    }
+  },
+  {
+    "id": "fire",
+    "category": "elements",
+    "title": {
+      "vi": "Lửa",
+      "en": "Fire"
+    },
+    "keywords": {
+      "vi": "lửa ngọn lửa ấm áp chuyển hóa giận dữ năng lượng",
+      "en": "fire flame warmth transformation anger vitality"
+    },
+    "psychological_meaning": {
+      "vi": "Lửa mang hai mặt rõ rệt: hơi ấm nuôi dưỡng và sức mạnh thiêu rụi. Nó biểu trưng cho động lực, sự chuyển hóa hoặc năng lượng cảm xúc mạnh cần được điều tiết chánh niệm.",
+      "en": "Fire embodies dual qualities: sustaining warmth and intense release. It reflects vitality, transformation, or strong feelings that ask for calm containment."
+    },
+    "reflection_prompt": {
+      "vi": "Ngọn lửa trong mơ sưởi ấm hay khiến bạn e ngại? Năng lượng nào bên trong bạn đang cần được định hướng dịu dàng hơn?",
+      "en": "Did the fire feel comforting or consuming? What intense feeling in your life benefits from steady, mindful pacing?"
+    }
+  },
+  {
+    "id": "doorway",
+    "category": "architecture",
+    "title": {
+      "vi": "Cánh cửa",
+      "en": "Doorway"
+    },
+    "keywords": {
+      "vi": "cánh cửa ngưỡng mở đóng cơ hội ranh giới",
+      "en": "door doorway threshold open closed boundary transition"
+    },
+    "psychological_meaning": {
+      "vi": "Cánh cửa tượng trưng cho ngưỡng chuyển tiếp và ranh giới cá nhân. Cửa mở gợi sự sẵn sàng đón nhận; cửa đóng nhắc bạn về việc bảo vệ sự riêng tư hoặc do dự trước thay đổi.",
+      "en": "Doorways mark thresholds and boundaries. An open door often signals readiness, while a closed one may reflect healthy protection or hesitation before change."
+    },
+    "reflection_prompt": {
+      "vi": "Bạn đứng trước cánh cửa với tâm thế tò mò hay chần chừ? Có ranh giới nào bạn đang muốn mở ra hoặc khép lại?",
+      "en": "Did you approach the doorway with curiosity or pause? What boundary in daily life feels ready to shift?"
+    }
+  },
+  {
+    "id": "starry-sky",
+    "category": "celestial",
+    "title": {
+      "vi": "Bầu trời sao",
+      "en": "Starry Sky"
+    },
+    "keywords": {
+      "vi": "bầu trời sao vũ trụ đêm rộng lớn hy vọng chiêm nghiệm",
+      "en": "stars starry sky cosmos night awe wonder"
+    },
+    "psychological_meaning": {
+      "vi": "Bầu trời sao mở rộng cảm giác khiêm nhường và kết nối với điều lớn lao hơn bản thân, thường xuất hiện khi tâm trí tìm kiếm ý nghĩa hoặc khoảng lặng sau thời gian quá tải.",
+      "en": "A starry sky invites awe and wider perspective. It frequently appears when the mind seeks calm meaning beyond immediate daily pressures."
+    },
+    "reflection_prompt": {
+      "vi": "Khi nhớ lại khung cảnh rộng lớn ấy, mối bận tâm nào hiện tại bỗng trở nên nhẹ nhàng và nhỏ bé hơn?",
+      "en": "When recalling that vast sky, which immediate worry softens or shrinks in perspective?"
+    }
+  },
+  {
+    "id": "rain",
+    "category": "elements",
+    "title": {
+      "vi": "Cơn mưa",
+      "en": "Rain"
+    },
+    "keywords": {
+      "vi": "cơn mưa giọt nước gột rửa buồn bã dịu mát lắng đọng",
+      "en": "rain shower drops cleansing relief sorrow soothing"
+    },
+    "psychological_meaning": {
+      "vi": "Mưa thường gắn với quá trình giải tỏa cảm xúc và làm dịu tâm trí sau chuỗi ngày khô cứng. Nghe tiếng mưa trong mơ gợi nhắc nhu cầu được nghỉ ngơi và tự gột rửa muộn phiền.",
+      "en": "Rain mirrors emotional release and gentle clearing after sustained tension. It can indicate a healthy softening or need for quiet restoration."
+    },
+    "reflection_prompt": {
+      "vi": "Cơn mưa mang cảm giác se lạnh hay dễ chịu? Điều gì trong lòng bạn đã sẵn sàng được trôi đi như nước mưa?",
+      "en": "Did the rain feel refreshing or somber? What emotional weight feels ready to wash away gently?"
+    }
+  },
+  {
+    "id": "ancient-tree",
+    "category": "nature",
+    "title": {
+      "vi": "Cây cổ thụ",
+      "en": "Ancient Tree"
+    },
+    "keywords": {
+      "vi": "cây cổ thụ rễ tán lá bền bỉ vững chãi thời gian",
+      "en": "ancient tree oak roots canopy stability growth"
+    },
+    "psychological_meaning": {
+      "vi": "Cây cổ thụ biểu trưng cho sự bền bỉ, khả năng bám rễ và trưởng thành qua từng mùa. Hình ảnh này phản ánh nguồn nội lực ổn định mà bạn vẫn luôn nuôi dưỡng.",
+      "en": "An ancient tree embodies grounded strength, patience, and continuity across seasons. It mirrors inner resilience built steadily over time."
+    },
+    "reflection_prompt": {
+      "vi": "Những giá trị hay thói quen cốt lõi nào đang đóng vai trò như bộ rễ giữ bạn vững vàng trong giai đoạn này?",
+      "en": "Which core values or simple habits act as deep roots keeping you steady during this season?"
+    }
+  },
+  {
+    "id": "river",
+    "category": "nature",
+    "title": {
+      "vi": "Dòng sông",
+      "en": "River"
+    },
+    "keywords": {
+      "vi": "dòng sông chảy nước trôi thời gian tiếp nối thay đổi",
+      "en": "river stream flow current time change"
+    },
+    "psychological_meaning": {
+      "vi": "Khác với mặt biển rộng, dòng sông nhấn mạnh tính liên tục và sự trôi chảy của thời gian. Giấc mơ này gợi mở cách bạn ứng xử với thay đổi: chống lại dòng nước hay thuận theo nhịp thở.",
+      "en": "A river highlights continuity and motion through time. It reflects how you relate to change — whether resisting the current or moving steadily with it."
+    },
+    "reflection_prompt": {
+      "vi": "Bạn đang đứng bên bờ quan sát, bơi ngược dòng hay trôi theo mặt nước? Nơi nào bạn có thể thực hành sự thuận theo?",
+      "en": "Were you watching from the bank, swimming upstream, or floating along? Where could easing resistance help today?"
+    }
+  },
+  {
+    "id": "mountain",
+    "category": "nature",
+    "title": {
+      "vi": "Ngọn núi",
+      "en": "Mountain"
+    },
+    "keywords": {
+      "vi": "ngọn núi đỉnh cao thử thách kiên nhẫn tầm nhìn tĩnh tại",
+      "en": "mountain peak climb stillness challenge perspective"
+    },
+    "psychological_meaning": {
+      "vi": "Ngọn núi tượng trưng cho cả thử thách cần vượt qua lẫn sự vững chãi tĩnh tại. Khoảng cách từ chân núi đến đỉnh phản ánh hành trình bền bỉ mà bạn đang bước đi.",
+      "en": "Mountains represent both meaningful challenges and unshakeable stillness. Your vantage point reflects how you pace long-term efforts."
+    },
+    "reflection_prompt": {
+      "vi": "Nếu coi thử thách hiện tại là một dốc núi, đâu là chỗ nghỉ chân phù hợp để bạn hít thở sâu trước khi đi tiếp?",
+      "en": "If your current challenge were a mountain trail, where can you pause to catch your breath before continuing?"
+    }
+  },
+  {
+    "id": "mirror",
+    "category": "objects",
+    "title": {
+      "vi": "Chiếc gương",
+      "en": "Mirror"
+    },
+    "keywords": {
+      "vi": "chiếc gương phản chiếu hình ảnh bản thân tự nhận thức",
+      "en": "mirror reflection image self-awareness truth"
+    },
+    "psychological_meaning": {
+      "vi": "Chiếc gương liên quan trực tiếp đến sự tự nhận thức và cách bạn nhìn nhận chính mình qua ánh mắt của người khác. Gương mờ hay trong phản ánh mức độ rõ ràng của hình ảnh bản thân.",
+      "en": "Mirrors speak directly to self-perception and honest reflection. A clear or clouded surface often corresponds to how kindly and clearly you see yourself."
+    },
+    "reflection_prompt": {
+      "vi": "Hình ảnh phản chiếu trong gương có khác với cách bạn tự nghĩ về mình không? Bạn muốn gửi lời dịu dàng nào cho người đối diện?",
+      "en": "Did the reflection surprise you or feel familiar? What kind observation would you offer the person looking back?"
+    }
+  },
+  {
+    "id": "darkness",
+    "category": "sensations",
+    "title": {
+      "vi": "Bóng tối",
+      "en": "Darkness / Shadow"
+    },
+    "keywords": {
+      "vi": "bóng tối đêm ẩn giấu nỗi sợ chưa biết tĩnh lặng",
+      "en": "darkness shadow night unknown rest mystery"
+    },
+    "psychological_meaning": {
+      "vi": "Bóng tối không hẳn mang nghĩa tiêu cực; nó thường chỉ điều bạn chưa hiểu rõ hoặc phần cảm xúc bị cất giấu. Trong chánh niệm, bóng tối cũng là môi trường để mắt và tâm được nghỉ ngơi.",
+      "en": "Darkness is not inherently ominous; it often signifies the unfamiliar or unexamined. Mindfully observed, darkness also provides deep quiet where perception rests."
+    },
+    "reflection_prompt": {
+      "vi": "Điều gì ẩn trong bóng tối khiến bạn chú ý nhất — sự tò mò hay cảm giác đề phòng?",
+      "en": "When sitting with the dark in memory, what showed up first — unease, curiosity, or relief?"
+    }
+  },
+  {
+    "id": "light",
+    "category": "celestial",
+    "title": {
+      "vi": "Ánh sáng",
+      "en": "Light"
+    },
+    "keywords": {
+      "vi": "ánh sáng bình minh tia nắng rõ ràng giác ngộ ấm áp",
+      "en": "light dawn sunbeam clarity warmth insight"
+    },
+    "psychological_meaning": {
+      "vi": "Ánh sáng thường xuất hiện như biểu tượng của sự sáng tỏ, hiểu biết mới hoặc cảm giác nhẹ nhõm sau thời gian mơ hồ. Đó là dấu hiệu tâm trí đang kết nối lại với điểm tựa tích cực.",
+      "en": "Light symbolizes emerging clarity, renewed understanding, or gentle relief following confusion. It often marks a shift toward greater awareness."
+    },
+    "reflection_prompt": {
+      "vi": "Ánh sáng đến từ đâu trong giấc mơ, và nhận thức mới nào đang dần hé mở trong suy nghĩ của bạn?",
+      "en": "Where did the light originate, and what quiet realization feels ready to come into focus?"
+    }
+  },
+  {
+    "id": "key",
+    "category": "objects",
+    "title": {
+      "vi": "Chìa khóa",
+      "en": "Key"
+    },
+    "keywords": {
+      "vi": "chìa khóa mở khóa giải pháp bí mật khả năng tiếp cận",
+      "en": "key unlock solution access insight readiness"
+    },
+    "psychological_meaning": {
+      "vi": "Chìa khóa gợi nhắc cảm giác tìm thấy giải pháp, quyền chủ động hoặc câu trả lời vẫn nằm sẵn bên trong bạn. Đánh mất hay tìm thấy chìa khóa phản ánh sự tự tin hiện tại.",
+      "en": "Keys reflect agency, problem-solving, and access to insights you already hold. Finding or misplacing one mirrors how resourceful you feel right now."
+    },
+    "reflection_prompt": {
+      "vi": "Câu hỏi nào trong cuộc sống hiện tại vẫn đang chờ đúng một “chiếc chìa khóa” về góc nhìn để trở nên thông thoáng hơn?",
+      "en": "Which lingering question might shift simply by approaching it with a different mental key?"
+    }
+  },
+  {
+    "id": "staircase",
+    "category": "architecture",
+    "title": {
+      "vi": "Cầu thang",
+      "en": "Staircase"
+    },
+    "keywords": {
+      "vi": "cầu thang bậc bước lên xuống chuyển tầng tiến bộ",
+      "en": "staircase stairs steps ascend descend transition"
+    },
+    "psychological_meaning": {
+      "vi": "Cầu thang mô tả sự chuyển dịch từng bước giữa các tầng nhận thức: đi lên thường gắn với khát vọng và nỗ lực, còn đi xuống gợi việc trở về nền tảng và cảm xúc sâu hơn.",
+      "en": "Staircases reflect gradual movement between states of awareness: ascending aligns with aspiration and effort, while descending suggests returning to depth and grounding."
+    },
+    "reflection_prompt": {
+      "vi": "Bạn đang đi lên hay đi xuống cầu thang? Bước nhỏ vừa sức nhất bạn muốn thực hiện trong tuần này là gì?",
+      "en": "Were you climbing up or walking down? What single steady step feels most realistic this week?"
+    }
+  },
+  {
+    "id": "garden",
+    "category": "nature",
+    "title": {
+      "vi": "Khu vườn",
+      "en": "Garden"
+    },
+    "keywords": {
+      "vi": "khu vườn chăm sóc nuôi dưỡng cây cỏ bình yên phát triển",
+      "en": "garden courtyard care tending growth sanctuary"
+    },
+    "psychological_meaning": {
+      "vi": "Khu vườn biểu trưng cho không gian tâm trí mà bạn đang chủ động chăm bón. Tình trạng xanh tốt hay hoang dại cho thấy sự quan tâm bạn đang dành cho sức khỏe tinh thần.",
+      "en": "A garden mirrors the inner sanctuary you actively tend. Its rhythm reflects how much steady care and patience you offer your own well-being."
+    },
+    "reflection_prompt": {
+      "vi": "Trong “khu vườn” đời sống lúc này, điều gì xứng đáng được tưới nước mỗi ngày và thói quen nào nên nhổ bớt?",
+      "en": "In the garden of your daily routine, what deserves more watering and what habit has outgrown its space?"
+    }
+  },
+  {
+    "id": "bell",
+    "category": "sensations",
+    "title": {
+      "vi": "Tiếng chuông",
+      "en": "Bell Sound"
+    },
+    "keywords": {
+      "vi": "tiếng chuông âm thanh tỉnh thức nhắc nhở vang vọng tĩnh lặng",
+      "en": "bell chime resonance mindfulness awareness wake"
+    },
+    "psychological_meaning": {
+      "vi": "Âm thanh vang vọng của tiếng chuông giống như lời mời quay về hiện tại. Trong giấc mơ, nó thường phản ánh một khoảnh khắc bạn muốn thức tỉnh trước thói quen vô thức.",
+      "en": "The clear resonance of a bell acts like a mindfulness anchor. In dreams, it reflects a quiet nudge to pause and return fully to the present moment."
+    },
+    "reflection_prompt": {
+      "vi": "Âm thanh ấy gợi nhắc bạn cần quay về chú ý điều gì trong ngày — hơi thở, một lời hứa hay sự nghỉ ngơi đúng lúc?",
+      "en": "What simple cue in waking life is calling you back to presence — breath, rest, or an honest conversation?"
+    }
+  },
+  {
+    "id": "birds",
+    "category": "nature",
+    "title": {
+      "vi": "Cánh chim",
+      "en": "Birds / Wings"
+    },
+    "keywords": {
+      "vi": "cánh chim bay hót tự do nhẹ nhàng tin tức chuyển mùa",
+      "en": "bird birds wings flight lightness messenger freedom"
+    },
+    "psychological_meaning": {
+      "vi": "Cánh chim biểu trưng cho những ý nghĩ nhẹ nhàng, khát khao tự do và sự chuyển động tinh tế giữa các mùa trong đời. Đàn chim bay gợi cảm giác hòa nhịp cùng cộng đồng.",
+      "en": "Birds convey lightness of thought, freedom, and subtle seasonal shifts. Observing them often mirrors ideas taking shape or longing for simplicity."
+    },
+    "reflection_prompt": {
+      "vi": "Ý nghĩ hay ý tưởng nào vừa lướt qua tâm trí bạn mà bạn muốn dành thêm sự nâng niu?",
+      "en": "Which passing idea or quiet hope feels light and worth honoring gently?"
+    }
+  },
+  {
+    "id": "flower",
+    "category": "nature",
+    "title": {
+      "vi": "Hoa nở",
+      "en": "Blooming Flower"
+    },
+    "keywords": {
+      "vi": "hoa nở bông hoa hương thơm dịu dàng nở rộ trân trọng",
+      "en": "flower bloom blossom petal unfolding beauty"
+    },
+    "psychological_meaning": {
+      "vi": "Khoảnh khắc hoa nở gắn với sự mở lòng, chấp nhận vẻ đẹp mong manh và ghi nhận thành quả sau thời gian kiên nhẫn ươm mầm mà không thúc ép.",
+      "en": "A blooming flower speaks to unfolding in its own time, appreciating subtle beauty, and recognizing quiet growth that happened without forcing."
+    },
+    "reflection_prompt": {
+      "vi": "Điều tốt đẹp nào trong bạn đang âm thầm nở rộ dù trước đây bạn từng nghĩ nó chưa đủ nhanh?",
+      "en": "What quiet quality or effort in you is beginning to bloom at its own natural pace?"
+    }
+  },
+  {
+    "id": "clock",
+    "category": "objects",
+    "title": {
+      "vi": "Đồng hồ",
+      "en": "Clock / Time"
+    },
+    "keywords": {
+      "vi": "đồng hồ thời gian kim giây chậm vội deadline nhịp sống",
+      "en": "clock watch time rhythm urgency patience"
+    },
+    "psychological_meaning": {
+      "vi": "Đồng hồ phản chiếu mối quan hệ của bạn với thời gian: cảm giác hối hả, tiếc nuối hay mong muốn hiện diện trọn vẹn hơn. Đồng hồ đứng yên thường nhắc nhu cầu tạm dừng.",
+      "en": "Clocks illuminate your relationship with time — urgency, nostalgia, or pacing. A stopped clock often echoes a deep wish to pause without rushing."
+    },
+    "reflection_prompt": {
+      "vi": "Gần đây bạn đang chạy theo chiếc đồng hồ bên ngoài hay lắng nghe nhịp sinh học bên trong mình?",
+      "en": "Have you been moving by external deadlines lately, or honoring your body’s natural pace?"
+    }
+  },
+  {
+    "id": "mist",
+    "category": "celestial",
+    "title": {
+      "vi": "Làn sương",
+      "en": "Mist / Fog"
+    },
+    "keywords": {
+      "vi": "làn sương mù mờ ảo buổi sớm chưa rõ bình tĩnh chờ đợi",
+      "en": "mist fog haze veil morning patience clarity"
+    },
+    "psychological_meaning": {
+      "vi": "Làn sương nhắc nhở rằng không phải lúc nào ta cũng cần thấy toàn bộ con đường ngay lập tức. Sự dịu mắt của sương khuyến khích bạn kiên nhẫn đi từng bước nhỏ trong chánh niệm.",
+      "en": "Mist reminds us we rarely need to see the entire horizon at once. Its soft veil encourages patience and attending only to the next clear step."
+    },
+    "reflection_prompt": {
+      "vi": "Điều gì hiện tại vẫn còn mờ như sương sớm, và bạn có thể cho phép bản thân thêm thời gian quan sát không?",
+      "en": "What situation remains gently unclear right now, and can you allow clarity to arrive without forcing it?"
+    }
+  },
+  {
+    "id": "sym_034",
+    "category": "architecture",
+    "title": {
+      "vi": "Cây cầu",
+      "en": "Bridge"
+    },
+    "keywords": {
+      "vi": "cây cầu bắc qua kết nối chuyển tiếp vượt qua giao điểm",
+      "en": "bridge crossing transition connection span link"
+    },
+    "psychological_meaning": {
+      "vi": "Cây cầu biểu trưng cho sự chuyển tiếp an toàn giữa hai giai đoạn sống hoặc hai góc nhìn khác nhau. Nó phản ánh khả năng tạo kết nối và tìm điểm chung ngay cả khi mọi thứ đang thay đổi.",
+      "en": "A bridge symbolizes steady transition between two life chapters or viewpoints. It reflects your capacity to build connection and move thoughtfully across change."
+    },
+    "reflection_prompt": {
+      "vi": "Bạn đang đi qua một “cây cầu” nào trong hiện tại, và điều gì ở bờ bên kia khiến bạn háo hức nhất?",
+      "en": "Which transition feels like crossing a bridge right now, and what gently awaits you on the far side?"
+    }
+  },
+  {
+    "id": "sym_035",
+    "category": "elements",
+    "title": {
+      "vi": "Cơn bão",
+      "en": "Storm"
+    },
+    "keywords": {
+      "vi": "cơn bão sấm gió lớn giải tỏa cảm xúc mạnh kiên cường",
+      "en": "storm thunder wind intensity release resilience"
+    },
+    "psychological_meaning": {
+      "vi": "Cơn bão phản ánh những đợt cảm xúc dồn nén đang đi đến lúc được giải tỏa. Giống như thời tiết, cảm xúc mạnh cũng có khởi đầu, đỉnh điểm rồi lắng lại để bầu không khí trở nên trong lành hơn.",
+      "en": "A storm reflects strong, accumulated emotions moving toward release. Like weather, intense feelings rise, crest, and eventually clear to leave fresher air."
+    },
+    "reflection_prompt": {
+      "vi": "Sau khi cảm xúc lắng xuống giống như trời quang sau bão, điều gì giúp bạn cảm thấy bình an và vững tâm nhất?",
+      "en": "When strong feelings pass like clearing weather, what simple comfort helps you settle back into calm?"
+    }
+  },
+  {
+    "id": "sym_036",
+    "category": "objects",
+    "title": {
+      "vi": "Đôi giày",
+      "en": "Shoes"
+    },
+    "keywords": {
+      "vi": "đôi giày bước đi hành trang vai trò tự tin vừa vặn",
+      "en": "shoes footwear steps role readiness comfort path"
+    },
+    "psychological_meaning": {
+      "vi": "Đôi giày gắn với cách bạn bước đi trong đời sống thường nhật và sự vừa vặn của vai trò hiện tại. Đôi giày êm ái gợi cảm giác tự tin, còn chật hay lạc chiếc nhắc bạn kiểm tra lại nhu cầu cá nhân.",
+      "en": "Shoes mirror how comfortably you move through daily life and current roles. A good fit reflects readiness, while pinched or missing shoes invite checking your needs."
+    },
+    "reflection_prompt": {
+      "vi": "Vai trò hay nhịp sống hiện tại có đang “vừa vặn” với bạn không, hay cần điều chỉnh nhẹ để bước đi thoải mái hơn?",
+      "en": "Do your current commitments fit comfortably right now, or would a small adjustment ease your stride?"
+    }
+  },
+  {
+    "id": "sym_037",
+    "category": "architecture",
+    "title": {
+      "vi": "Thư viện",
+      "en": "Library"
+    },
+    "keywords": {
+      "vi": "thư viện sách tri thức học hỏi ký ức tìm hiểu",
+      "en": "library books knowledge learning wisdom archive"
+    },
+    "psychological_meaning": {
+      "vi": "Thư viện tượng trưng cho kho tàng trải nghiệm, sự hiếu kỳ lành mạnh và khả năng học hỏi liên tục từ chính câu chuyện của mình. Nó thường xuất hiện khi tâm trí sẵn sàng đón nhận góc nhìn mới.",
+      "en": "A library represents your inner archive of experience, curiosity, and lifelong learning. It often appears when your mind is open to fresh understanding."
+    },
+    "reflection_prompt": {
+      "vi": "Bài học hay kỹ năng nào gần đây khiến bạn cảm thấy hứng thú muốn tìm hiểu sâu hơn?",
+      "en": "What idea, skill, or personal lesson feels most worth exploring more deeply right now?"
+    }
+  },
+  {
+    "id": "sym_038",
+    "category": "celestial",
+    "title": {
+      "vi": "Đám mây",
+      "en": "Clouds"
+    },
+    "keywords": {
+      "vi": "đám mây trôi bồng bềnh suy nghĩ vô thường thư giãn mơ mộng",
+      "en": "clouds drifting sky softness thoughts imagination rest"
+    },
+    "psychological_meaning": {
+      "vi": "Trong thực hành chánh niệm, suy nghĩ thường được ví như những đám mây bay qua bầu trời tâm trí. Hình ảnh đám mây nhắc bạn khả năng quan sát nhẹ nhàng mà không cần bám giữ hay phán xét.",
+      "en": "In mindfulness practice, thoughts are often likened to clouds drifting across open sky. Clouds invite gentle observation without clinging or rushing to judge."
+    },
+    "reflection_prompt": {
+      "vi": "Suy nghĩ lặp lại nào hôm nay bạn có thể lặng lẽ ngắm nó trôi qua như một đám mây ngang trời?",
+      "en": "Which recurring thought today can you simply watch drift past like a cloud in open sky?"
+    }
+  },
+  {
+    "id": "sym_039",
+    "category": "objects",
+    "title": {
+      "vi": "Con thuyền",
+      "en": "Boat"
+    },
+    "keywords": {
+      "vi": "con thuyền chèo lướt nước cân bằng định hướng nâng đỡ",
+      "en": "boat vessel sailing balance steering support"
+    },
+    "psychological_meaning": {
+      "vi": "Con thuyền tượng trưng cho phương tiện giúp bạn giữ thăng bằng khi đi qua dòng chảy cảm xúc. Việc ngồi vững trên thuyền phản ánh sự tin tưởng vào khả năng tự chăm sóc và thích nghi của bản thân.",
+      "en": "A boat represents how you keep steady while navigating emotional currents. Feeling supported aboard mirrors trust in your adaptability and self-care."
+    },
+    "reflection_prompt": {
+      "vi": "Thói quen hay mối quan hệ nào đang đóng vai trò như “con thuyền” nâng đỡ bạn qua những ngày nhiều biến động?",
+      "en": "Which daily anchors or relationships help steady your boat during busier seasons?"
+    }
+  },
+  {
+    "id": "sym_040",
+    "category": "architecture",
+    "title": {
+      "vi": "Hành lang",
+      "en": "Corridor"
+    },
+    "keywords": {
+      "vi": "hành lang lối nối chờ đợi chuyển giao kiên nhẫn khoảng đệm",
+      "en": "corridor hallway passage waiting pause transition"
+    },
+    "psychological_meaning": {
+      "vi": "Hành lang là khoảng đệm yên tĩnh nối liền hai không gian. Giấc mơ này nhắc rằng những giai đoạn “ở giữa” cũng có giá trị riêng — nơi bạn sắp xếp lại suy nghĩ trước khi bước vào chương tiếp theo.",
+      "en": "A corridor is the quiet space linking two rooms. It reminds you that in-between seasons carry value — giving your mind room to settle before what comes next."
+    },
+    "reflection_prompt": {
+      "vi": "Trong giai đoạn chuyển tiếp này, bạn có thể tận hưởng điều gì thay vì chỉ vội vàng chờ đến đích?",
+      "en": "While moving through this in-between phase, what small detail can you appreciate right here?"
+    }
+  },
+  {
+    "id": "sym_041",
+    "category": "objects",
+    "title": {
+      "vi": "Bức thư",
+      "en": "Letter"
+    },
+    "keywords": {
+      "vi": "bức thư lời nhắn bày tỏ giao tiếp chân thành viết lách",
+      "en": "letter note message expression honesty writing"
+    },
+    "psychological_meaning": {
+      "vi": "Bức thư phản ánh mong muốn được lắng nghe, thấu hiểu hoặc nhu cầu diễn đạt thành lời những suy nghĩ chưa nói ra. Nó khuyến khích sự giao tiếp chân thành với người khác và với chính mình.",
+      "en": "A letter reflects the wish to communicate clearly, be heard, or put unspoken feelings into words. It encourages gentle honesty with yourself and others."
+    },
+    "reflection_prompt": {
+      "vi": "Nếu viết một lá thư ngắn gửi cho chính mình lúc này, thông điệp động viên đầu tiên bạn muốn nhắn là gì?",
+      "en": "If you wrote a brief note to yourself today, what single encouraging line would you put first?"
+    }
+  },
+  {
+    "id": "sym_042",
+    "category": "objects",
+    "title": {
+      "vi": "Chuyến tàu",
+      "en": "Train"
+    },
+    "keywords": {
+      "vi": "chuyến tàu đường ray tiến độ đồng hành nhịp điệu hành trình",
+      "en": "train railway journey momentum pacing schedule"
+    },
+    "psychological_meaning": {
+      "vi": "Chuyến tàu gợi lên cảm giác tiến về phía trước theo nhịp ổn định và có định hướng. Nó thường phản ánh cách bạn phối hợp kế hoạch cá nhân, sự kiên trì và tinh thần tận hưởng cảnh sắc dọc đường.",
+      "en": "A train evokes steady forward motion along an intentional track. It often mirrors how you pace long-term plans while staying present to the scenery passing by."
+    },
+    "reflection_prompt": {
+      "vi": "Bạn có đang hài lòng với “tốc độ” và điểm dừng của hành trình hiện tại không?",
+      "en": "Does the pace and direction of your current journey feel sustainable and true to you?"
+    }
+  },
+  {
+    "id": "sym_043",
+    "category": "celestial",
+    "title": {
+      "vi": "Bầu trời bình minh",
+      "en": "Dawn Sky"
+    },
+    "keywords": {
+      "vi": "bình minh rạng đông khởi đầu mới hy vọng tươi sáng tái sinh",
+      "en": "dawn sunrise horizon renewal optimism morning"
+    },
+    "psychological_meaning": {
+      "vi": "Khoảnh khắc bình minh biểu trưng cho tinh thần lạc quan thực tế và khả năng bắt đầu lại một cách dịu dàng. Mỗi buổi sáng đều mang đến cơ hội thử lại với sự hiểu biết trưởng thành hơn.",
+      "en": "Dawn embodies grounded optimism and the quiet gift of a fresh start. It reminds you that every new morning welcomes a gentler attempt shaped by past insight."
+    },
+    "reflection_prompt": {
+      "vi": "Bạn muốn đón nhận “khởi đầu mới” nào trong tuần này với tâm thế nhẹ nhàng và không áp lực?",
+      "en": "What small fresh start would you welcome this week with lightness rather than pressure?"
+    }
+  },
+  {
+    "id": "sym_044",
+    "category": "elements",
+    "title": {
+      "vi": "Mùa tuyết",
+      "en": "Snow"
+    },
+    "keywords": {
+      "vi": "tuyết rơi trắng xóa tĩnh lặng nghỉ ngơi tinh khôi làm mới",
+      "en": "snow winter stillness quietness pause reset"
+    },
+    "psychological_meaning": {
+      "vi": "Mặt tuyết phủ kín âm thanh ồn ào, gợi nhắc sự tĩnh lặng phục hồi và khoảng trắng cần thiết cho tâm trí. Giấc mơ này phản ánh nhu cầu giảm bớt kích thích bên ngoài để nuôi dưỡng năng lượng bên trong.",
+      "en": "Snow softens harsh noise into restorative quiet. It reflects a healthy desire to dial down outside stimulation and give your attention clean white space."
+    },
+    "reflection_prompt": {
+      "vi": "Hôm nay bạn có thể tạo ra 10 phút yên tĩnh thực sự bằng cách tạm gác điều gì sang một bên?",
+      "en": "What distraction could you briefly set aside to claim ten minutes of restorative quiet today?"
+    }
+  },
+  {
+    "id": "sym_045",
+    "category": "objects",
+    "title": {
+      "vi": "Chiếc mặt nạ",
+      "en": "Mask"
+    },
+    "keywords": {
+      "vi": "mặt nạ vai diễn thể hiện chân thật bảo vệ ranh giới",
+      "en": "mask persona authenticity expression boundary"
+    },
+    "psychological_meaning": {
+      "vi": "Trong tâm lý học, mặt nạ (persona) là cách ta thích nghi với từng môi trường xã hội. Nhìn thấy hay tháo mặt nạ trong mơ gợi mở câu hỏi về sự cân bằng giữa phép lịch sự và sự sống thật với cảm xúc.",
+      "en": "In psychology, the mask or persona helps us navigate social settings. Noticing or removing it invites reflecting on balance between fitting in and staying authentic."
+    },
+    "reflection_prompt": {
+      "vi": "Nơi nào trong đời sống khiến bạn cảm thấy thoải mái nhất khi được là chính mình mà không cần gồng giữ?",
+      "en": "With whom or in which setting do you feel safest setting aside performance and simply being yourself?"
+    }
+  },
+  {
+    "id": "sym_046",
+    "category": "nature",
+    "title": {
+      "vi": "Đàn cá",
+      "en": "Fish"
+    },
+    "keywords": {
+      "vi": "đàn cá bơi uyển chuyển sinh động dòng nước gắn kết sáng tạo",
+      "en": "fish swimming agility flow vitality creativity"
+    },
+    "psychological_meaning": {
+      "vi": "Đàn cá uyển chuyển dưới mặt nước thường phản ánh sức sống dẻo dai, ý tưởng sáng tạo đang nảy nở và cảm giác hòa nhịp mềm mại với hoàn cảnh xung quanh.",
+      "en": "Fish gliding through water often reflect quiet vitality, emerging creative ideas, and agile ease in moving through changing environments."
+    },
+    "reflection_prompt": {
+      "vi": "Nguồn cảm hứng hay hoạt động sáng tạo nào đang khiến bạn cảm thấy linh hoạt và sống động nhất gần đây?",
+      "en": "Which playful or creative activity has made you feel most alive and fluid lately?"
+    }
+  },
+  {
+    "id": "sym_047",
+    "category": "objects",
+    "title": {
+      "vi": "Chiếc la bàn",
+      "en": "Compass"
+    },
+    "keywords": {
+      "vi": "la bàn phương hướng giá trị cốt lõi lựa chọn dẫn lối",
+      "en": "compass direction values alignment clarity choice"
+    },
+    "psychological_meaning": {
+      "vi": "Chiếc la bàn tượng trưng cho hệ giá trị cốt lõi — điều luôn âm thầm chỉ lối ngay cả khi hoàn cảnh xung quanh thay đổi. Nó phản ánh năng lực tự định hướng chín chắn của bạn.",
+      "en": "A compass symbolizes your core values — the steady inner reference guiding decisions even when circumstances shift. It affirms your own sound judgment."
+    },
+    "reflection_prompt": {
+      "vi": "Một giá trị cốt lõi nào (như sự tử tế, tự do, kiên nhẫn) sẽ giúp bạn dễ chọn lựa hơn trong tình huống sắp tới?",
+      "en": "Which single core value — kindness, honesty, or patience — clarifies a choice sitting before you?"
+    }
+  },
+  {
+    "id": "sym_048",
+    "category": "nature",
+    "title": {
+      "vi": "Hòn đảo",
+      "en": "Island"
+    },
+    "keywords": {
+      "vi": "hòn đảo riêng tư độc lập nghỉ ngơi tự chủ nạp lại",
+      "en": "island solitude sanctuary independence recharge"
+    },
+    "psychological_meaning": {
+      "vi": "Hòn đảo gợi lên nhu cầu về một khoảng không gian riêng tư lành mạnh để tự nạp lại năng lượng, suy ngẫm và nhận rõ ranh giới cá nhân giữa nhịp sống đông đúc.",
+      "en": "An island mirrors a healthy longing for personal sanctuary — space to recharge, think clearly, and honor your own boundaries amidst busy company."
+    },
+    "reflection_prompt": {
+      "vi": "Sự ở một mình đối với bạn lúc này mang lại cảm giác bình yên, tự do hay nhớ kết nối với ai đó?",
+      "en": "Does solitude right now feel restorative and spacious, or is it gently inviting warmer connection?"
+    }
+  },
+  {
+    "id": "sym_049",
+    "category": "architecture",
+    "title": {
+      "vi": "Cánh cửa sổ",
+      "en": "Window"
+    },
+    "keywords": {
+      "vi": "cửa sổ tầm nhìn góc nhìn mới ánh nắng thoáng đãng hy vọng",
+      "en": "window view perspective sunlight openness horizon"
+    },
+    "psychological_meaning": {
+      "vi": "Cánh cửa sổ tượng trưng cho cách bạn mở rộng góc nhìn mà không nhất thiết phải thay đổi hoàn cảnh ngay lập tức. Kéo rèm hay mở cửa sổ phản ánh sự cởi mở đón nhận thông tin và năng lượng mới.",
+      "en": "A window reflects how perspective expands even before external circumstances change. Opening a window signals readiness for fresh air and new viewpoints."
+    },
+    "reflection_prompt": {
+      "vi": "Có vấn đề nào bạn đã nhìn quá gần, nay cần thử đứng lùi lại và ngắm nó qua một “khung cửa sổ” rộng hơn?",
+      "en": "What situation have you examined up close that might look gentler through a wider window?"
+    }
+  },
+  {
+    "id": "sym_050",
+    "category": "sensations",
+    "title": {
+      "vi": "Tiếng hát",
+      "en": "Singing / Music"
+    },
+    "keywords": {
+      "vi": "tiếng hát âm nhạc giai điệu đồng điệu cảm xúc vui vẻ",
+      "en": "singing music melody harmony resonance joy"
+    },
+    "psychological_meaning": {
+      "vi": "Giai điệu và tiếng hát gắn liền với sự hòa điệu nội tâm, khả năng diễn đạt cảm xúc tự nhiên và niềm vui giản dị khi kết nối với nhịp điệu của cơ thể.",
+      "en": "Music and singing embody emotional resonance, effortless self-expression, and the simple joy of attuning your attention to rhythm and harmony."
+    },
+    "reflection_prompt": {
+      "vi": "Nếu chọn một “giai điệu” mô tả tâm trạng hiện tại của bạn — nhanh, chậm, trầm hay tươi sáng — đó sẽ là giai điệu nào?",
+      "en": "If your mood today were a melody — slow, bright, steady, or gentle — how would it sound?"
+    }
+  },
+  {
+    "id": "sym_051",
+    "category": "objects",
+    "title": {
+      "vi": "Chiếc ô",
+      "en": "Umbrella"
+    },
+    "keywords": {
+      "vi": "chiếc ô dù che chở bảo vệ chăm sóc bản thân vững vàng",
+      "en": "umbrella shelter care protection preparedness comfort"
+    },
+    "psychological_meaning": {
+      "vi": "Chiếc ô biểu trưng cho sự chủ động bảo vệ tinh thần và lòng trắc ẩn dành cho chính mình giữa những ngày thời tiết cảm xúc ẩm ướt. Nó cho thấy bạn biết cách tự che chở đúng lúc.",
+      "en": "An umbrella represents healthy emotional shelter and practical self-care on overcast days. It reflects your ability to look after yourself thoughtfully."
+    },
+    "reflection_prompt": {
+      "vi": "Cách tự chăm sóc giản dị nào luôn giúp bạn cảm thấy được che chở và dịu lại khi ngày làm việc quá căng thẳng?",
+      "en": "What reliable act of self-care acts as your umbrella when a day feels heavier than expected?"
+    }
+  },
+  {
+    "id": "sym_052",
+    "category": "nature",
+    "title": {
+      "vi": "Đồi cỏ",
+      "en": "Meadow / Hill"
+    },
+    "keywords": {
+      "vi": "đồi cỏ xanh thoáng đãng thư thái bao la chữa lành",
+      "en": "meadow hill grass openness ease peace ground"
+    },
+    "psychological_meaning": {
+      "vi": "Đồi cỏ trải rộng mang lại cảm giác thoáng đạt, mềm mại và an toàn. Giấc mơ này phản ánh mong muốn được thả lỏng khỏi sự cầu toàn và hòa nhịp cùng vẻ đẹp đơn sơ.",
+      "en": "An open meadow or green hill conveys spacious ease, softness, and grounded calm. It mirrors a desire to step back from perfectionism into simplicity."
+    },
+    "reflection_prompt": {
+      "vi": "Bạn có đang tự đặt tiêu chuẩn quá cao ở đâu không, và cảm giác ra sao nếu cho phép mình được nhẹ nhõm hơn một chút?",
+      "en": "Where might you soften perfectionism and let things be as easy as resting on an open hill?"
+    }
+  },
+  {
+    "id": "sym_053",
+    "category": "sensations",
+    "title": {
+      "vi": "Dấu chân",
+      "en": "Footprints"
+    },
+    "keywords": {
+      "vi": "dấu chân vết bước ghi nhận nỗ lực hành trình kiên nhẫn",
+      "en": "footprints trail steps progress acknowledgment memory"
+    },
+    "psychological_meaning": {
+      "vi": "Dấu chân nhắc nhở bạn nhìn lại quãng đường đã đi qua thay vì chỉ chú ý phần đường phía trước. Từng bước nhỏ kiên định đều đã góp phần tạo nên sự trưởng thành hiện tại của bạn.",
+      "en": "Footprints invite looking back with appreciation at how far you have already traveled. Steady, modest steps add up to meaningful personal growth."
+    },
+    "reflection_prompt": {
+      "vi": "Nhìn lại vài tháng qua, có tiến bộ nhỏ nào bạn vẫn chưa từng dừng lại để ghi nhận và khen ngợi chính mình không?",
+      "en": "Looking back over the past few months, which quiet step forward deserves your gratitude today?"
+    }
+  },
+  {
+    "id": "sym_054",
+    "category": "objects",
+    "title": {
+      "vi": "Ngọn đèn",
+      "en": "Lantern"
+    },
+    "keywords": {
+      "vi": "ngọn đèn lồng ấm áp soi đường chỉ dẫn chánh niệm",
+      "en": "lantern lamp warm glow guidance focus care"
+    },
+    "psychological_meaning": {
+      "vi": "Khác với ánh mặt trời rực rỡ, ngọn đèn cầm tay chỉ soi sáng đủ một vài bước phía trước. Nó biểu trưng cho sự chú tâm vững vàng và niềm tin nhẹ nhàng rằng từng bước rõ ràng là đủ.",
+      "en": "A handheld lantern lights just the next few paces ahead. It symbolizes mindful focus and the comforting truth that seeing the next step clearly is enough."
+    },
+    "reflection_prompt": {
+      "vi": "Điều gì đang đóng vai trò như “ngọn đèn” ấm áp giữ cho tâm trí bạn sáng rõ trong tuần này?",
+      "en": "What small practice or reminder serves as a warm lantern keeping your focus steady this week?"
+    }
+  },
+  {
+    "id": "sym_055",
+    "category": "nature",
+    "title": {
+      "vi": "Cánh bướm",
+      "en": "Butterfly"
+    },
+    "keywords": {
+      "vi": "cánh bướm chuyển hóa nhẹ nhàng trưởng thành thay đổi tích cực",
+      "en": "butterfly transformation lightness growth renewal ease"
+    },
+    "psychological_meaning": {
+      "vi": "Cánh bướm là biểu tượng quen thuộc của sự chuyển hóa tự nhiên, kiên nhẫn và nhẹ nhàng sau thời gian thu mình. Nó phản ánh khả năng đổi mới tư duy theo hướng linh hoạt và tích cực hơn.",
+      "en": "A butterfly embodies gentle, natural transformation after a quiet season of incubation. It mirrors evolving habits and growing lighter in perspective."
+    },
+    "reflection_prompt": {
+      "vi": "Phiên bản hiện tại của bạn đã nhẹ nhàng và cởi mở hơn so với chính bạn của một năm trước ở điểm nào?",
+      "en": "In what quiet way do you feel more flexible, open, or grounded than you were a year ago?"
+    }
+  },
+  {
+    "id": "sym_056",
+    "category": "elements",
+    "title": {
+      "vi": "Tiếng gió",
+      "en": "Wind"
+    },
+    "keywords": {
+      "vi": "tiếng gió thổi mát lành thông thoáng dịch chuyển năng lượng",
+      "en": "wind breeze air flow refresh change movement"
+    },
+    "psychological_meaning": {
+      "vi": "Cơn gió mang theo hơi thở tươi mới và nhắc ta rằng mọi trạng thái đều chuyển động chứ không đứng yên. Gió nhẹ tượng trưng cho sự thông thoáng trong suy nghĩ và cảm giác được làm mới.",
+      "en": "Wind carries fresh breath and reminds you that life stays fluid rather than fixed. A cool breeze echoes mental clearing and welcome movement."
+    },
+    "reflection_prompt": {
+      "vi": "Một thói quen nhỏ nào có thể mang lại luồng “gió mát” tươi mới cho nhịp sinh hoạt hằng ngày của bạn?",
+      "en": "What simple shift in routine could bring a welcome breeze of freshness into your week?"
+    }
+  },
+  {
+    "id": "sym_057",
+    "category": "objects",
+    "title": {
+      "vi": "Chiếc ba lô",
+      "en": "Backpack"
+    },
+    "keywords": {
+      "vi": "ba lô hành trang gánh vác chuẩn bị ưu tiên gọn nhẹ",
+      "en": "backpack pack luggage load priorities preparation"
+    },
+    "psychological_meaning": {
+      "vi": "Chiếc ba lô phản ánh những trách nhiệm, kỳ vọng hoặc kế hoạch bạn đang mang theo mỗi ngày. Nhận ra trọng lượng của nó giúp bạn chủ động giữ lại điều thiết thực và đặt bớt điều không còn cần thiết.",
+      "en": "A backpack mirrors the responsibilities, plans, and expectations you carry daily. Noticing its weight invites setting down what is no longer yours to haul."
+    },
+    "reflection_prompt": {
+      "vi": "Nếu được lấy một “món đồ” nặng nề ra khỏi chiếc ba lô tinh thần hôm nay, bạn sẽ chọn đặt xuống điều gì?",
+      "en": "If you could lift one heavy expectation out of your mental backpack today, which would you set down?"
+    }
+  },
+  {
+    "id": "sym_058",
+    "category": "nature",
+    "title": {
+      "vi": "Bãi cát",
+      "en": "Beach / Sand"
+    },
+    "keywords": {
+      "vi": "bãi cát bờ biển thư giãn ấm áp buông bỏ linh hoạt",
+      "en": "beach sand shore warmth relaxation surrender ease"
+    },
+    "psychological_meaning": {
+      "vi": "Bãi cát nằm nơi giao hòa giữa mặt đất vững chãi và mặt biển cảm xúc. Hạt cát mềm mịn nhắc bạn về tính linh hoạt, sự nghỉ ngơi trọn vẹn và khả năng buông lỏng sau thời gian nỗ lực.",
+      "en": "A sandy shore rests where steady earth meets fluid emotion. Its warmth invites genuine rest, flexibility, and letting rigid plans soften for a while."
+    },
+    "reflection_prompt": {
+      "vi": "Khoảnh khắc nghỉ ngơi thuần túy nào gần đây giúp bạn thực sự thả lỏng cả cơ thể lẫn tâm trí?",
+      "en": "When did you last enjoy a moment of pure rest where both body and thoughts softened completely?"
+    }
+  }
+];
+  const CAT_LABELS = {"nature":{"vi":"Thiên nhiên","en":"Nature"},"elements":{"vi":"Nguyên tố","en":"Elements"},"celestial":{"vi":"Bầu trời","en":"Celestial"},"architecture":{"vi":"Không gian","en":"Spaces"},"objects":{"vi":"Vật phẩm","en":"Objects"},"sensations":{"vi":"Cảm giác","en":"Sensations"}};
+  const MOODS = [{"value":1,"vi":"Nặng nề","en":"Heavy"},{"value":2,"vi":"Bất an","en":"Uneasy"},{"value":3,"vi":"Bình lặng","en":"Calm"},{"value":4,"vi":"Nhẹ nhàng","en":"Peaceful"},{"value":5,"vi":"Rạng rỡ","en":"Radiant"}];
+  const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const WD_VI = ['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+  const WD_EN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+  const INT = d => Math.floor(d);
+  function jdFromDate(dd, mm, yy) {
+    const a = INT((14 - mm) / 12), y = yy + 4800 - a, m = mm + 12 * a - 3;
+    let jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - INT(y / 100) + INT(y / 400) - 32045;
+    if (jd < 2299161) jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - 32083;
+    return jd;
+  }
+  function newMoon(k) {
+    const T = k / 1236.85, T2 = T * T, T3 = T2 * T, dr = PI / 180;
+    let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+    Jd1 += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+    const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+    const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+    const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+    let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+    C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr) - 0.0004 * Math.sin(dr * 3 * Mpr);
+    C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+    C1 = C1 - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+    C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+    C1 = C1 + 0.001 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+    const deltat = T < -11 ? 0.001 + 0.000839*T + 0.0002261*T2 - 0.00000845*T3 - 0.000000081*T*T3 : -0.000278 + 0.000265*T + 0.000262*T2;
+    return Jd1 + C1 - deltat;
+  }
+  const getNewMoonDay = k => INT(newMoon(k) + 0.5 + TZ / 24);
+  function sunLonDeg(jdn) {
+    const T = (jdn - 2451545.0) / 36525, T2 = T * T, dr = PI / 180;
+    const M = 357.5291 + 35999.0503 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+    const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+    const DL = (1.9146 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M) + (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.00029 * Math.sin(dr * 3 * M);
+    let L = L0 + DL; L = L - 360 * INT(L / 360); if (L < 0) L += 360; return L;
+  }
+  const getSunSector = dn => INT(sunLonDeg(dn - 0.5 - TZ / 24) / 30);
+  function getLunarMonth11(yy) {
+    const off = jdFromDate(31, 12, yy) - 2415021, k = INT(off / SYN);
+    let nm = getNewMoonDay(k);
+    if (getSunSector(nm) >= 9) nm = getNewMoonDay(k - 1);
+    return nm;
+  }
+  function getLeapMonthOffset(a11) {
+    const k = INT((a11 - 2415021.076998695) / SYN + 0.5);
+    let last = 0, i = 1, arc = getSunSector(getNewMoonDay(k + i));
+    do { last = arc; i++; arc = getSunSector(getNewMoonDay(k + i)); } while (arc !== last && i < 14);
+    return i - 1;
+  }
+  function solarToLunar(dd, mm, yy) {
+    const dn = jdFromDate(dd, mm, yy), k = INT((dn - 2415021.076998695) / SYN);
+    let ms = getNewMoonDay(k + 1); if (ms > dn) ms = getNewMoonDay(k);
+    let a11 = getLunarMonth11(yy), b11 = a11, ly;
+    if (a11 >= ms) { ly = yy; a11 = getLunarMonth11(yy - 1); } else { ly = yy + 1; b11 = getLunarMonth11(yy + 1); }
+    const ld = dn - ms + 1, diff = INT((ms - a11) / 29);
+    let leap = 0, lm = diff + 11;
+    if (b11 - a11 > 365) {
+      const ldOff = getLeapMonthOffset(a11);
+      if (diff >= ldOff) { lm = diff + 10; if (diff === ldOff) leap = 1; }
+    }
+    if (lm > 12) lm -= 12;
+    if (lm >= 11 && diff < 4) ly -= 1;
+    return [ld, lm, ly, leap];
+  }
+  function getLunarInfo(d, m, y) {
+    const jd = jdFromDate(d, m, y);
+    const [ld, lm, ly, leap] = solarToLunar(d, m, y);
+    const yc = (ly + 6) % 10, yh = (ly + 8) % 12;
+    const mc = (ly * 12 + lm + 3) % 10, mh = (lm + 1) % 12;
+    const dc = (jd + 9) % 10, dh = (jd + 1) % 12;
+    const stIdx = Math.floor(sunLonDeg(jd - TZ / 24) / 15) % 24;
+    const jdNoon = jd - TZ / 24;
+    let k = Math.floor((jdNoon - 2415020.75933) / SYN);
+    while (newMoon(k) > jdNoon) k--;
+    while (newMoon(k + 1) <= jdNoon) k++;
+    const nmPrev = newMoon(k), nmNext = newMoon(k + 1), lun = nmNext - nmPrev;
+    const rawAge = Math.max(0, jdNoon - nmPrev), phase = (rawAge / lun) % 1;
+    const illum = Math.round(((1 - Math.cos(2 * PI * phase)) / 2) * 100);
+    const mIdx = Math.floor((phase + 1 / 16) * 8) % 8;
+    const age = mIdx === 0 && rawAge > lun - 0.7 ? 0 : rawAge;
+    return {
+      solarDay: d, solarMonth: m, solarYear: y, solarIso: toIso(y, m, d),
+      lunarDay: ld, lunarMonth: lm, lunarYear: ly, isLeapMonth: leap === 1,
+      canChiYear: { vi: CAN_VI[yc] + ' ' + CHI_VI[yh], en: CAN_ROM[yc] + ' ' + CHI_EN[yh] + ' (' + CAN_EN[yc] + ')' },
+      canChiMonth: { vi: CAN_VI[mc] + ' ' + CHI_VI[mh], en: CAN_ROM[mc] + ' ' + CHI_EN[mh] },
+      canChiDay: { vi: CAN_VI[dc] + ' ' + CHI_VI[dh], en: CAN_ROM[dc] + ' ' + CHI_EN[dh] },
+      solarTerm: SOLAR_TERMS[stIdx],
+      moonPhase: { index: mIdx, name: MOON_PHASES[mIdx].name, guidance: MOON_PHASES[mIdx].guidance, age, illumination: illum }
+    };
+  }
+  const toIso = (y, m, d) => String(y).padStart(4,'0') + '-' + String(m).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+  const parseIso = s => s.split('-').map(Number);
+  const todayIso = () => { const n = new Date(); return toIso(n.getFullYear(), n.getMonth()+1, n.getDate()); };
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').trim();
+  function moonSvg(idx, size) {
+    const lit = [
+      '',
+      '<path d="M 24 6 A 18 18 0 0 1 24 42 A 10 18 0 0 0 24 6 Z" fill="#FBBF24"/>',
+      '<path d="M 24 6 A 18 18 0 0 1 24 42 Z" fill="#FBBF24"/>',
+      '<path d="M 24 6 A 18 18 0 0 1 24 42 A 9 18 0 0 1 24 6 Z" fill="#FBBF24"/>',
+      '<circle cx="24" cy="24" r="18" fill="#FBBF24"/>',
+      '<path d="M 24 6 A 18 18 0 0 0 24 42 A 9 18 0 0 0 24 6 Z" fill="#FBBF24"/>',
+      '<path d="M 24 6 A 18 18 0 0 0 24 42 Z" fill="#FBBF24"/>',
+      '<path d="M 24 6 A 18 18 0 0 0 24 42 A 10 18 0 0 1 24 6 Z" fill="#FBBF24"/>'
+    ][idx] || '';
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#0B1222" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="1"/>' + lit + '</svg>';
+  }
+  function moodSvg(val, active) {
+    const c = active ? '#0F172A' : '#CBD5E1';
+    const mouth = [
+      '<path d="M8.5 16c1-1.6 2.2-2.2 3.5-2.2s2.5.6 3.5 2.2" stroke="'+c+'" stroke-width="1.5" stroke-linecap="round"/>',
+      '<path d="M9 15.6c.9-.7 1.9-1 3-1s2.1.3 3 1" stroke="'+c+'" stroke-width="1.5" stroke-linecap="round"/>',
+      '<line x1="8.7" y1="15" x2="15.3" y2="15" stroke="'+c+'" stroke-width="1.5" stroke-linecap="round"/>',
+      '<path d="M8.8 14.3c.9 1.2 2 1.8 3.2 1.8s2.3-.6 3.2-1.8" stroke="'+c+'" stroke-width="1.5" stroke-linecap="round"/>',
+      '<path d="M8.2 13.7c1 2 2.3 3 3.8 3s2.8-1 3.8-3" stroke="'+c+'" stroke-width="1.5" stroke-linecap="round"/>'
+    ][val - 1];
+    return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.2" stroke="'+c+'" stroke-width="1.5"/><circle cx="8.8" cy="10" r="1.1" fill="'+c+'"/><circle cx="15.2" cy="10" r="1.1" fill="'+c+'"/>' + mouth + '</svg>';
+  }
+  const fmtSolar = (y, m, d, l) => l === 'vi' ? WD_VI[new Date(y,m-1,d).getDay()] + ', ' + d + ' tháng ' + m + ', ' + y : WD_EN[new Date(y,m-1,d).getDay()] + ', ' + MONTHS_EN[m-1] + ' ' + d + ', ' + y;
+  const fmtLunar = (ld, lm, leap, l) => l === 'vi' ? ld + '/' + lm + (leap ? ' nhuận' : '') + ' ÂL' : 'Lunar ' + lm + '/' + ld + (leap ? ' (leap)' : '');
+
+  const LS_ENTRIES = 'lunar_dream_entries_v1', LS_LANG = 'lunar_dream_lang_v1';
+  const state = {
+    lang: (localStorage.getItem(LS_LANG) === 'en' ? 'en' : 'vi'),
+    tab: 'today',
+    entries: JSON.parse(localStorage.getItem(LS_ENTRIES) || '[]'),
+    activeDate: todayIso(),
+    formTitle: '', formContent: '', formMood: 3, formSymbols: [], showAllSyms: false, editingId: null,
+    symQuery: '', symCat: 'all',
+    calYear: new Date().getFullYear(), calMonth: new Date().getMonth() + 1, calSelected: todayIso(),
+    modal: null
+  };
+  function saveAll() { localStorage.setItem(LS_ENTRIES, JSON.stringify(state.entries)); }
+  function toast(msg) {
+    const r = document.getElementById('toastRoot');
+    r.innerHTML = '<div class="toast">' + esc(msg) + '</div>';
+    clearTimeout(window.__t);
+    window.__t = setTimeout(() => { r.innerHTML = ''; }, 2400);
+  }
+  function renderNav() {
+    const l = state.lang;
+    document.getElementById('brandBtn').textContent = l === 'vi' ? 'Sổ Tay Giấc Mơ' : 'Lunar Dream';
+    document.getElementById('langBtn').innerHTML = '<span class="' + (l==='vi'?'lang-active':'lang-muted') + '">VI</span> / <span class="' + (l==='en'?'lang-active':'lang-muted') + '">EN</span>';
+    const tabs = [
+      ['today', l==='vi'?'Hôm nay':'Today', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>'],
+      ['symbols', l==='vi'?'Từ điển':'Symbols', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>'],
+      ['calendar', l==='vi'?'Lịch Âm':'Calendar', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>']
+    ];
+    document.getElementById('desktopNav').innerHTML = tabs.map(t => '<button type="button" data-tab="'+t[0]+'" class="'+(state.tab===t[0]?'active':'')+'">'+t[1]+'</button>').join('');
+    document.getElementById('bottomNav').innerHTML = tabs.map(t => '<button type="button" data-tab="'+t[0]+'" class="'+(state.tab===t[0]?'active':'')+'">'+t[2]+'<span>'+t[1]+'</span></button>').join('');
+    document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { state.tab = b.dataset.tab; render(); window.scrollTo(0,0); });
+  }
+  function renderToday(root) {
+    const l = state.lang;
+    const [y, m, d] = parseIso(state.activeDate);
+    const info = getLunarInfo(d, m, y);
+    const tIso = todayIso();
+    const syms = state.showAllSyms ? symbols_db : symbols_db.slice(0, 8);
+    const sorted = [...state.entries].sort((a,b) => b.solarIso.localeCompare(a.solarIso) || b.createdAt.localeCompare(a.createdAt));
+    const hTitle = l === 'vi' ? (info.lunarDay <= 10 ? 'Mùng ' + info.lunarDay : info.lunarDay) + ' tháng ' + info.lunarMonth + (info.isLeapMonth?' nhuận':'') : 'Lunar Day ' + info.lunarDay + ', Month ' + info.lunarMonth + (info.isLeapMonth?' (Leap)':'');
+
+    root.innerHTML =
+      '<div class="grid-today">' +
+        '<div class="stack">' +
+          '<section class="card">' +
+            '<div class="hero-top"><span>' + fmtSolar(y,m,d,l) + '</span>' +
+              (state.activeDate !== tIso ? '<button type="button" class="link-btn" id="resetTodayBtn">' + (l==='vi'?'Về hôm nay':'Back to today') + '</button>' : '') +
+            '</div>' +
+            '<div class="hero-body">' + moonSvg(info.moonPhase.index, 74) +
+              '<div><div class="small gold">' + info.moonPhase.name[l] + '</div>' +
+              '<h1 class="hero-title tabular">' + hTitle + '</h1>' +
+              '<p class="hero-guidance">' + info.moonPhase.guidance[l] + '</p></div>' +
+            '</div>' +
+            '<div class="meta-grid">' +
+              '<div><p class="meta-label">'+(l==='vi'?'Năm':'Year')+'</p><p class="meta-val">'+info.canChiYear[l]+'</p></div>' +
+              '<div><p class="meta-label">'+(l==='vi'?'Ngày':'Day')+'</p><p class="meta-val">'+info.canChiDay[l]+'</p></div>' +
+              '<div><p class="meta-label">'+(l==='vi'?'Tiết khí':'Solar Term')+'</p><p class="meta-val">'+info.solarTerm[l]+'</p></div>' +
+              '<div><p class="meta-label">'+(l==='vi'?'Độ sáng':'Illumination')+'</p><p class="meta-val gold-soft tabular">'+info.moonPhase.illumination+'% ('+info.moonPhase.age.toFixed(1)+(l==='vi'?' ngày)':' d)')+'</p></div>' +
+            '</div>' +
+          '</section>' +
+          '<section class="card">' +
+            '<div class="hero-top"><h2 class="section-title">'+(state.editingId?(l==='vi'?'Cập nhật giấc mơ':'Update Dream'):(l==='vi'?'Ghi nhanh giấc mơ':'Quick Dream Entry'))+'</h2><span class="tabular">'+d+'/'+m+'/'+y+'</span></div>' +
+            '<form id="dreamForm" class="stack" style="margin-top:16px;gap:14px">' +
+              '<input id="fTitle" type="text" value="'+esc(state.formTitle)+'" placeholder="'+(l==='vi'?'Tên giấc mơ ngắn gọn…':'Brief dream title…')+'" />' +
+              '<textarea id="fContent" placeholder="'+(l==='vi'?'Hãy ghi lại hình ảnh, âm thanh, cảm xúc bạn còn nhớ…':'Describe imagery, feelings, and details you remember…')+'">'+esc(state.formContent)+'</textarea>' +
+              '<div><div class="small muted">'+(l==='vi'?'Cảm xúc khi thức giấc':'Waking Feeling')+'</div><div class="mood-row">' +
+                MOODS.map(md => '<button type="button" class="mood-btn '+(state.formMood===md.value?'active':'')+'" data-mood="'+md.value+'">'+moodSvg(md.value,state.formMood===md.value)+'<span>'+md[l]+'</span></button>').join('') +
+              '</div></div>' +
+              '<div><div class="hero-top"><span>'+(l==='vi'?'Biểu tượng xuất hiện':'Symbols Present')+'</span><button type="button" class="link-btn" id="toggleSymsBtn">'+(state.showAllSyms?(l==='vi'?'Thu gọn':'Hide'):(l==='vi'?'Xem đủ ' + symbols_db.length + ' biểu tượng':'Show all ' + symbols_db.length))+'</button></div><div class="tag-wrap">' +
+                syms.map(s => '<button type="button" class="tag-btn '+(state.formSymbols.includes(s.id)?'active':'')+'" data-sym="'+s.id+'">'+esc(s.title[l])+'</button>').join('') +
+              '</div></div>' +
+              '<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="submit" class="btn-primary">'+(state.editingId?(l==='vi'?'Cập nhật':'Update'):(l==='vi'?'Lưu giấc mơ':'Save Dream'))+'</button>' +
+                (state.editingId?'<button type="button" class="btn-secondary" id="cancelEditBtn">'+(l==='vi'?'Hủy':'Cancel')+'</button>':'') +
+              '</div>' +
+            '</form>' +
+          '</section>' +
+        '</div>' +
+        '<div class="stack">' +
+          '<section class="card">' +
+            '<div class="hero-top" style="padding-bottom:10px;border-bottom:1px solid var(--border)"><h2 class="section-title">'+(l==='vi'?'Nhật ký đã lưu':'Saved Entries')+'</h2><span class="tabular">'+sorted.length+'</span></div>' +
+            (sorted.length === 0 ? '<p class="small muted" style="padding:24px 0;text-align:center">'+(l==='vi'?'Chưa có giấc mơ nào. Dữ liệu được lưu riêng tư ngay trên máy.':'No dreams yet. Entries remain private on this device.')+'</p>' :
+              '<ul class="entry-list">' + sorted.map(en => {
+                const [ey,em,ed] = parseIso(en.solarIso);
+                const md = MOODS.find(x => x.value === en.mood);
+                return '<li class="entry-item"><button type="button" class="entry-btn" data-open-entry="'+en.id+'">' +
+                  moonSvg(en.lunarSnapshot.moonPhaseIndex, 34) +
+                  '<div style="min-width:0;flex:1"><h3 class="entry-title">'+esc(en.title)+'</h3>' +
+                  '<p class="entry-meta tabular">'+ed+'/'+em+'/'+ey+' · '+fmtLunar(en.lunarSnapshot.lunarDay,en.lunarSnapshot.lunarMonth,en.lunarSnapshot.isLeapMonth,l)+' · '+(md?md[l]:'')+'</p>' +
+                  '<p class="entry-snippet">'+esc(en.content)+'</p></div></button></li>';
+              }).join('') + '</ul>') +
+          '</section>' +
+          '<section class="card">' +
+            '<div class="small" style="font-weight:600">'+(l==='vi'?'Sao lưu dữ liệu':'Data Backup')+'</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
+              '<button type="button" class="btn-secondary" id="exportBtn">'+(l==='vi'?'Xuất JSON':'Export JSON')+'</button>' +
+              '<button type="button" class="btn-secondary" id="importBtn">'+(l==='vi'?'Nhập JSON':'Import JSON')+'</button>' +
+            '</div>' +
+          '</section>' +
+        '</div>' +
+      '</div>';
+
+    const rt = document.getElementById('resetTodayBtn');
+    if (rt) rt.onclick = () => { state.activeDate = tIso; render(); };
+    document.getElementById('fTitle').oninput = e => { state.formTitle = e.target.value; };
+    document.getElementById('fContent').oninput = e => { state.formContent = e.target.value; };
+    document.querySelectorAll('[data-mood]').forEach(b => b.onclick = () => { state.formMood = Number(b.dataset.mood); render(); });
+    document.querySelectorAll('[data-sym]').forEach(b => b.onclick = () => {
+      const id = b.dataset.sym;
+      state.formSymbols = state.formSymbols.includes(id) ? state.formSymbols.filter(x => x !== id) : [...state.formSymbols, id];
+      render();
+    });
+    document.getElementById('toggleSymsBtn').onclick = () => { state.showAllSyms = !state.showAllSyms; render(); };
+    const ce = document.getElementById('cancelEditBtn');
+    if (ce) ce.onclick = () => { state.editingId = null; state.formTitle = ''; state.formContent = ''; state.formMood = 3; state.formSymbols = []; render(); };
+    document.getElementById('dreamForm').onsubmit = e => {
+      e.preventDefault();
+      const title = state.formTitle.trim(), content = state.formContent.trim();
+      if (!title && !content) { toast(l==='vi'?'Vui lòng nhập tiêu đề hoặc nội dung.':'Please enter a title or note.'); return; }
+      const snapInfo = getLunarInfo(d, m, y);
+      const entry = {
+        id: state.editingId || ('dream-' + Date.now()),
+        solarIso: state.activeDate,
+        createdAt: new Date().toISOString(),
+        title: title || content.slice(0, 48),
+        content: content || title,
+        mood: state.formMood,
+        symbolIds: [...state.formSymbols],
+        lunarSnapshot: {
+          lunarDay: snapInfo.lunarDay, lunarMonth: snapInfo.lunarMonth, lunarYear: snapInfo.lunarYear,
+          isLeapMonth: snapInfo.isLeapMonth, canChiYear: snapInfo.canChiYear, canChiDay: snapInfo.canChiDay,
+          solarTerm: snapInfo.solarTerm, moonPhaseIndex: snapInfo.moonPhase.index,
+          moonPhaseName: snapInfo.moonPhase.name, illumination: snapInfo.moonPhase.illumination
+        }
+      };
+      state.entries = state.editingId ? state.entries.map(x => x.id === state.editingId ? entry : x) : [entry, ...state.entries];
+      saveAll();
+      state.editingId = null; state.formTitle = ''; state.formContent = ''; state.formMood = 3; state.formSymbols = []; state.showAllSyms = false;
+      toast(l==='vi'?'Đã lưu vào nhật ký cục bộ.':'Saved locally.');
+      render();
+    };
+    document.querySelectorAll('[data-open-entry]').forEach(b => b.onclick = () => {
+      state.modal = { type: 'entry', id: b.dataset.openEntry, confirmDel: false }; renderModal();
+    });
+    document.getElementById('exportBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify({ app: 'Lunar Dream & Mindful Journal', version: 1, exportedAt: new Date().toISOString(), entries: state.entries }, null, 2)], { type: 'application/json' });
+      const u = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = u; a.download = 'lunar-dream-journal-' + todayIso() + '.json'; a.click(); URL.revokeObjectURL(u);
+    };
+    document.getElementById('importBtn').onclick = () => document.getElementById('importInput').click();
+  }
+  function renderSymbols(root) {
+    const l = state.lang, q = norm(state.symQuery);
+    const cats = ['all','nature','elements','celestial','architecture','objects','sensations'];
+    const list = symbols_db.filter(s => {
+      if (state.symCat !== 'all' && s.category !== state.symCat) return false;
+      if (!q) return true;
+      return norm(s.title.vi+' '+s.title.en+' '+s.keywords.vi+' '+s.keywords.en+' '+s.psychological_meaning.vi+' '+s.psychological_meaning.en).includes(q);
+    });
+    root.innerHTML =
+      '<div><h1 class="hero-title">'+(l==='vi'?'Từ điển Biểu tượng Tâm lý':'Mindful Symbol Dictionary')+'</h1>' +
+      '<p class="small muted" style="margin:6px 0 16px">'+(l==='vi'?symbols_db.length + ' hình ảnh phổ biến theo hướng chánh niệm và tâm lý học tích cực.':symbols_db.length + ' motifs viewed through mindfulness and positive reflective psychology.')+'</p>' +
+      '<input id="symSearch" type="search" value="'+esc(state.symQuery)+'" placeholder="'+(l==='vi'?'Tìm biểu tượng (nước, bay, cầu, la bàn, bridge…)':'Search symbols (water, bridge, compass, bão…)')+'" style="max-width:480px" />' +
+      '<div class="cat-bar">' + cats.map(c => '<button type="button" class="cat-btn '+(state.symCat===c?'active':'')+'" data-cat="'+c+'">'+(c==='all'?(l==='vi'?'Tất cả':'All'):CAT_LABELS[c][l])+'</button>').join('') + '</div>' +
+      '<div class="sym-grid">' + list.map(s =>
+        '<button type="button" class="sym-card" data-open-sym="'+s.id+'">' +
+          '<span class="small muted">'+CAT_LABELS[s.category][l]+'</span>' +
+          '<span class="serif" style="font-size:18px;font-weight:500">'+esc(s.title[l])+'</span>' +
+          '<span style="font-size:13px;color:#CBD5E1;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">'+esc(s.psychological_meaning[l])+'</span>' +
+          '<span class="small gold-soft" style="font-style:italic;margin-top:auto;padding-top:6px">“'+esc(s.reflection_prompt[l])+'”</span>' +
+        '</button>'
+      ).join('') + '</div></div>';
+    document.getElementById('symSearch').oninput = e => {
+      state.symQuery = e.target.value;
+      const pos = e.target.selectionStart;
+      render();
+      const inp = document.getElementById('symSearch');
+      if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+    };
+    document.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { state.symCat = b.dataset.cat; render(); });
+    document.querySelectorAll('[data-open-sym]').forEach(b => b.onclick = () => { state.modal = { type: 'symbol', id: b.dataset.openSym }; renderModal(); });
+  }
+  function renderCalendar(root) {
+    const l = state.lang, y = state.calYear, m = state.calMonth, tIso = todayIso();
+    const first = new Date(y, m - 1, 1), off = (first.getDay() + 6) % 7;
+    const days = new Date(y, m, 0).getDate(), total = Math.ceil((off + days) / 7) * 7;
+    const wds = l === 'vi' ? ['T2','T3','T4','T5','T6','T7','CN'] : ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    const map = {};
+    state.entries.forEach(e => { (map[e.solarIso] = map[e.solarIso] || []).push(e); });
+    const cells = [];
+    for (let i = 0; i < total; i++) {
+      const dt = new Date(y, m - 1, 1 - off + i);
+      const cy = dt.getFullYear(), cm = dt.getMonth() + 1, cd = dt.getDate();
+      const iso = toIso(cy, cm, cd), li = getLunarInfo(cd, cm, cy);
+      const cls = ['cal-cell', (cm!==m||cy!==y)?'out':'', iso===tIso?'today':'', iso===state.calSelected?'sel':''].join(' ');
+      const dot = (map[iso] && map[iso].length) ? '<span class="cal-dot"></span>' : '';
+      const lTxt = li.lunarDay === 1 ? li.lunarDay+'/'+li.lunarMonth : li.lunarDay;
+      const lCls = 'cal-lunar tabular' + (li.lunarDay===1?' m1':li.lunarDay===15?' r15':'');
+      cells.push('<button type="button" class="'+cls+'" data-day="'+iso+'"><div style="display:flex;justify-content:space-between;align-items:center;width:100%"><strong class="tabular" style="font-size:14px">'+cd+'</strong>'+dot+'</div><span class="'+lCls+'">'+lTxt+'</span></button>');
+    }
+    const [sy, sm, sd] = parseIso(state.calSelected);
+    const sInfo = getLunarInfo(sd, sm, sy);
+    const sEntries = map[state.calSelected] || [];
+    root.innerHTML =
+      '<div class="grid-cal">' +
+        '<section class="card">' +
+          '<div class="cal-head"><h1 class="hero-title tabular">'+(l==='vi'?'Tháng '+m+', '+y:MONTHS_EN[m-1]+' '+y)+'</h1>' +
+          '<div class="cal-nav"><button type="button" class="btn-secondary" id="calToday">'+(l==='vi'?'Hôm nay':'Today')+'</button>' +
+          '<button type="button" class="btn-secondary" id="calPrev">‹</button><button type="button" class="btn-secondary" id="calNext">›</button></div></div>' +
+          '<div class="cal-grid">'+wds.map(w=>'<div class="cal-wd">'+w+'</div>').join('')+cells.join('')+'</div>' +
+        '</section>' +
+        '<section class="card stack">' +
+          '<div><p class="small muted">'+fmtSolar(sy,sm,sd,l)+'</p>' +
+          '<div class="hero-body">'+moonSvg(sInfo.moonPhase.index, 54)+'<div><div class="serif" style="font-size:20px;font-weight:500">'+fmtLunar(sInfo.lunarDay,sInfo.lunarMonth,sInfo.isLeapMonth,l)+'</div><div class="small gold-soft">'+sInfo.moonPhase.name[l]+' · '+sInfo.moonPhase.illumination+'%</div><div class="small muted">'+sInfo.solarTerm[l]+' · '+sInfo.canChiDay[l]+'</div></div></div></div>' +
+          '<div style="border-top:1px solid var(--border);padding-top:14px"><div class="small" style="font-weight:600">'+(l==='vi'?'Giấc mơ trong ngày':'Dreams on this date')+' ('+sEntries.length+')</div>' +
+          (sEntries.length === 0 ? '<p class="small muted" style="margin-top:10px">'+(l==='vi'?'Chưa có giấc mơ nào.':'No entries logged.')+'</p>' :
+            '<ul class="entry-list">'+sEntries.map(en => '<li class="entry-item"><button type="button" class="entry-btn" data-open-entry="'+en.id+'"><div><h3 class="entry-title">'+esc(en.title)+'</h3><p class="entry-snippet">'+esc(en.content)+'</p></div></button></li>').join('')+'</ul>') +
+          '<button type="button" class="btn-primary" id="writeDayBtn" style="width:100%;margin-top:14px">'+(l==='vi'?'Ghi giấc mơ cho ngày này':'Write dream for this date')+'</button></div>' +
+        '</section>' +
+      '</div>';
+    document.getElementById('calToday').onclick = () => { const n = new Date(); state.calYear = n.getFullYear(); state.calMonth = n.getMonth()+1; state.calSelected = todayIso(); render(); };
+    document.getElementById('calPrev').onclick = () => { if (state.calMonth===1){state.calYear--;state.calMonth=12;}else state.calMonth--; render(); };
+    document.getElementById('calNext').onclick = () => { if (state.calMonth===12){state.calYear++;state.calMonth=1;}else state.calMonth++; render(); };
+    document.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { state.calSelected = b.dataset.day; const [dy,dm]=parseIso(b.dataset.day); state.calYear=dy; state.calMonth=dm; render(); });
+    document.querySelectorAll('[data-open-entry]').forEach(b => b.onclick = () => { state.modal = { type: 'entry', id: b.dataset.openEntry, confirmDel: false }; renderModal(); });
+    document.getElementById('writeDayBtn').onclick = () => { state.activeDate = state.calSelected; state.editingId = null; state.tab = 'today'; render(); window.scrollTo(0,0); };
+  }
+  function renderModal() {
+    const r = document.getElementById('modalRoot'), l = state.lang;
+    if (!state.modal) { r.innerHTML = ''; return; }
+    if (state.modal.type === 'symbol') {
+      const s = symbols_db.find(x => x.id === state.modal.id); if (!s) { r.innerHTML = ''; return; }
+      r.innerHTML = '<div class="modal-backdrop" id="mBg"><div class="modal"><div class="hero-top"><span>'+CAT_LABELS[s.category][l]+'</span><button type="button" class="btn-secondary" id="mClose">'+(l==='vi'?'Đóng':'Close')+'</button></div>' +
+        '<h2 class="hero-title" style="margin-top:8px">'+esc(s.title[l])+'</h2>' +
+        '<p class="small gold" style="margin-top:16px;font-weight:600">'+(l==='vi'?'Góc nhìn tâm lý':'Psychological Insight')+'</p>' +
+        '<p style="font-size:15px;line-height:1.7;color:#E2E8F0;margin-top:6px">'+esc(s.psychological_meaning[l])+'</p>' +
+        '<p class="small muted" style="margin-top:16px;font-weight:600">'+(l==='vi'?'Câu hỏi tự chiêm nghiệm':'Reflection Prompt')+'</p>' +
+        '<p class="serif gold-soft" style="font-size:16px;font-style:italic;line-height:1.6;margin-top:6px">“'+esc(s.reflection_prompt[l])+'”</p>' +
+        '<button type="button" class="btn-primary" id="mLog" style="width:100%;margin-top:20px">'+(l==='vi'?'Ghi giấc mơ với biểu tượng này':'Log a dream with this symbol')+'</button></div></div>';
+      document.getElementById('mClose').onclick = () => { state.modal = null; renderModal(); };
+      document.getElementById('mBg').onclick = e => { if (e.target.id === 'mBg') { state.modal = null; renderModal(); } };
+      document.getElementById('mLog').onclick = () => {
+        if (!state.formSymbols.includes(s.id)) state.formSymbols.push(s.id);
+        state.showAllSyms = true; state.modal = null; state.tab = 'today'; renderModal(); render();
+      };
+    } else if (state.modal.type === 'entry') {
+      const en = state.entries.find(x => x.id === state.modal.id); if (!en) { r.innerHTML = ''; return; }
+      const [ey,em,ed] = parseIso(en.solarIso);
+      const md = MOODS.find(x => x.value === en.mood);
+      const syms = en.symbolIds.map(id => symbols_db.find(s => s.id === id)).filter(Boolean);
+      r.innerHTML = '<div class="modal-backdrop" id="mBg"><div class="modal"><div class="hero-top"><span>'+fmtSolar(ey,em,ed,l)+'</span><button type="button" class="btn-secondary" id="mClose">'+(l==='vi'?'Đóng':'Close')+'</button></div>' +
+        '<div class="hero-body" style="margin-top:12px">'+moonSvg(en.lunarSnapshot.moonPhaseIndex, 44)+'<div><div class="small gold-soft">'+fmtLunar(en.lunarSnapshot.lunarDay,en.lunarSnapshot.lunarMonth,en.lunarSnapshot.isLeapMonth,l)+' · '+en.lunarSnapshot.moonPhaseName[l]+'</div><div class="small muted">'+en.lunarSnapshot.solarTerm[l]+' · '+en.lunarSnapshot.canChiDay[l]+' · '+(md?md[l]:'')+'</div></div></div>' +
+        '<h2 class="hero-title" style="margin-top:16px">'+esc(en.title)+'</h2>' +
+        '<p style="white-space:pre-wrap;font-size:15px;line-height:1.7;color:#E2E8F0;margin-top:12px">'+esc(en.content)+'</p>' +
+        (syms.length ? '<div class="tag-wrap" style="margin-top:16px">'+syms.map(s => '<span class="tag-btn active">'+esc(s.title[l])+'</span>').join('')+'</div>' : '') +
+        '<div style="display:flex;justify-content:space-between;gap:10px;margin-top:22px">' +
+          (state.modal.confirmDel
+            ? '<button type="button" class="btn-secondary" id="mCancelDel">'+(l==='vi'?'Hủy':'Cancel')+'</button><button type="button" class="btn-danger" id="mConfirmDel">'+(l==='vi'?'Xác nhận xóa':'Confirm delete')+'</button>'
+            : '<button type="button" class="btn-danger" id="mDel">'+(l==='vi'?'Xóa':'Delete')+'</button><button type="button" class="btn-primary" id="mEdit">'+(l==='vi'?'Sửa':'Edit')+'</button>') +
+        '</div></div></div>';
+      document.getElementById('mClose').onclick = () => { state.modal = null; renderModal(); };
+      document.getElementById('mBg').onclick = e => { if (e.target.id === 'mBg') { state.modal = null; renderModal(); } };
+      if (state.modal.confirmDel) {
+        document.getElementById('mCancelDel').onclick = () => { state.modal.confirmDel = false; renderModal(); };
+        document.getElementById('mConfirmDel').onclick = () => {
+          state.entries = state.entries.filter(x => x.id !== en.id); saveAll();
+          state.modal = null; renderModal(); toast(l==='vi'?'Đã xóa bản ghi.':'Deleted.'); render();
+        };
+      } else {
+        document.getElementById('mDel').onclick = () => { state.modal.confirmDel = true; renderModal(); };
+        document.getElementById('mEdit').onclick = () => {
+          state.editingId = en.id; state.activeDate = en.solarIso; state.formTitle = en.title; state.formContent = en.content;
+          state.formMood = en.mood; state.formSymbols = [...en.symbolIds]; state.showAllSyms = true;
+          state.modal = null; state.tab = 'today'; renderModal(); render(); window.scrollTo(0,0);
+        };
+      }
+    }
+  }
+  function render() {
+    document.documentElement.lang = state.lang;
+    renderNav();
+    const root = document.getElementById('app');
+    if (state.tab === 'today') renderToday(root);
+    else if (state.tab === 'symbols') renderSymbols(root);
+    else renderCalendar(root);
+    renderModal();
+  }
+  document.getElementById('brandBtn').onclick = () => { state.tab = 'today'; render(); };
+  document.getElementById('langBtn').onclick = () => { state.lang = state.lang === 'vi' ? 'en' : 'vi'; localStorage.setItem(LS_LANG, state.lang); render(); };
+  document.getElementById('importInput').onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try {
+        const d = JSON.parse(rd.result), list = Array.isArray(d) ? d : d.entries;
+        if (!Array.isArray(list)) throw new Error();
+        const byId = {};
+        state.entries.forEach(x => byId[x.id] = x);
+        list.forEach(x => { if (x && x.id && x.solarIso && x.lunarSnapshot) byId[x.id] = x; });
+        state.entries = Object.values(byId); saveAll();
+        toast(state.lang==='vi'?'Đã nhập dữ liệu nhật ký.':'Backup imported.'); render();
+      } catch { toast(state.lang==='vi'?'Tệp JSON không hợp lệ.':'Invalid JSON file.'); }
+    };
+    rd.readAsText(f); e.target.value = '';
+  };
+  render();
+})();
+</script>
+</body>
+</html>
