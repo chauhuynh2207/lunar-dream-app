@@ -3,6 +3,7 @@ import {Compass, Heart, Leaf, PenLine, Search, Users, X} from 'lucide-react';
 import {DREAM_SYMBOLS} from '../data/symbols';
 import {CATEGORY_LABELS, UI_COPY, normalizeText} from '../lib/i18n';
 import type {DreamSymbol, Lang, SymbolCategory} from '../types';
+import {MysticForestSvg} from './IllustratedBackgrounds';
 
 interface SymbolsViewProps {
   lang: Lang;
@@ -55,19 +56,19 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
   }, [query, category]);
 
   return (
-    <div className="flex flex-col pb-4">
+    <div className="flex flex-col bg-transparent pb-4">
       {/* Sticky rounded search bar & scrollable category filter */}
-      <div className="sticky top-0 z-20 space-y-2.5 bg-[#090D16]/90 px-4 pb-3 pt-2.5 backdrop-blur-lg">
+      <div className="sticky top-0 z-20 space-y-2.5 border-b border-white/[0.08] bg-[#0B0F1D]/60 px-4 pb-3 pt-2.5 backdrop-blur-md">
         <div className="flex items-baseline justify-between gap-2">
-          <h1 className="font-editorial text-xl font-medium text-[#F8FAFC]">
+          <h1 className="font-editorial text-xl font-medium text-[#F8FAFC] drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]">
             {UI_COPY.symbols.heading[lang]}
           </h1>
-          <span className="text-[11px] text-slate-400 tabular-nums">{filtered.length}</span>
+          <span className="text-[11px] text-slate-300 tabular-nums">{filtered.length}</span>
         </div>
 
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-300"
             strokeWidth={1.6}
             aria-hidden="true"
           />
@@ -76,7 +77,7 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={UI_COPY.symbols.searchPlaceholder[lang]}
-            className="min-h-[42px] w-full rounded-full border border-white/10 bg-white/[0.05] pl-10 pr-9 text-[13px] text-[#F8FAFC] placeholder:text-slate-500 transition-colors focus:border-[#EAB308]/60 focus:outline-none"
+            className="min-h-[42px] w-full rounded-full border border-white/10 bg-[#0B0F1D]/70 pl-10 pr-9 text-[13px] text-[#F8FAFC] placeholder:text-slate-400 backdrop-blur-md transition-colors focus:border-[#EAB308]/60 focus:outline-none"
           />
           {query && (
             <button
@@ -118,10 +119,10 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
       </div>
 
       {/* 2-Column Symbol Grid */}
-      <div className="px-4 pt-1">
+      <div className="px-4 pt-3">
         {filtered.length === 0 ? (
-          <div className="glass-card rounded-2xl px-5 py-10 text-center">
-            <p className="text-xs text-slate-300">{UI_COPY.symbols.noResults[lang]}</p>
+          <div className="rounded-2xl border border-white/10 bg-[#0B0F1D]/70 px-5 py-10 text-center backdrop-blur-md">
+            <p className="text-xs text-slate-200">{UI_COPY.symbols.noResults[lang]}</p>
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-2.5">
@@ -130,7 +131,7 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
                 key={sym.id}
                 type="button"
                 onClick={() => setSelectedSymbol(sym)}
-                className="glass-card group flex min-h-[122px] flex-col items-start rounded-2xl p-3.5 text-left transition-all hover:border-[#EAB308]/40 hover:bg-white/[0.07] active:scale-[0.99] cursor-pointer"
+                className="group flex min-h-[122px] flex-col items-start rounded-2xl border border-white/10 bg-[#0B0F1D]/70 p-3.5 text-left backdrop-blur-md transition-all hover:border-[#EAB308]/45 hover:bg-[#0B0F1D]/82 active:scale-[0.99] cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.3)]"
               >
                 <span className="text-[10px] font-medium text-slate-400">
                   {CATEGORY_LABELS[sym.category][lang]}
@@ -150,7 +151,7 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
       {/* Symbol Reading Bottom Sheet */}
       {selectedSymbol && (
         <div
-          className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm"
+          className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-[#060914]/65 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-labelledby="symbol-sheet-title"
@@ -158,12 +159,15 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
             if (e.target === e.currentTarget) setSelectedSymbol(null);
           }}
         >
-          <div className="animate-sheet-up flex max-h-[85dvh] w-full max-w-md flex-col rounded-t-[28px] border border-white/10 bg-[#0F1420]/95 shadow-[0_-20px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl">
-            <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-white/15" aria-hidden="true" />
+          {/* Full-screen Mystic Midnight Forest SVG behind the detail sheet */}
+          <MysticForestSvg className="fixed inset-0 z-0 h-full w-full" />
 
-            <div className="flex shrink-0 items-start justify-between gap-3 border-b border-white/[0.08] px-5 py-3.5">
+          <div className="animate-sheet-up relative z-10 flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[28px] border-t border-white/15 bg-transparent shadow-[0_-24px_70px_rgba(0,0,0,0.65)]">
+            <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-white/25" aria-hidden="true" />
+
+            <div className="flex shrink-0 items-start justify-between gap-3 border-b border-white/10 bg-[#0B0F1D]/55 px-5 py-3.5 backdrop-blur-md">
               <div>
-                <p className="text-[10px] font-medium text-slate-400">
+                <p className="text-[10px] font-medium text-slate-300">
                   {CATEGORY_LABELS[selectedSymbol.category][lang]}
                 </p>
                 <h2
@@ -172,7 +176,7 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
                 >
                   {selectedSymbol.name[lang]}
                 </h2>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-slate-300/90">
                   {selectedSymbol.name[lang === 'vi' ? 'en' : 'vi']}
                 </p>
               </div>
@@ -180,18 +184,18 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
                 type="button"
                 onClick={() => setSelectedSymbol(null)}
                 aria-label={UI_COPY.today.closeBtn[lang]}
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white cursor-pointer"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#0B0F1D]/60 text-slate-200 hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" strokeWidth={1.7} />
               </button>
             </div>
 
-            <div className="calm-scroll flex-1 overflow-y-auto px-5 py-5 space-y-4 pb-safe">
-              <p className="text-[13.5px] leading-[1.7] text-slate-200">
+            <div className="calm-scroll flex-1 overflow-y-auto bg-transparent px-5 py-5 space-y-4 pb-safe">
+              <p className="rounded-2xl border border-white/10 bg-[#0B0F1D]/70 p-4 text-[13.5px] leading-[1.7] text-slate-100 backdrop-blur-md">
                 {selectedSymbol.insight[lang]}
               </p>
 
-              <div className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+              <div className="divide-y divide-white/[0.08] overflow-hidden rounded-2xl border border-white/10 bg-[#0B0F1D]/70 backdrop-blur-md">
                 {[
                   {
                     key: 'emotional',
@@ -248,8 +252,8 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
                 })}
               </div>
 
-              <div className="rounded-2xl border border-[#EAB308]/20 bg-[#EAB308]/[0.05] p-4">
-                <p className="text-[11px] font-medium text-slate-400">
+              <div className="rounded-2xl border border-[#EAB308]/35 bg-[#0B0F1D]/72 p-4 backdrop-blur-md">
+                <p className="text-[11px] font-medium text-slate-300">
                   {UI_COPY.symbols.promptLabel[lang]}
                 </p>
                 <p className="mt-1.5 font-editorial text-[15px] italic leading-relaxed text-[#FDE68A]">

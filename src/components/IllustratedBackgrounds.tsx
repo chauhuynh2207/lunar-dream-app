@@ -397,3 +397,191 @@ export const EastAsianMoonLakeSvg: React.FC<{className?: string}> = ({className 
     </svg>
   );
 };
+
+/**
+ * 100% Offline Illustrated SVG Background:
+ * "Mystic Midnight Forest & Subconscious Sanctuary" — indigo-to-violet night sky,
+ * soft rolling hills, ancient forest tree silhouettes, distant canopy mist, pinpoint stars,
+ * and glowing warm-gold floating fireflies (#FDE68A).
+ */
+export const MysticForestSvg: React.FC<{className?: string}> = ({className = ''}) => {
+  const uid = React.useId().replace(/:/g, '');
+  const skyId = `mf-sky-${uid}`;
+  const mistId = `mf-mist-${uid}`;
+  const glowId = `mf-glow-${uid}`;
+  const fireflyGlowId = `mf-ff-${uid}`;
+  const blurLgId = `mf-blurlg-${uid}`;
+  const blurSmId = `mf-blursm-${uid}`;
+
+  const stars: Array<[number, number, number, string, number]> = [
+    [32, 48, 1.1, '#F8FAFC', 0.78],
+    [84, 34, 0.85, '#DDD6FE', 0.65],
+    [138, 76, 1.2, '#FEF3C7', 0.82],
+    [196, 44, 0.9, '#F8FAFC', 0.68],
+    [254, 62, 1.1, '#E0E7FF', 0.76],
+    [312, 38, 1.3, '#FDE68A', 0.85],
+    [366, 78, 0.95, '#F8FAFC', 0.7],
+    [54, 134, 1.0, '#E0E7FF', 0.66],
+    [116, 152, 0.9, '#F8FAFC', 0.62],
+    [176, 122, 1.25, '#FEF3C7', 0.8],
+    [228, 148, 0.85, '#DDD6FE', 0.64],
+    [292, 118, 1.0, '#F8FAFC', 0.72],
+    [348, 162, 1.1, '#FDE68A', 0.74],
+    [42, 214, 0.9, '#F8FAFC', 0.58],
+    [154, 206, 1.0, '#E0E7FF', 0.6],
+    [264, 218, 0.95, '#FEF3C7', 0.64],
+    [372, 232, 0.9, '#DDD6FE', 0.56],
+    [94, 268, 0.85, '#F8FAFC', 0.5],
+    [322, 274, 0.9, '#F8FAFC', 0.54],
+  ];
+
+  // Glowing warm champagne fireflies drifting across forest clearing & upper branches
+  const fireflies: Array<[number, number, number, number]> = [
+    [68, 668, 2.3, 0.92],
+    [118, 612, 1.8, 0.82],
+    [164, 688, 2.6, 0.95],
+    [214, 594, 2.1, 0.88],
+    [252, 656, 2.4, 0.9],
+    [308, 608, 1.9, 0.84],
+    [342, 678, 2.2, 0.88],
+    [92, 514, 1.9, 0.78],
+    [146, 468, 1.6, 0.72],
+    [198, 526, 2.2, 0.86],
+    [276, 488, 1.8, 0.8],
+    [332, 438, 1.6, 0.7],
+    [54, 412, 1.5, 0.68],
+    [224, 384, 1.6, 0.66],
+    [114, 344, 1.4, 0.62],
+    [296, 336, 1.5, 0.64],
+    [182, 742, 2.0, 0.85],
+    [282, 756, 1.8, 0.78],
+    [48, 748, 1.6, 0.74],
+  ];
+
+  return (
+    <svg
+      className={`pointer-events-none select-none ${className}`}
+      viewBox="0 0 400 860"
+      preserveAspectRatio="xMidYMid slice"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id={skyId} x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#090D1A" />
+          <stop offset="48%" stopColor="#141830" />
+          <stop offset="78%" stopColor="#1D2142" />
+          <stop offset="100%" stopColor="#0E1226" />
+        </linearGradient>
+
+        <radialGradient id={glowId} cx="50%" cy="62%" r="52%">
+          <stop offset="0%" stopColor="#FDE68A" stopOpacity="0.2" />
+          <stop offset="42%" stopColor="#6366F1" stopOpacity="0.16" />
+          <stop offset="100%" stopColor="#090D1A" stopOpacity="0" />
+        </radialGradient>
+
+        <linearGradient id={mistId} x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#A5B4FC" stopOpacity="0" />
+          <stop offset="48%" stopColor="#818CF8" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#141830" stopOpacity="0" />
+        </linearGradient>
+
+        <radialGradient id={fireflyGlowId} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#FEF3C7" stopOpacity="0.95" />
+          <stop offset="35%" stopColor="#FDE68A" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#FDE68A" stopOpacity="0" />
+        </radialGradient>
+
+        <filter id={blurLgId} x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="20" />
+        </filter>
+        <filter id={blurSmId} x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="3.5" />
+        </filter>
+      </defs>
+
+      {/* Indigo-to-Midnight-Violet Sky */}
+      <rect width="400" height="860" fill={`url(#${skyId})`} />
+
+      {/* Warm Atmospheric Clearing Glow behind the Forest */}
+      <ellipse cx="200" cy="540" rx="220" ry="210" fill={`url(#${glowId})`} />
+
+      {/* Subtle Upper Canopy Nebula Puff */}
+      <g filter={`url(#${blurLgId})`}>
+        <ellipse cx="96" cy="180" rx="120" ry="90" fill="#4F46E5" opacity="0.2" />
+        <ellipse cx="316" cy="240" rx="115" ry="95" fill="#7C3AED" opacity="0.18" />
+      </g>
+
+      {/* Delicate Sky Stars */}
+      <g>
+        {stars.map(([cx, cy, r, fill, opacity], idx) => (
+          <circle key={idx} cx={cx} cy={cy} r={r} fill={fill} opacity={opacity} />
+        ))}
+      </g>
+
+      {/* Soft Distant Rolling Hills & Mist Layers */}
+      <path
+        d="M 0 584 Q 76 522 162 562 T 326 534 Q 368 524 400 554 L 400 860 L 0 860 Z"
+        fill="#1E2247"
+        opacity="0.72"
+      />
+      <ellipse cx="200" cy="596" rx="240" ry="52" fill={`url(#${mistId})`} filter={`url(#${blurLgId})`} />
+
+      {/* Mid-distance Pine Ridge Silhouettes */}
+      <g fill="#121633" opacity="0.9">
+        <path d="M 0 648 Q 88 594 188 632 T 400 606 L 400 860 L 0 860 Z" />
+        {/* Stylized layered distant evergreens */}
+        <polygon points="48,548 64,616 32,616" />
+        <polygon points="48,522 60,578 36,578" />
+        <polygon points="88,568 102,626 74,626" />
+        <polygon points="132,584 144,634 120,634" />
+        <polygon points="272,566 286,626 258,626" />
+        <polygon points="316,544 334,616 298,616" />
+        <polygon points="316,518 328,576 304,576" />
+        <polygon points="362,554 378,618 346,618" />
+      </g>
+
+      {/* Ancient Majestic Trees Framing Left & Right */}
+      <g fill="#0A0D1E">
+        {/* Left ancient oak/banyan silhouette */}
+        <path d="M 0 432 Q 36 424 62 456 Q 94 468 104 510 Q 112 544 82 564 Q 76 626 90 718 L 0 718 Z" opacity="0.95" />
+        <path d="M 38 698 Q 44 612 36 534 Q 32 496 62 468" stroke="#0A0D1E" strokeWidth="14" fill="none" strokeLinecap="round" />
+        <ellipse cx="32" cy="492" rx="64" ry="44" />
+        <ellipse cx="78" cy="526" rx="48" ry="34" />
+        <ellipse cx="18" cy="442" rx="52" ry="36" />
+        <ellipse cx="64" cy="462" rx="42" ry="28" />
+
+        {/* Right ancient curving forest tree */}
+        <path d="M 400 412 Q 354 416 332 452 Q 294 468 292 518 Q 294 556 326 574 Q 332 634 318 724 L 400 724 Z" opacity="0.95" />
+        <ellipse cx="364" cy="476" rx="66" ry="46" />
+        <ellipse cx="318" cy="518" rx="48" ry="36" />
+        <ellipse cx="378" cy="422" rx="54" ry="38" />
+        <ellipse cx="332" cy="448" rx="42" ry="28" />
+      </g>
+
+      {/* Low Subtle Canopy Mist Ribbon */}
+      <ellipse cx="200" cy="692" rx="235" ry="44" fill={`url(#${mistId})`} filter={`url(#${blurLgId})`} />
+
+      {/* Soft Foreground Rolling Forest Floor Hills */}
+      <path
+        d="M 0 722 Q 96 668 206 716 T 400 694 L 400 860 L 0 860 Z"
+        fill="#080B19"
+      />
+      <path
+        d="M 0 778 Q 112 732 234 768 T 400 748 L 400 860 L 0 860 Z"
+        fill="#04060F"
+      />
+
+      {/* Luminous Floating Warm-Gold Fireflies (#FDE68A) */}
+      <g>
+        {fireflies.map(([cx, cy, r, op], idx) => (
+          <g key={idx} opacity={op}>
+            <circle cx={cx} cy={cy} r={r * 4.8} fill={`url(#${fireflyGlowId})`} />
+            <circle cx={cx} cy={cy} r={r * 1.45} fill="#FDE68A" opacity="0.55" filter={`url(#${blurSmId})`} />
+            <circle cx={cx} cy={cy} r={r * 0.72} fill="#FFFBEB" />
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+};

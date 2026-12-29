@@ -3,7 +3,7 @@ import {BookOpen, CalendarDays, Moon} from 'lucide-react';
 import {CalendarView} from './components/CalendarView';
 import {DreamDetailSheet} from './components/DreamDetailSheet';
 import {DreamEntrySheet} from './components/DreamEntrySheet';
-import {EastAsianMoonLakeSvg} from './components/IllustratedBackgrounds';
+import {EastAsianMoonLakeSvg, MysticForestSvg} from './components/IllustratedBackgrounds';
 import {JournalArchiveSheet} from './components/JournalArchiveSheet';
 import {OfflineBanner} from './components/OfflineBanner';
 import {PWAInstallButton} from './components/PWAInstallButton';
@@ -157,10 +157,12 @@ export default function App() {
             }`}
           />
           <div
-            className={`theme-bg-symbols absolute inset-0 transition-opacity duration-500 ${
+            className={`absolute inset-0 overflow-hidden transition-opacity duration-500 ${
               activeTab === 'symbols' ? 'opacity-100' : 'opacity-0'
             }`}
-          />
+          >
+            <MysticForestSvg className="absolute inset-0 h-full w-full" />
+          </div>
           <div
             className={`absolute inset-0 overflow-hidden transition-opacity duration-500 ${
               activeTab === 'calendar' ? 'opacity-100' : 'opacity-0'
@@ -168,7 +170,7 @@ export default function App() {
           >
             <EastAsianMoonLakeSvg className="absolute inset-0 h-full w-full" />
           </div>
-          {activeTab !== 'calendar' && (
+          {activeTab === 'today' && (
             <>
               <div className="starfield-layer absolute inset-0" />
               <div className="starfield-twinkle absolute inset-0" />
