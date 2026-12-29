@@ -116,7 +116,7 @@ export const DreamEntrySheet: React.FC<DreamEntrySheetProps> = ({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="animate-sheet-up flex max-h-[88dvh] w-full max-w-md flex-col rounded-t-[28px] border border-white/10 bg-[#0F1420]/95 shadow-[0_-20px_60px_rgba(0,0,0,0.7)] backdrop-blur-xl">
+      <div className="animate-sheet-up theme-bg-modal flex max-h-[88dvh] w-full max-w-md flex-col rounded-t-[28px] border border-white/[0.12] shadow-[0_-24px_70px_rgba(0,0,0,0.8)] backdrop-blur-2xl">
         <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-white/15" aria-hidden="true" />
 
         <div className="flex shrink-0 items-center justify-between border-b border-white/[0.08] px-5 py-3.5">

@@ -72,14 +72,18 @@ export const TodayView: React.FC<TodayViewProps> = ({
           {formatSolarHeaderDate(y, m, d, lang)}
         </p>
 
-        {/* Luminous Moon Phase Illustration */}
-        <div className="relative my-2 flex items-center justify-center sm:my-3">
-          <MoonPhaseIcon
-            phaseIndex={lunar.moonPhase.index}
-            size={128}
-            glow
-            className="h-[min(126px,17dvh)] w-[min(126px,17dvh)] drop-shadow-[0_0_24px_rgba(253,230,138,0.18)]"
-          />
+        {/* Luminous 3D-style realistic Moon illustration */}
+        <div className="relative my-2.5 flex items-center justify-center sm:my-3.5">
+          <div className="relative h-[min(142px,18.5dvh)] w-[min(142px,18.5dvh)] aspect-square shrink-0">
+            <MoonPhaseIcon
+              phaseIndex={lunar.moonPhase.index}
+              phase={lunar.moonPhase.phase}
+              size={142}
+              glow
+              detailed
+              className="!h-full !w-full"
+            />
+          </div>
         </div>
 
         {/* Moon Phase Name in elegant Serif */}

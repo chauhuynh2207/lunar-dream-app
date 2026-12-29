@@ -10,7 +10,7 @@ export const UI_COPY = {
     en: 'Lunar Dream & Mindful Journal',
   },
   tabs: {
-    today: {vi: 'Sảnh', en: 'Today'},
+    today: {vi: 'Giấc mơ', en: 'Dreams'},
     symbols: {vi: 'Từ điển', en: 'Symbols'},
     calendar: {vi: 'Lịch Âm', en: 'Calendar'},
   },

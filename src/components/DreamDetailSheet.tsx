@@ -106,7 +106,7 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
         if (e.target === e.currentTarget && !namingOpen) handleClose();
       }}
     >
-      <div className="animate-sheet-up flex max-h-[92dvh] w-full max-w-md flex-col rounded-t-[28px] border border-white/10 bg-[#0D121D]/95 shadow-[0_-20px_60px_rgba(0,0,0,0.72)] backdrop-blur-xl">
+      <div className="animate-sheet-up theme-bg-modal flex max-h-[92dvh] w-full max-w-md flex-col rounded-t-[28px] border border-white/[0.12] shadow-[0_-24px_70px_rgba(0,0,0,0.82)] backdrop-blur-2xl">
         <div
           className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-white/15"
           aria-hidden="true"
@@ -235,7 +235,7 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
                   return (
                     <article
                       key={sym.id}
-                      className="overflow-hidden rounded-[22px] border border-white/10 bg-white/[0.035] backdrop-blur-md"
+                      className="glass-card-reading overflow-hidden rounded-[22px]"
                     >
                       {/* Symbol Card Header */}
                       <div className="flex items-start justify-between gap-3 border-b border-white/[0.07] bg-white/[0.025] px-4 py-3.5">
@@ -363,7 +363,7 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
           {/* PART 3 (BOTTOM): NATURAL RHYTHM & 2 SHARP SELF-INQUIRY QUESTIONS */}
           <section
             aria-label={UI_COPY.today.rhythmAndInquiryLabel[lang]}
-            className="space-y-4 rounded-[22px] border border-white/10 bg-white/[0.035] p-4 backdrop-blur-md"
+            className="glass-card-reading space-y-4 rounded-[22px] p-4"
           >
             <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#FDE68A]">
               {UI_COPY.today.rhythmAndInquiryLabel[lang]}

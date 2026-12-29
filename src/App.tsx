@@ -147,15 +147,31 @@ export default function App() {
   return (
     <div className="min-h-[100dvh] w-full bg-[#05080F] text-[#F8FAFC]">
       {/* Centered Mobile App Frame (100dvh exact height, zero unwanted outer overflow) */}
-      <div className="relative mx-auto flex h-[100dvh] w-full max-w-md flex-col justify-between overflow-hidden bg-[#090D16] sm:border-x sm:border-white/[0.06] sm:shadow-[0_0_80px_rgba(0,0,0,0.7)]">
-        {/* Subtle ambient zenith glow */}
-        <div
-          className="pointer-events-none absolute -top-24 left-1/2 h-56 w-80 -translate-x-1/2 rounded-full bg-[#EAB308]/[0.07] blur-3xl"
-          aria-hidden="true"
-        />
+      <div className="relative mx-auto flex h-[100dvh] w-full max-w-md flex-col justify-between overflow-hidden bg-[#060913] sm:border-x sm:border-white/[0.06] sm:shadow-[0_0_80px_rgba(0,0,0,0.75)]">
+        {/* Themed Atmospheric Backgrounds (100% Offline CSS, smooth crossfade) */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div
+            className={`theme-bg-dreams absolute inset-0 transition-opacity duration-500 ${
+              activeTab === 'today' ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+          <div
+            className={`theme-bg-symbols absolute inset-0 transition-opacity duration-500 ${
+              activeTab === 'symbols' ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+          <div
+            className={`theme-bg-calendar absolute inset-0 transition-opacity duration-500 ${
+              activeTab === 'calendar' ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+          <div className="starfield-layer absolute inset-0" />
+          <div className="starfield-twinkle absolute inset-0" />
+          <div className="mist-drift absolute inset-0" />
+        </div>
 
         {/* Compact 48px Top Header */}
-        <header className="relative z-20 flex h-[48px] shrink-0 items-center justify-between gap-2 border-b border-white/[0.07] bg-[#090D16]/85 px-4 backdrop-blur-md pt-safe">
+        <header className="relative z-20 flex h-[48px] shrink-0 items-center justify-between gap-2 border-b border-white/[0.07] bg-black/20 px-4 backdrop-blur-md pt-safe">
           <button
             type="button"
             onClick={() => setActiveTab('today')}
@@ -242,7 +258,7 @@ export default function App() {
         {/* Fixed 64px Bottom Navigation Bar with safe-area-inset-bottom */}
         <nav
           aria-label="Primary navigation"
-          className="relative z-20 shrink-0 border-t border-white/[0.08] bg-[#090D16]/90 backdrop-blur-lg pb-safe"
+          className="relative z-20 shrink-0 border-t border-white/[0.08] bg-black/30 backdrop-blur-xl pb-safe"
         >
           <div className="grid h-[64px] grid-cols-3 items-center">
             {navItems.map((item) => {
