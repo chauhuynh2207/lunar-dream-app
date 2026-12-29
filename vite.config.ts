@@ -7,46 +7,42 @@ import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
   return {
+    base: '/lunar-dream-app/',
     plugins: [
       react(),
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: [
-          'icon.svg',
-          'apple-touch-icon.png',
-          'pwa-192x192.png',
-          'pwa-512x512.png',
-          'pwa-maskable-512x512.png',
-          'lunar-dream-journal.html',
-        ],
+        base: '/lunar-dream-app/',
+        manifestFilename: 'manifest.json',
         manifest: {
-          id: '/',
+          id: '/lunar-dream-app/',
           name: 'Lunar Dream & Mindful Journal',
           short_name: 'Lunar Dream',
           description:
             'Bilingual offline mindful dream journal with Vietnamese Lunar Calendar (UTC+7), moon phases, solar terms, and 50 psychological symbols.',
+          lang: 'vi',
           theme_color: '#0F172A',
           background_color: '#0F172A',
           display: 'standalone',
-          start_url: '/',
-          scope: '/',
+          start_url: '/lunar-dream-app/',
+          scope: '/lunar-dream-app/',
           orientation: 'portrait-primary',
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: '/lunar-dream-app/pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: '/lunar-dream-app/pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: '/lunar-dream-app/pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -54,7 +50,11 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,json}'],
+          navigateFallback: 'index.html',
+          cleanupOutdatedCaches: true,
+          clientsClaim: true,
+          skipWaiting: true,
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

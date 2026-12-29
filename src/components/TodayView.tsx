@@ -496,7 +496,7 @@ export const TodayView: React.FC<TodayViewProps> = ({
             />
 
             <a
-              href="/lunar-dream-journal.html"
+              href={`${import.meta.env.BASE_URL}lunar-dream-journal.html`}
               download="lunar-dream-journal.html"
               className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[#FBBF24]/30 bg-[#FBBF24]/10 px-3.5 py-2 text-xs font-medium text-[#FDE68A] transition-colors hover:bg-[#FBBF24]/20 cursor-pointer whitespace-nowrap"
             >
