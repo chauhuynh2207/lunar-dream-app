@@ -2,7 +2,6 @@ import React, {useEffect, useMemo, useState} from 'react';
 import {
   ArrowUpRight,
   Check,
-  ChevronDown,
   Compass,
   Heart,
   Leaf,
@@ -45,16 +44,13 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [namingOpen, setNamingOpen] = useState(false);
   const [draftTitle, setDraftTitle] = useState('');
-  const [expandedIds, setExpandedIds] = useState<string[]>([]);
 
   const synthesis = useMemo(() => (entry ? getOrComputeSynthesis(entry) : null), [entry]);
 
   useEffect(() => {
     setConfirmingDelete(false);
     setNamingOpen(false);
-    const firstId = synthesis?.detectedSymbolIds[0];
-    setExpandedIds(firstId ? [firstId] : []);
-  }, [entry?.id, entry?.content, synthesis?.detectedSymbolIds]);
+  }, [entry?.id, entry?.content]);
 
   if (!entry || !synthesis) return null;
 
@@ -81,12 +77,6 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
       : modifier?.tone === 'mixed'
       ? 'border-violet-400/30 bg-violet-400/10 text-violet-200'
       : 'border-white/15 bg-white/[0.06] text-slate-300';
-
-  const toggleSymbol = (symbolId: string) => {
-    setExpandedIds((prev) =>
-      prev.includes(symbolId) ? prev.filter((id) => id !== symbolId) : [...prev, symbolId]
-    );
-  };
 
   const handleClose = () => {
     setConfirmingDelete(false);
@@ -117,7 +107,10 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
       }}
     >
       <div className="animate-sheet-up flex max-h-[92dvh] w-full max-w-md flex-col rounded-t-[28px] border border-white/10 bg-[#0D121D]/95 shadow-[0_-20px_60px_rgba(0,0,0,0.72)] backdrop-blur-xl">
-        <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-white/15" aria-hidden="true" />
+        <div
+          className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-white/15"
+          aria-hidden="true"
+        />
 
         {/* Header */}
         <div className="flex shrink-0 items-center justify-between border-b border-white/[0.08] px-5 py-3.5">
@@ -145,8 +138,8 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
           </button>
         </div>
 
-        {/* Scrollable 3-Part Holistic Dream Reflection Report */}
-        <div className="calm-scroll flex-1 overflow-y-auto px-5 py-5 space-y-5">
+        {/* Scrollable Report: Part 1 (Details) → Part 2 (Synthesis) → Part 3 (Rhythm & Inquiry) */}
+        <div className="calm-scroll flex-1 overflow-y-auto px-5 py-5 space-y-6">
           {/* Original Dream Entry Compact Card */}
           <div className="space-y-2.5">
             {!isDraft && entry.title && (
@@ -184,67 +177,8 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
             </div>
           </div>
 
-          {/* PART 1: HOLISTIC DREAM SYNTHESIS & CONCLUSION (FIRST & MOST PROMINENT) */}
-          {holistic && (
-            <section
-              aria-label={UI_COPY.today.holisticPartLabel[lang]}
-              className="space-y-4 rounded-[24px] border border-[#EAB308]/35 bg-gradient-to-b from-[#EAB308]/[0.11] via-[#EAB308]/[0.05] to-white/[0.03] p-5 shadow-[0_12px_40px_rgba(234,179,8,0.08)]"
-            >
-              <div className="flex items-center gap-2">
-                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#EAB308]/40 bg-[#EAB308]/15 text-[#FDE68A]">
-                  <Sparkles className="h-3.5 w-3.5" strokeWidth={1.8} />
-                </span>
-                <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#FDE68A]">
-                  {UI_COPY.today.holisticPartLabel[lang]}
-                </h3>
-              </div>
-
-              {/* 1. The Big Picture */}
-              <div className="space-y-1.5">
-                <h4 className="font-editorial text-[19px] font-medium leading-snug text-[#F8FAFC]">
-                  {UI_COPY.today.bigPictureLabel[lang]}
-                </h4>
-                <p className="text-[13.5px] leading-[1.74] text-slate-100/95">
-                  {holistic.bigPicture[lang]}
-                </p>
-              </div>
-
-              {/* 2. Core Subconscious Message */}
-              <div className="rounded-2xl border border-[#EAB308]/25 bg-[#090D16]/60 px-4 py-3.5">
-                <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-[#FDE68A]">
-                  <Lightbulb className="h-3.5 w-3.5 shrink-0 text-[#EAB308]" strokeWidth={1.8} />
-                  <span>{UI_COPY.today.coreMessageLabel[lang]}</span>
-                </p>
-                <p className="mt-1.5 font-editorial text-[16px] font-medium leading-[1.6] text-[#F8FAFC]">
-                  {holistic.coreMessage[lang]}
-                </p>
-              </div>
-
-              {/* 3. Advice (strictly titled "Lời khuyên" / "Advice") */}
-              <div className="space-y-2.5 border-t border-white/[0.08] pt-3.5">
-                <p className="flex items-center gap-1.5 text-[11.5px] font-semibold tracking-wide text-emerald-200">
-                  <Leaf className="h-3.5 w-3.5 shrink-0 text-emerald-300" strokeWidth={1.8} />
-                  <span>{UI_COPY.today.aspectAdvice[lang]}</span>
-                </p>
-                <ul className="space-y-2.5">
-                  {holistic.combinedAdvice.map((tip, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-start gap-2.5 text-[13px] leading-[1.68] text-slate-100/90"
-                    >
-                      <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-emerald-400/35 bg-emerald-400/10 text-[10px] font-semibold text-emerald-200 tabular-nums">
-                        {idx + 1}
-                      </span>
-                      <span>{tip[lang]}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </section>
-          )}
-
-          {/* PART 2: SYMBOL BREAKDOWN (Collapsible Accordion Cards) */}
-          <section aria-label={UI_COPY.today.symbolBreakdownLabel[lang]} className="space-y-3">
+          {/* PART 1 (TOP): DETAILED SYMBOL BREAKDOWN */}
+          <section aria-label={UI_COPY.today.symbolBreakdownLabel[lang]} className="space-y-3.5">
             <div className="px-0.5">
               <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#FDE68A]">
                 {UI_COPY.today.symbolBreakdownLabel[lang]}
@@ -261,9 +195,8 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
                 <p>{UI_COPY.today.noMatchedSymbolsNote[lang]}</p>
               </div>
             ) : (
-              <div className="space-y-2.5">
+              <div className="space-y-3.5">
                 {matchedSymbols.map((sym) => {
-                  const isExpanded = expandedIds.includes(sym.id);
                   const aspectsList = [
                     {
                       key: 'emotional',
@@ -302,21 +235,13 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
                   return (
                     <article
                       key={sym.id}
-                      className={`overflow-hidden rounded-[20px] border transition-colors ${
-                        isExpanded
-                          ? 'border-[#EAB308]/25 bg-white/[0.045]'
-                          : 'border-white/10 bg-white/[0.03]'
-                      }`}
+                      className="overflow-hidden rounded-[22px] border border-white/10 bg-white/[0.035] backdrop-blur-md"
                     >
-                      <button
-                        type="button"
-                        onClick={() => toggleSymbol(sym.id)}
-                        aria-expanded={isExpanded}
-                        className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-white/[0.04] cursor-pointer"
-                      >
+                      {/* Symbol Card Header */}
+                      <div className="flex items-start justify-between gap-3 border-b border-white/[0.07] bg-white/[0.025] px-4 py-3.5">
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <h4 className="font-editorial text-[17.5px] font-medium leading-snug text-[#FDE68A]">
+                            <h4 className="font-editorial text-[19px] font-medium leading-snug text-[#FDE68A]">
                               {sym.name[lang]}
                             </h4>
                             <span className="inline-flex shrink-0 items-center rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] font-medium text-slate-300">
@@ -329,61 +254,46 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
                             {sym.name[lang === 'vi' ? 'en' : 'vi']}
                           </p>
                         </div>
-                        <ChevronDown
-                          className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
-                            isExpanded ? 'rotate-180 text-[#FDE68A]' : ''
-                          }`}
-                          strokeWidth={1.8}
-                        />
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            handleClose();
+                            onOpenSymbol(sym.id);
+                          }}
+                          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 text-[10.5px] font-medium text-slate-200 transition-colors hover:bg-white/[0.12] hover:text-white cursor-pointer"
+                        >
+                          <span>{UI_COPY.today.openInDictionaryBtn[lang]}</span>
+                          <ArrowUpRight className="h-3 w-3" strokeWidth={1.8} />
+                        </button>
+                      </div>
 
-                      {isExpanded && (
-                        <div className="border-t border-white/[0.07]">
-                          <div className="divide-y divide-white/[0.06] px-4 py-1">
-                            {aspectsList.map((aspect) => {
-                              const Icon = aspect.icon;
-                              return (
-                                <div key={aspect.key} className="flex items-start gap-3 py-3">
-                                  <span
-                                    className={`mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl ${aspect.bgClass}`}
-                                    aria-hidden="true"
-                                  >
-                                    <Icon
-                                      className={`h-3.5 w-3.5 ${aspect.iconClass}`}
-                                      strokeWidth={1.8}
-                                    />
-                                  </span>
-                                  <div className="min-w-0 flex-1">
-                                    <p className="text-[11.5px] font-semibold text-slate-100">
-                                      {aspect.label}
-                                    </p>
-                                    <p className="mt-1 text-[12.5px] leading-[1.68] text-slate-300">
-                                      {aspect.text}
-                                    </p>
-                                  </div>
-                                </div>
-                              );
-                            })}
-                          </div>
-
-                          <div className="flex items-center justify-between gap-2 border-t border-white/[0.06] bg-[#EAB308]/[0.035] px-4 py-2.5">
-                            <p className="font-editorial text-[12.5px] italic leading-relaxed text-[#FDE68A]/90 flex-1">
-                              “{sym.prompt[lang]}”
-                            </p>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                handleClose();
-                                onOpenSymbol(sym.id);
-                              }}
-                              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 text-[10.5px] font-medium text-slate-200 transition-colors hover:bg-white/[0.12] hover:text-white cursor-pointer"
-                            >
-                              <span>{UI_COPY.today.openInDictionaryBtn[lang]}</span>
-                              <ArrowUpRight className="h-3 w-3" strokeWidth={1.8} />
-                            </button>
-                          </div>
-                        </div>
-                      )}
+                      {/* 4 Deep Psychological Aspects */}
+                      <div className="divide-y divide-white/[0.06] px-4 py-1">
+                        {aspectsList.map((aspect) => {
+                          const Icon = aspect.icon;
+                          return (
+                            <div key={aspect.key} className="flex items-start gap-3 py-3">
+                              <span
+                                className={`mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl ${aspect.bgClass}`}
+                                aria-hidden="true"
+                              >
+                                <Icon
+                                  className={`h-3.5 w-3.5 ${aspect.iconClass}`}
+                                  strokeWidth={1.8}
+                                />
+                              </span>
+                              <div className="min-w-0 flex-1">
+                                <p className="text-[11.5px] font-semibold text-slate-100">
+                                  {aspect.label}
+                                </p>
+                                <p className="mt-1 text-[12.5px] leading-[1.68] text-slate-300">
+                                  {aspect.text}
+                                </p>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
                     </article>
                   );
                 })}
@@ -391,10 +301,69 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
             )}
           </section>
 
-          {/* PART 3: NATURAL RHYTHM & 2 SHARP SELF-INQUIRY QUESTIONS */}
+          {/* PART 2 (HIGHLIGHTED BELOW PART 1): HOLISTIC DREAM SYNTHESIS & CONCLUSION */}
+          {holistic && (
+            <section
+              aria-label={UI_COPY.today.holisticPartLabel[lang]}
+              className="space-y-4 rounded-[24px] border border-[#EAB308]/40 bg-gradient-to-b from-[#EAB308]/[0.12] via-[#EAB308]/[0.055] to-white/[0.03] p-5 shadow-[0_14px_44px_rgba(234,179,8,0.1)] backdrop-blur-md"
+            >
+              <div className="flex items-center gap-2">
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#EAB308]/45 bg-[#EAB308]/15 text-[#FDE68A]">
+                  <Sparkles className="h-3.5 w-3.5" strokeWidth={1.8} />
+                </span>
+                <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#FDE68A]">
+                  {UI_COPY.today.holisticPartLabel[lang]}
+                </h3>
+              </div>
+
+              {/* 1. The Big Picture */}
+              <div className="space-y-1.5">
+                <h4 className="font-editorial text-[19px] font-medium leading-snug text-[#F8FAFC]">
+                  {UI_COPY.today.bigPictureLabel[lang]}
+                </h4>
+                <p className="text-[13.5px] leading-[1.74] text-slate-100/95">
+                  {holistic.bigPicture[lang]}
+                </p>
+              </div>
+
+              {/* 2. Core Subconscious Message */}
+              <div className="rounded-2xl border border-[#EAB308]/25 bg-[#090D16]/65 px-4 py-3.5">
+                <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-[#FDE68A]">
+                  <Lightbulb className="h-3.5 w-3.5 shrink-0 text-[#EAB308]" strokeWidth={1.8} />
+                  <span>{UI_COPY.today.coreMessageLabel[lang]}</span>
+                </p>
+                <p className="mt-1.5 font-editorial text-[16px] font-medium leading-[1.6] text-[#F8FAFC]">
+                  {holistic.coreMessage[lang]}
+                </p>
+              </div>
+
+              {/* 3. Actionable Advice (2-3 concrete steps) */}
+              <div className="space-y-2.5 border-t border-white/[0.08] pt-3.5">
+                <p className="flex items-center gap-1.5 text-[11.5px] font-semibold tracking-wide text-emerald-200">
+                  <Leaf className="h-3.5 w-3.5 shrink-0 text-emerald-300" strokeWidth={1.8} />
+                  <span>{UI_COPY.today.actionableAdviceLabel[lang]}</span>
+                </p>
+                <ul className="space-y-2.5">
+                  {holistic.combinedAdvice.map((tip, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2.5 text-[13px] leading-[1.68] text-slate-100/90"
+                    >
+                      <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-emerald-400/35 bg-emerald-400/10 text-[10px] font-semibold text-emerald-200 tabular-nums">
+                        {idx + 1}
+                      </span>
+                      <span>{tip[lang]}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          )}
+
+          {/* PART 3 (BOTTOM): NATURAL RHYTHM & 2 SHARP SELF-INQUIRY QUESTIONS */}
           <section
             aria-label={UI_COPY.today.rhythmAndInquiryLabel[lang]}
-            className="space-y-4 rounded-[22px] border border-white/10 bg-white/[0.035] p-4"
+            className="space-y-4 rounded-[22px] border border-white/10 bg-white/[0.035] p-4 backdrop-blur-md"
           >
             <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#FDE68A]">
               {UI_COPY.today.rhythmAndInquiryLabel[lang]}

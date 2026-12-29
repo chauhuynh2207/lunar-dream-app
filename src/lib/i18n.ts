@@ -51,8 +51,8 @@ export const UI_COPY = {
       en: 'Holistic Dream Synthesis',
     },
     holisticPartLabel: {
-      vi: 'Phần 1 · Tổng thể giấc mơ & Kết luận',
-      en: 'Part 1 · Holistic Dream Synthesis',
+      vi: 'Phần 2 · Phân tích tổng thể giấc mơ & Kết luận',
+      en: 'Part 2 · Holistic Dream Synthesis & Conclusion',
     },
     bigPictureLabel: {
       vi: 'Bức tranh toàn cảnh',
@@ -62,13 +62,17 @@ export const UI_COPY = {
       vi: 'Thông điệp cốt lõi từ tiềm thức',
       en: 'Core Subconscious Message',
     },
+    actionableAdviceLabel: {
+      vi: 'Lời khuyên tổng hợp',
+      en: 'Actionable Advice',
+    },
     symbolBreakdownLabel: {
-      vi: 'Phần 2 · Phân tích chi tiết từng hình tượng',
-      en: 'Part 2 · Symbol Breakdown',
+      vi: 'Phần 1 · Phân tích chi tiết từng hình tượng',
+      en: 'Part 1 · Symbol Breakdown',
     },
     symbolExpandHint: {
-      vi: 'Chạm từng thẻ để mở rộng hoặc thu gọn 4 khía cạnh',
-      en: 'Tap each card to expand or collapse all 4 aspects',
+      vi: 'Phân tích chuyên sâu 4 khía cạnh tâm lý cho từng hình tượng nhận diện được',
+      en: 'Four deep psychological aspects for every recognized dream symbol',
     },
     openInDictionaryBtn: {
       vi: 'Xem trong Từ điển',
