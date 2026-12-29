@@ -1,12 +1,12 @@
 {
-  "id": "/lunar-dream-app/",
+  "id": "/",
   "name": "Lunar Dream & Mindful Journal",
   "short_name": "Lunar Dream",
   "description": "Sổ tay giấc mơ chánh niệm song ngữ Anh - Việt, tích hợp lịch Âm Dương Việt Nam (UTC+7), 8 pha Mặt Trăng, Tiết khí và 50 biểu tượng tâm lý hoạt động 100% offline.",
   "lang": "vi",
   "dir": "ltr",
-  "start_url": "/lunar-dream-app/",
-  "scope": "/lunar-dream-app/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#0F172A",
@@ -14,19 +14,19 @@
   "categories": ["lifestyle", "health", "productivity"],
   "icons": [
     {
-      "src": "/lunar-dream-app/pwa-192x192.png",
+      "src": "/pwa-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/lunar-dream-app/pwa-512x512.png",
+      "src": "/pwa-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/lunar-dream-app/pwa-maskable-512x512.png",
+      "src": "/pwa-maskable-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
