@@ -1,8 +1,9 @@
-import React, {useEffect, useState} from 'react';
-import {ChevronDown, ChevronUp, X} from 'lucide-react';
+import React, {useEffect, useMemo, useState} from 'react';
+import {ChevronDown, ChevronUp, Sparkles, X} from 'lucide-react';
 import {DREAM_SYMBOLS} from '../data/symbols';
 import {MOODS, UI_COPY} from '../lib/i18n';
 import {getLunarDateInfoFromIso, parseSolarIso} from '../lib/lunar';
+import {analyzeDream, detectSymbolsFromText} from '../lib/reflection';
 import type {DreamEntry, Lang} from '../types';
 import {MoodGlyph} from './LunarIcons';
 
@@ -50,6 +51,19 @@ export const DreamEntrySheet: React.FC<DreamEntrySheetProps> = ({
     setErrorMsg(null);
   }, [open, editingEntry, preselectedSymbolIds]);
 
+  const autoMatchedIds = useMemo(
+    () => detectSymbolsFromText(title, content),
+    [title, content]
+  );
+
+  const autoMatchedNames = useMemo(
+    () =>
+      autoMatchedIds
+        .map((id) => DREAM_SYMBOLS.find((s) => s.id === id)?.name[lang])
+        .filter((name): name is string => Boolean(name)),
+    [autoMatchedIds, lang]
+  );
+
   if (!open) return null;
 
   const entryDateIso = editingEntry?.solarIso ?? activeDateIso;
@@ -75,6 +89,16 @@ export const DreamEntrySheet: React.FC<DreamEntrySheetProps> = ({
     const nowIso = new Date().toISOString();
     const entryLunar = getLunarDateInfoFromIso(entryDateIso);
 
+    const synthesis = analyzeDream({
+      title: cleanTitle,
+      content: cleanContent,
+      mood,
+      manualSymbolIds: selectedSymbols,
+      moonPhaseIndex: entryLunar.moonPhase.index,
+      moonPhaseName: entryLunar.moonPhase.name,
+      solarTerm: entryLunar.solarTerm.name,
+    });
+
     const saved: DreamEntry = {
       id: editingEntry?.id ?? `dream-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       solarIso: entryDateIso,
@@ -83,7 +107,8 @@ export const DreamEntrySheet: React.FC<DreamEntrySheetProps> = ({
       title: cleanTitle || fallbackTitle,
       content: cleanContent || cleanTitle,
       mood,
-      symbolIds: selectedSymbols,
+      symbolIds: synthesis.detectedSymbolIds,
+      synthesis,
       lunarSnapshot: {
         lunarDay: entryLunar.lunarDay,
         lunarMonth: entryLunar.lunarMonth,
@@ -113,10 +138,8 @@ export const DreamEntrySheet: React.FC<DreamEntrySheetProps> = ({
       }}
     >
       <div className="animate-sheet-up flex max-h-[90dvh] w-full max-w-md flex-col rounded-t-[28px] border border-white/10 bg-[#0F1420]/95 shadow-[0_-20px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl">
-        {/* Handle */}
         <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-white/15" aria-hidden="true" />
 
-        {/* Header */}
         <div className="flex shrink-0 items-center justify-between border-b border-white/[0.08] px-5 py-3.5">
           <div>
             <h2 id="entry-sheet-title" className="font-editorial text-lg font-medium text-[#F8FAFC]">
@@ -136,7 +159,6 @@ export const DreamEntrySheet: React.FC<DreamEntrySheetProps> = ({
           </button>
         </div>
 
-        {/* Form Body */}
         <form onSubmit={handleSubmit} className="calm-scroll flex-1 overflow-y-auto px-5 py-4 space-y-4">
           <input
             type="text"
@@ -149,16 +171,27 @@ export const DreamEntrySheet: React.FC<DreamEntrySheetProps> = ({
             className="min-h-[46px] w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm text-[#F8FAFC] placeholder:text-slate-500 transition-colors focus:border-[#EAB308]/60 focus:outline-none"
           />
 
-          <textarea
-            rows={4}
-            value={content}
-            onChange={(e) => {
-              setContent(e.target.value);
-              if (errorMsg) setErrorMsg(null);
-            }}
-            placeholder={UI_COPY.today.contentPlaceholder[lang]}
-            className="w-full resize-none rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm leading-relaxed text-[#F8FAFC] placeholder:text-slate-500 transition-colors focus:border-[#EAB308]/60 focus:outline-none"
-          />
+          <div className="space-y-2">
+            <textarea
+              rows={4}
+              value={content}
+              onChange={(e) => {
+                setContent(e.target.value);
+                if (errorMsg) setErrorMsg(null);
+              }}
+              placeholder={UI_COPY.today.contentPlaceholder[lang]}
+              className="w-full resize-none rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm leading-relaxed text-[#F8FAFC] placeholder:text-slate-500 transition-colors focus:border-[#EAB308]/60 focus:outline-none"
+            />
+            {autoMatchedNames.length > 0 && (
+              <div className="flex items-start gap-2 rounded-xl border border-[#EAB308]/20 bg-[#EAB308]/[0.06] px-3 py-2 text-[11.5px] leading-snug text-[#FDE68A]">
+                <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#EAB308]" strokeWidth={1.7} aria-hidden="true" />
+                <span>
+                  <span className="font-medium">{UI_COPY.today.autoDetectedPrefix[lang]}:</span>{' '}
+                  {autoMatchedNames.join(' · ')}
+                </span>
+              </div>
+            )}
+          </div>
 
           {/* Mood 1–5 */}
           <div>
@@ -216,6 +249,7 @@ export const DreamEntrySheet: React.FC<DreamEntrySheetProps> = ({
             <div className="flex flex-wrap gap-1.5">
               {displayedSymbols.map((sym) => {
                 const selected = selectedSymbols.includes(sym.id);
+                const auto = autoMatchedIds.includes(sym.id);
                 return (
                   <button
                     key={sym.id}
@@ -224,7 +258,9 @@ export const DreamEntrySheet: React.FC<DreamEntrySheetProps> = ({
                     aria-pressed={selected}
                     className={`min-h-[34px] rounded-xl border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                       selected
-                        ? 'border-[#EAB308]/70 bg-[#EAB308]/18 text-[#FDE68A]'
+                        ? 'border-[#EAB308]/80 bg-[#EAB308]/20 text-[#FDE68A]'
+                        : auto
+                        ? 'border-[#EAB308]/40 bg-[#EAB308]/[0.08] text-[#FDE68A]/90'
                         : 'border-white/10 bg-white/[0.03] text-slate-300 hover:bg-white/[0.07]'
                     }`}
                   >
@@ -241,7 +277,6 @@ export const DreamEntrySheet: React.FC<DreamEntrySheetProps> = ({
             </p>
           )}
 
-          {/* Sticky-style bottom submit row */}
           <div className="flex items-center gap-2.5 pt-2 pb-safe">
             <button
               type="button"

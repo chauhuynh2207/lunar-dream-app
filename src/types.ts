@@ -56,6 +56,14 @@ export interface LunarDateInfo {
   moonPhase: MoonPhaseInfo;
 }
 
+export interface SymbolicSynthesis {
+  detectedSymbolIds: string[];
+  autoMatchedIds: string[];
+  summaryNote: BilingualText;
+  reflectionQuestions: BilingualText[];
+  disclaimer: BilingualText;
+}
+
 export interface DreamEntry {
   id: string;
   solarIso: string; // YYYY-MM-DD
@@ -65,6 +73,7 @@ export interface DreamEntry {
   content: string;
   mood: 1 | 2 | 3 | 4 | 5;
   symbolIds: string[];
+  synthesis?: SymbolicSynthesis;
   lunarSnapshot: {
     lunarDay: number;
     lunarMonth: number;

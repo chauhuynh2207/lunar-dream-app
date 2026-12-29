@@ -56,6 +56,7 @@ export default function App() {
     );
     setEditingEntry(null);
     setPreselectedSymbolIds([]);
+    setSelectedEntry(saved);
     showToast(UI_COPY.today.savedToast[lang]);
   };
 

@@ -1,0 +1,271 @@
+import {DREAM_SYMBOLS} from '../data/symbols';
+import type {BilingualText, DreamEntry, DreamSymbol, SymbolicSynthesis} from '../types';
+
+/**
+ * 100% Offline Symbolic Synthesis & Auto-Detection Engine.
+ * Grounded purely in symbolic psychology, mindfulness, and natural rhythm.
+ * Zero superstition, zero fortune-telling, zero lucky numbers.
+ */
+
+export const REFLECTION_DISCLAIMER: BilingualText = {
+  vi: '*Ghi chú: Nội dung luận giải dựa trên tâm lý học biểu tượng và chiêm nghiệm cá nhân, giúp bạn thấu hiểu cảm xúc bên trong.*',
+  en: '*Note: Interpretations are based on symbolic psychology and personal mindfulness for emotional self-reflection.*',
+};
+
+/**
+ * High-precision trigger phrases for all 50 dream symbols so natural Vietnamese
+ * and English sentences match accurately without noisy false positives.
+ */
+const SYMBOL_TRIGGERS: Record<string, string[]> = {
+  water: ['nước', 'biển', 'đại dương', 'sóng', 'bơi', 'hồ nước', 'water', 'sea', 'ocean', 'wave', 'waves', 'swim', 'swimming'],
+  flying: ['bay', 'bay lượn', 'lơ lửng', 'cất cánh', 'flying', 'fly', 'flew', 'soar', 'soaring', 'float', 'floating', 'hover'],
+  'old-house': ['ngôi nhà cũ', 'nhà cũ', 'căn nhà cũ', 'nhà xưa', 'ngôi nhà', 'căn phòng', 'old house', 'childhood home', 'old home', 'house', 'attic', 'basement'],
+  forest: ['rừng', 'khu rừng', 'rừng cây', 'cánh rừng', 'lạc trong rừng', 'forest', 'woods', 'woodland', 'jungle', 'trees'],
+  moonlight: ['ánh trăng', 'mặt trăng', 'trăng', 'dưới trăng', 'trăng sáng', 'moonlight', 'moon', 'moonbeam', 'lunar'],
+  path: ['con đường', 'lối đi', 'ngã rẽ', 'đường mòn', 'đại lộ', 'road', 'path', 'pathway', 'trail', 'crossroads'],
+  falling: ['rơi', 'rơi tự do', 'ngã', 'trượt chân', 'hụt hẫng', 'tụt xuống', 'falling', 'fall', 'fell', 'drop', 'dropping', 'plummet'],
+  fire: ['lửa', 'ngọn lửa', 'cháy', 'đống lửa', 'bếp lửa', 'tro tàn', 'fire', 'flame', 'flames', 'burning', 'bonfire', 'blaze'],
+  doorway: ['cánh cửa', 'cửa ra vào', 'ngưỡng cửa', 'cổng', 'cửa đóng', 'cửa mở', 'doorway', 'door', 'doors', 'gate', 'threshold'],
+  'starry-sky': ['bầu trời sao', 'ngôi sao', 'dải ngân hà', 'đầy sao', 'bầu trời đêm', 'vũ trụ', 'starry sky', 'stars', 'star', 'cosmos', 'milky way', 'constellation'],
+  rain: ['mưa', 'cơn mưa', 'mưa lớn', 'mưa rào', 'mưa phùn', 'giọt mưa', 'ướt mưa', 'rain', 'raining', 'rainstorm', 'shower', 'drizzle', 'downpour'],
+  'ancient-tree': ['cây cổ thụ', 'cây lớn', 'gốc cây', 'tán cây', 'rễ cây', 'ancient tree', 'old tree', 'oak', 'banyan', 'roots'],
+  river: ['dòng sông', 'con sông', 'bờ sông', 'suối', 'dòng nước', 'river', 'stream', 'creek', 'brook', 'current'],
+  mountain: ['ngọn núi', 'núi', 'đỉnh núi', 'leo núi', 'sườn núi', 'dốc núi', 'mountain', 'mountains', 'peak', 'summit', 'cliff', 'ridge'],
+  mirror: ['chiếc gương', 'gương', 'soi gương', 'phản chiếu', 'mirror', 'reflection', 'looking glass'],
+  darkness: ['bóng tối', 'tối tăm', 'đêm tối', 'bóng râm', 'hầm tối', 'màn đêm', 'darkness', 'dark', 'shadow', 'shadows', 'pitch black'],
+  light: ['ánh sáng', 'tia nắng', 'tia sáng', 'bừng sáng', 'sáng rực', 'light', 'sunbeam', 'sunlight', 'beam of light', 'glow'],
+  key: ['chìa khóa', 'ổ khóa', 'mở khóa', 'khóa cửa', 'key', 'keys', 'unlock', 'padlock'],
+  staircase: ['cầu thang', 'bậc thang', 'leo thang', 'đi lên tầng', 'staircase', 'stairs', 'stairway', 'steps'],
+  garden: ['khu vườn', 'vườn', 'mảnh vườn', 'sân vườn', 'vườn hoa', 'garden', 'courtyard', 'orchard', 'greenhouse'],
+  bell: ['tiếng chuông', 'chuông', 'ngân vang', 'chuông chùa', 'chuông gió', 'bell', 'bells', 'chime', 'chimes', 'ringing'],
+  birds: ['cánh chim', 'con chim', 'đàn chim', 'chim', 'tiếng chim', 'chim hót', 'bird', 'birds', 'wings', 'wing', 'sparrow', 'dove'],
+  flower: ['hoa nở', 'bông hoa', 'hoa', 'nụ hoa', 'cánh hoa', 'đóa hoa', 'flower', 'flowers', 'bloom', 'blooming', 'blossom', 'petals'],
+  clock: ['đồng hồ', 'kim đồng hồ', 'thời gian', 'trễ giờ', 'muộn giờ', 'clock', 'watch', 'hourglass', 'timepiece', 'late'],
+  mist: ['làn sương', 'sương mù', 'sương sớm', 'màn sương', 'sương', 'mờ ảo', 'mist', 'fog', 'foggy', 'haze', 'hazy', 'misty'],
+  sym_034: ['cây cầu', 'cầu', 'qua cầu', 'bắc qua', 'bridge', 'bridges', 'crossing', 'overpass'],
+  sym_035: ['cơn bão', 'bão', 'bão tố', 'giông bão', 'sấm', 'sấm sét', 'storm', 'thunder', 'lightning', 'tempest', 'hurricane', 'gale'],
+  sym_036: ['đôi giày', 'giày', 'dép', 'lạc giày', 'chân trần', 'shoes', 'shoe', 'boots', 'sneakers', 'barefoot', 'footwear'],
+  sym_037: ['thư viện', 'hiệu sách', 'kệ sách', 'sách', 'đọc sách', 'library', 'books', 'book', 'bookshelf', 'bookstore'],
+  sym_038: ['đám mây', 'mây', 'mây trắng', 'trên mây', 'bầu trời mây', 'clouds', 'cloud', 'cloudy', 'overcast'],
+  sym_039: ['con thuyền', 'thuyền', 'chèo thuyền', 'tàu thủy', 'ca nô', 'boat', 'boats', 'canoe', 'sailboat', 'vessel', 'rowing'],
+  sym_040: ['hành lang', 'lối hành lang', 'dãy phòng', 'corridor', 'hallway', 'hall', 'passage', 'passageway'],
+  sym_041: ['bức thư', 'lá thư', 'thư tay', 'phong bì', 'lời nhắn', 'tin nhắn', 'letter', 'letters', 'envelope', 'note', 'postcard'],
+  sym_042: ['chuyến tàu', 'tàu hỏa', 'xe lửa', 'nhà ga', 'đường ray', 'toa tàu', 'train', 'trains', 'railway', 'railroad', 'station', 'subway'],
+  sym_043: ['bình minh', 'rạng đông', 'mặt trời mọc', 'hừng đông', 'bầu trời sáng', 'dawn', 'sunrise', 'daybreak', 'first light'],
+  sym_044: ['mùa tuyết', 'tuyết rơi', 'tuyết', 'bông tuyết', 'trời tuyết', 'snow', 'snowing', 'snowfall', 'snowflake', 'winter snow'],
+  sym_045: ['mặt nạ', 'chiếc mặt nạ', 'đeo mặt nạ', 'tháo mặt nạ', 'mask', 'masks', 'disguise', 'persona'],
+  sym_046: ['đàn cá', 'con cá', 'cá bơi', 'hồ cá', 'cá vàng', 'cá', 'fish', 'fishes', 'koi', 'aquarium', 'school of fish'],
+  sym_047: ['la bàn', 'chiếc la bàn', 'phương hướng', 'tìm hướng', 'compass', 'north', 'directions'],
+  sym_048: ['hòn đảo', 'đảo', 'ốc đảo', 'giữa biển', 'đảo hoang', 'island', 'islands', 'isle', 'shoreline'],
+  sym_049: ['cửa sổ', 'cánh cửa sổ', 'khung cửa sổ', 'bên cửa sổ', 'mở cửa sổ', 'window', 'windows', 'windowsill', 'curtain'],
+  sym_050: ['tiếng hát', 'ca hát', 'hát', 'âm nhạc', 'bài hát', 'giai điệu', 'đàn piano', 'singing', 'song', 'music', 'melody', 'humming', 'piano', 'guitar'],
+  sym_051: ['chiếc ô', 'cái ô', 'cây dù', 'che dù', 'che ô', 'umbrella', 'parasol'],
+  sym_052: ['đồi cỏ', 'bãi cỏ', 'đồng cỏ', 'thảm cỏ', 'ngọn đồi', 'meadow', 'hill', 'hills', 'grass', 'grassland', 'field'],
+  sym_053: ['dấu chân', 'vết chân', 'bước chân', 'footprints', 'footprint', 'footsteps', 'tracks'],
+  sym_054: ['ngọn đèn', 'đèn lồng', 'đèn dầu', 'cây đèn', 'chiếc đèn', 'nến', 'ngọn nến', 'lantern', 'lamp', 'candle', 'candlelight'],
+  sym_055: ['cánh bướm', 'con bướm', 'đàn bướm', 'bướm', 'butterfly', 'butterflies', 'chrysalis', 'moth'],
+  sym_056: ['tiếng gió', 'cơn gió', 'gió thổi', 'gió lạnh', 'gió mát', 'làn gió', 'wind', 'breeze', 'windy', 'gust'],
+  sym_057: ['ba lô', 'chiếc ba lô', 'hành lý', 'túi xách', 'vali', 'backpack', 'bag', 'luggage', 'suitcase', 'rucksack'],
+  sym_058: ['bãi cát', 'bờ cát', 'cát trắng', 'bãi biển', 'cát', 'beach', 'sand', 'sandy', 'dunes', 'shore'],
+};
+
+function escapeRegExp(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function hasWholePhrase(haystack: string, phrase: string): boolean {
+  const escaped = escapeRegExp(phrase.toLowerCase().trim());
+  if (!escaped) return false;
+  const regex = new RegExp(`(?:^|[^\\p{L}\\p{N}])${escaped}(?:$|[^\\p{L}\\p{N}])`, 'iu');
+  return regex.test(haystack);
+}
+
+/**
+ * Scan dream title & content across all 50 symbols in DREAM_SYMBOLS.
+ * Returns matched symbol IDs in order of appearance / catalog order.
+ */
+export function detectSymbolsFromText(title: string, content: string): string[] {
+  const combined = `${title} ${content}`.toLowerCase();
+  if (!combined.trim()) return [];
+
+  const matched: Array<{id: string; pos: number}> = [];
+
+  for (const sym of DREAM_SYMBOLS) {
+    const candidates = new Set<string>();
+
+    // Exact curated triggers
+    const triggers = SYMBOL_TRIGGERS[sym.id] ?? [];
+    for (const t of triggers) candidates.add(t.toLowerCase());
+
+    // Name parts split on "/"
+    for (const lang of ['vi', 'en'] as const) {
+      for (const part of sym.name[lang].split('/')) {
+        const clean = part.trim().toLowerCase();
+        if (clean.length >= 2) candidates.add(clean);
+      }
+    }
+
+    let firstHit = -1;
+    for (const phrase of candidates) {
+      if (hasWholePhrase(combined, phrase)) {
+        const pos = combined.indexOf(phrase);
+        if (firstHit === -1 || (pos !== -1 && pos < firstHit)) {
+          firstHit = pos;
+        }
+      }
+    }
+
+    if (firstHit !== -1) {
+      matched.push({id: sym.id, pos: firstHit});
+    }
+  }
+
+  return matched.sort((a, b) => a.pos - b.pos).map((m) => m.id);
+}
+
+const MOOD_REFLECTIONS: Record<1 | 2 | 3 | 4 | 5, BilingualText> = {
+  1: {
+    vi: 'Cảm giác nặng nề khi thức giấc cho thấy tâm trí bạn vừa làm việc khá vất vả trong lúc nghỉ ngơi. Hãy cho phép cơ thể được chậm lại, uống một ngụm nước ấm và thả lỏng vai trong vài nhịp thở sâu.',
+    en: 'Waking with a heavy feeling suggests your mind has been carrying real weight overnight. Allow yourself a slower opening to the day, a glass of warm water, and three unhurried breaths.',
+  },
+  2: {
+    vi: 'Một chút bất an dư âm là tín hiệu tự nhiên của hệ thần kinh khi đang xử lý những điều chưa rõ ràng. Bạn không cần giải quyết mọi việc ngay lập tức; chỉ cần gọi tên cảm xúc đó một cách nhẹ nhàng là đủ.',
+    en: 'Lingering unease is a natural nervous-system cue while your mind sorts through uncertainty. You do not need immediate answers — simply naming the feeling kindly helps it soften.',
+  },
+  3: {
+    vi: 'Tâm thế bình lặng khi thức giấc là khoảng đệm rất quý để bạn quan sát giấc mơ mà không bị cuốn đi. Hãy giữ sự trung tính dịu dàng ấy như một điểm tựa suốt ngày hôm nay.',
+    en: 'Waking in calm neutrality gives you steady ground to observe your dream without urgency. Carry that quiet composure as an anchor through today.',
+  },
+  4: {
+    vi: 'Cảm giác nhẹ nhàng là dấu hiệu tâm trí đang tự sắp xếp và tái tạo năng lượng khá hài hòa. Bạn có thể tận dụng sự thư thái này để nuôi dưỡng một thói quen nhỏ mình yêu thích.',
+    en: 'A peaceful waking tone reflects healthy emotional restoration and gentle alignment. Let that ease support one simple habit that nourishes you today.',
+  },
+  5: {
+    vi: 'Nguồn năng lượng rạng rỡ buổi sớm giống như một khoảng trời sáng sau giấc ngủ sâu. Hãy trân trọng cảm giác tươi mới ấy và chia sẻ sự dịu dàng với chính mình cũng như người xung quanh.',
+    en: 'A radiant morning feeling mirrors clear sky after restorative rest. Savor that vitality and let it move gently into your day.',
+  },
+};
+
+const PHASE_RHYTHM_NOTES: Record<number, BilingualText> = {
+  0: {
+    vi: 'Đặt trong nhịp Trăng Non (khởi đầu chu kỳ), đây là thời điểm lý tưởng để buông kỳ vọng cũ và gieo một ý định nhỏ giản dị.',
+    en: 'Set beneath the New Moon, this phase favors softening old expectations and planting one small, realistic intention.',
+  },
+  1: {
+    vi: 'Trong pha Trăng Lưỡi Liềm Đầu Tháng, mọi tín hiệu còn khá tinh tế — hãy ghi nhận những điều vừa hé mở mà chưa cần vội kết luận.',
+    en: 'During the Waxing Crescent, impressions remain delicate — honor emerging clarity without rushing to conclude.',
+  },
+  2: {
+    vi: 'Dưới ánh Thượng Huyền cân bằng giữa sáng và tối, bạn có thể nhìn nhận song song cả điều đang mong muốn lẫn trở ngại cần kiên nhẫn.',
+    en: 'At the balanced First Quarter, hold both aspiration and friction side by side with patient curiosity.',
+  },
+  3: {
+    vi: 'Nhịp Trăng Khuyết Đầu Tháng khuyến khích sự tinh chỉnh nhẹ nhàng — giữ lại điều quan trọng và giản lược bớt những lo nghĩ phụ.',
+    en: 'The Waxing Gibbous invites gentle refinement — keep what genuinely matters and let minor noise settle.',
+  },
+  4: {
+    vi: 'Trong độ sáng Trăng Tròn (Rằm), cảm xúc và ký ức dễ hiện lên rõ nét hơn thường lệ; hãy ưu tiên sự nghỉ ngơi và tự trắc ẩn.',
+    en: 'Beneath the Full Moon’s brightness, feelings and imagery often surface vividly — lean into rest and self-compassion.',
+  },
+  5: {
+    vi: 'Pha Trăng Khuyết Cuối Tháng mang nhịp điệu chiêm nghiệm, phù hợp để chắt lọc bài học dịu dàng và biết ơn quãng đường đã đi.',
+    en: 'The Waning Gibbous favors reflective digestion — notice what you have learned and offer quiet gratitude.',
+  },
+  6: {
+    vi: 'Dưới nhịp Hạ Huyền, việc buông bớt những áp lực lặp lại sẽ giúp hệ thần kinh của bạn có thêm không gian thở.',
+    en: 'At the Last Quarter, gently releasing recurring pressure restores real breathing room for your mind.',
+  },
+  7: {
+    vi: 'Cuối chu kỳ Trăng Lưỡi Liềm, nhịp sinh học tự nhiên thiên về sự tĩnh tại; hãy chăm sóc giấc ngủ và những khoảng lặng sâu.',
+    en: 'In the Waning Crescent, natural rhythm turns quiet — favor deep rest, soft lighting, and unhurried evenings.',
+  },
+};
+
+export interface AnalyzeDreamInput {
+  title: string;
+  content: string;
+  mood: 1 | 2 | 3 | 4 | 5;
+  manualSymbolIds: string[];
+  moonPhaseIndex: number;
+  moonPhaseName: BilingualText;
+  solarTerm: BilingualText;
+}
+
+/**
+ * Run full offline analysis returning merged symbols + 3-section Symbolic Synthesis.
+ */
+export function analyzeDream(input: AnalyzeDreamInput): SymbolicSynthesis {
+  const autoMatchedIds = detectSymbolsFromText(input.title, input.content);
+  const mergedIds = Array.from(new Set([...input.manualSymbolIds, ...autoMatchedIds]));
+  const matchedSymbols: DreamSymbol[] = mergedIds
+    .map((id) => DREAM_SYMBOLS.find((s) => s.id === id))
+    .filter((s): s is DreamSymbol => Boolean(s));
+
+  const moodNote = MOOD_REFLECTIONS[input.mood];
+  const phaseNote = PHASE_RHYTHM_NOTES[((input.moonPhaseIndex % 8) + 8) % 8];
+
+  let summaryNote: BilingualText;
+  if (matchedSymbols.length >= 2) {
+    const namesVi = matchedSymbols.map((s) => s.name.vi).join(', ');
+    const namesEn = matchedSymbols.map((s) => s.name.en).join(', ');
+    summaryNote = {
+      vi: `Giấc mơ của bạn kết nối ${matchedSymbols.length} hình tượng (${namesVi}), tạo nên một bức tranh nội tâm đa tầng. ${moodNote.vi} ${phaseNote.vi} Giữa tiết ${input.solarTerm.vi}, hãy xem sự xuất hiện đồng thời của các hình ảnh này như lời mời lắng nghe nhịp chuyển động cảm xúc của chính mình.`,
+      en: `Your dream weaves together ${matchedSymbols.length} motifs (${namesEn}), reflecting layered emotional processing. ${moodNote.en} ${phaseNote.en} Within the ${input.solarTerm.en} solar term, treat this pairing as a gentle invitation to notice how your inner state is shifting.`,
+    };
+  } else if (matchedSymbols.length === 1) {
+    const sym = matchedSymbols[0];
+    summaryNote = {
+      vi: `Hình tượng nổi bật là “${sym.name.vi}”. ${moodNote.vi} ${phaseNote.vi} Gắn cùng nhịp tiết ${input.solarTerm.vi}, đây là khoảnh khắc tốt để quan sát cảm xúc xoay quanh chủ đề này bằng sự dịu dàng và không phán xét.`,
+      en: `The central motif here is “${sym.name.en}”. ${moodNote.en} ${phaseNote.en} Paired with the ${input.solarTerm.en} solar term, this is a calm opportunity to observe feelings around this theme without judgment.`,
+    };
+  } else {
+    summaryNote = {
+      vi: `Văn bản giấc mơ chưa trùng khớp trực tiếp với từ khóa có sẵn trong từ điển — điều này hoàn toàn tự nhiên vì mỗi ký ức mơ đều mang nét riêng. ${moodNote.vi} ${phaseNote.vi} Trong tiết ${input.solarTerm.vi}, bạn có thể chỉnh sửa và gắn thêm 1–2 biểu tượng có cảm giác gần nhất để tự chiêm nghiệm sâu hơn.`,
+      en: `No direct dictionary keyword matched this wording yet — completely natural since every dream holds personal texture. ${moodNote.en} ${phaseNote.en} During ${input.solarTerm.en}, feel free to edit and tag 1–2 symbols that feel closest to the mood of your memory.`,
+    };
+  }
+
+  const reflectionQuestions: BilingualText[] =
+    matchedSymbols.length > 0
+      ? matchedSymbols.slice(0, 4).map((s) => s.prompt)
+      : [
+          {
+            vi: 'Chi tiết nhỏ nào trong giấc mơ đọng lại lâu nhất khi bạn vừa mở mắt?',
+            en: 'Which small detail stayed with you longest right after waking?',
+          },
+          {
+            vi: 'Nếu đặt tên cho bầu không khí cảm xúc của giấc mơ bằng một từ giản dị, bạn sẽ chọn từ nào?',
+            en: 'If you described the dream’s emotional atmosphere in one simple word, which would fit best?',
+          },
+          {
+            vi: 'Một thói quen chăm sóc nhẹ nhàng nào sẽ giúp bạn cân bằng năng lượng trong nhịp hôm nay?',
+            en: 'What simple act of care would help balance your energy through today’s rhythm?',
+          },
+        ];
+
+  return {
+    detectedSymbolIds: mergedIds,
+    autoMatchedIds,
+    summaryNote,
+    reflectionQuestions,
+    disclaimer: REFLECTION_DISCLAIMER,
+  };
+}
+
+/**
+ * Retrieve saved synthesis or synthesize on the fly for older entries.
+ */
+export function getOrComputeSynthesis(entry: DreamEntry): SymbolicSynthesis {
+  if (entry.synthesis && entry.synthesis.summaryNote && entry.synthesis.disclaimer) {
+    return entry.synthesis;
+  }
+  return analyzeDream({
+    title: entry.title,
+    content: entry.content,
+    mood: entry.mood,
+    manualSymbolIds: entry.symbolIds,
+    moonPhaseIndex: entry.lunarSnapshot.moonPhaseIndex,
+    moonPhaseName: entry.lunarSnapshot.moonPhaseName,
+    solarTerm: entry.lunarSnapshot.solarTerm,
+  });
+}
