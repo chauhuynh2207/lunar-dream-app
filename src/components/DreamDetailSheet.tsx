@@ -106,14 +106,16 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
         if (e.target === e.currentTarget && !namingOpen) handleClose();
       }}
     >
-      <div className="animate-sheet-up theme-bg-modal flex max-h-[92dvh] w-full max-w-md flex-col rounded-t-[28px] border border-white/[0.12] shadow-[0_-24px_70px_rgba(0,0,0,0.82)] backdrop-blur-2xl">
+      <div className="animate-sheet-up theme-bg-modal relative flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[28px] border border-white/[0.12] shadow-[0_-24px_70px_rgba(0,0,0,0.85)] backdrop-blur-2xl">
+        {/* Subtle static starlight sanctuary overlay */}
+        <div className="reflection-starfield pointer-events-none absolute inset-0" aria-hidden="true" />
         <div
-          className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-white/15"
+          className="relative z-10 mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-white/15"
           aria-hidden="true"
         />
 
         {/* Header */}
-        <div className="flex shrink-0 items-center justify-between border-b border-white/[0.08] px-5 py-3.5">
+        <div className="relative z-10 flex shrink-0 items-center justify-between border-b border-white/[0.08] bg-[#070815]/65 px-5 py-3.5 backdrop-blur-md">
           <div className="min-w-0">
             <p className="truncate text-[11px] text-slate-400">
               {formatSolarHeaderDate(y, m, d, lang)}
@@ -139,7 +141,7 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
         </div>
 
         {/* Scrollable Report: Part 1 (Details) → Part 2 (Synthesis) → Part 3 (Rhythm & Inquiry) */}
-        <div className="calm-scroll flex-1 overflow-y-auto px-5 py-5 space-y-6">
+        <div className="calm-scroll relative z-10 flex-1 overflow-y-auto px-5 py-5 space-y-6">
           {/* Original Dream Entry Compact Card */}
           <div className="space-y-2.5">
             {!isDraft && entry.title && (
@@ -159,7 +161,7 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
                 {UI_COPY.today.synthesisHeading[lang]}
               </h2>
             )}
-            <p className="whitespace-pre-wrap rounded-2xl border border-white/[0.07] bg-white/[0.03] px-4 py-3 text-[13.5px] leading-[1.7] text-slate-200/95">
+            <p className="whitespace-pre-wrap rounded-2xl border border-white/10 bg-[#0B0F1D]/80 px-4 py-3 text-[13.5px] leading-[1.7] text-slate-200/95 backdrop-blur-md">
               {entry.content}
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs text-slate-300">
@@ -235,7 +237,7 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
                   return (
                     <article
                       key={sym.id}
-                      className="glass-card-reading overflow-hidden rounded-[22px]"
+                      className="overflow-hidden rounded-[22px] border border-white/10 bg-[#0B0F1D]/85 backdrop-blur-md"
                     >
                       {/* Symbol Card Header */}
                       <div className="flex items-start justify-between gap-3 border-b border-white/[0.07] bg-white/[0.025] px-4 py-3.5">
@@ -305,9 +307,13 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
           {holistic && (
             <section
               aria-label={UI_COPY.today.holisticPartLabel[lang]}
-              className="space-y-4 rounded-[24px] border border-[#EAB308]/40 bg-gradient-to-b from-[#EAB308]/[0.12] via-[#EAB308]/[0.055] to-white/[0.03] p-5 shadow-[0_14px_44px_rgba(234,179,8,0.1)] backdrop-blur-md"
+              className="relative space-y-4 overflow-hidden rounded-[24px] border border-[#EAB308]/35 bg-[#0B0F1D]/85 p-5 shadow-[0_14px_44px_rgba(234,179,8,0.08)] backdrop-blur-md"
             >
-              <div className="flex items-center gap-2">
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#EAB308]/[0.09] via-transparent to-violet-500/[0.04]"
+                aria-hidden="true"
+              />
+              <div className="relative flex items-center gap-2">
                 <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#EAB308]/45 bg-[#EAB308]/15 text-[#FDE68A]">
                   <Sparkles className="h-3.5 w-3.5" strokeWidth={1.8} />
                 </span>
@@ -317,7 +323,7 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
               </div>
 
               {/* 1. The Big Picture */}
-              <div className="space-y-1.5">
+              <div className="relative space-y-1.5">
                 <h4 className="font-editorial text-[19px] font-medium leading-snug text-[#F8FAFC]">
                   {UI_COPY.today.bigPictureLabel[lang]}
                 </h4>
@@ -327,7 +333,7 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
               </div>
 
               {/* 2. Core Subconscious Message */}
-              <div className="rounded-2xl border border-[#EAB308]/25 bg-[#090D16]/65 px-4 py-3.5">
+              <div className="relative rounded-2xl border border-[#EAB308]/25 bg-[#070A16]/75 px-4 py-3.5">
                 <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-[#FDE68A]">
                   <Lightbulb className="h-3.5 w-3.5 shrink-0 text-[#EAB308]" strokeWidth={1.8} />
                   <span>{UI_COPY.today.coreMessageLabel[lang]}</span>
@@ -338,7 +344,7 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
               </div>
 
               {/* 3. Actionable Advice (2-3 concrete steps) */}
-              <div className="space-y-2.5 border-t border-white/[0.08] pt-3.5">
+              <div className="relative space-y-2.5 border-t border-white/[0.08] pt-3.5">
                 <p className="flex items-center gap-1.5 text-[11.5px] font-semibold tracking-wide text-emerald-200">
                   <Leaf className="h-3.5 w-3.5 shrink-0 text-emerald-300" strokeWidth={1.8} />
                   <span>{UI_COPY.today.actionableAdviceLabel[lang]}</span>
@@ -363,7 +369,7 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
           {/* PART 3 (BOTTOM): NATURAL RHYTHM & 2 SHARP SELF-INQUIRY QUESTIONS */}
           <section
             aria-label={UI_COPY.today.rhythmAndInquiryLabel[lang]}
-            className="glass-card-reading space-y-4 rounded-[22px] p-4"
+            className="space-y-4 rounded-[22px] border border-white/10 bg-[#0B0F1D]/85 p-4 backdrop-blur-md"
           >
             <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#FDE68A]">
               {UI_COPY.today.rhythmAndInquiryLabel[lang]}
@@ -430,7 +436,7 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
         </div>
 
         {/* Sticky Footer Action Bar */}
-        <div className="shrink-0 border-t border-white/[0.08] bg-[#0D121D]/95 px-5 py-3 pb-safe backdrop-blur-lg">
+        <div className="relative z-10 shrink-0 border-t border-white/[0.08] bg-[#070815]/80 px-5 py-3 pb-safe backdrop-blur-md">
           {!confirmingDelete ? (
             isDraft ? (
               <div className="flex items-center gap-2.5">
