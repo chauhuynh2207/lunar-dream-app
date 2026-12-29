@@ -28,10 +28,10 @@ export const OfflineBanner: React.FC<OfflineBannerProps> = ({lang}) => {
   return (
     <div
       role="status"
-      className="flex items-center justify-center gap-2 border-b border-[#FBBF24]/25 bg-[#FBBF24]/10 px-4 py-2 text-xs text-[#FDE68A]"
+      className="flex shrink-0 items-center justify-center gap-1.5 border-b border-[#EAB308]/20 bg-[#EAB308]/10 px-3 py-1.5 text-[11px] text-[#FDE68A]"
     >
-      <WifiOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-      <span>{UI_COPY.offline.banner[lang]}</span>
+      <WifiOff className="h-3 w-3 shrink-0" aria-hidden="true" />
+      <span className="truncate">{UI_COPY.offline.banner[lang]}</span>
     </div>
   );
 };

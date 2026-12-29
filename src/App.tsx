@@ -2,6 +2,8 @@ import {useEffect, useState} from 'react';
 import {BookOpen, CalendarDays, Moon} from 'lucide-react';
 import {CalendarView} from './components/CalendarView';
 import {DreamDetailSheet} from './components/DreamDetailSheet';
+import {DreamEntrySheet} from './components/DreamEntrySheet';
+import {JournalArchiveSheet} from './components/JournalArchiveSheet';
 import {OfflineBanner} from './components/OfflineBanner';
 import {PWAInstallButton} from './components/PWAInstallButton';
 import {SymbolsView} from './components/SymbolsView';
@@ -23,6 +25,9 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('today');
   const [entries, setEntries] = useState<DreamEntry[]>(() => loadDreamEntries());
   const [activeDateIso, setActiveDateIso] = useState<string>(() => getTodayIso());
+
+  const [entrySheetOpen, setEntrySheetOpen] = useState(false);
+  const [archiveSheetOpen, setArchiveSheetOpen] = useState(false);
   const [selectedEntry, setSelectedEntry] = useState<DreamEntry | null>(null);
   const [editingEntry, setEditingEntry] = useState<DreamEntry | null>(null);
   const [openSymbolId, setOpenSymbolId] = useState<string | null>(null);
@@ -42,11 +47,7 @@ export default function App() {
     setToast(msg);
     window.setTimeout(() => {
       setToast((prev) => (prev === msg ? null : prev));
-    }, 2600);
-  };
-
-  const toggleLanguage = () => {
-    setLang((prev) => (prev === 'vi' ? 'en' : 'vi'));
+    }, 2400);
   };
 
   const handleSaveEntry = (saved: DreamEntry, isEdit: boolean) => {
@@ -54,6 +55,7 @@ export default function App() {
       isEdit ? prev.map((e) => (e.id === saved.id ? saved : e)) : [saved, ...prev]
     );
     setEditingEntry(null);
+    setPreselectedSymbolIds([]);
     showToast(UI_COPY.today.savedToast[lang]);
   };
 
@@ -62,31 +64,35 @@ export default function App() {
     showToast(UI_COPY.today.deletedToast[lang]);
   };
 
+  const handleOpenNewEntry = () => {
+    setEditingEntry(null);
+    setPreselectedSymbolIds([]);
+    setEntrySheetOpen(true);
+  };
+
   const handleEditEntry = (entry: DreamEntry) => {
     setActiveDateIso(entry.solarIso);
     setEditingEntry(entry);
-    setActiveTab('today');
-    window.scrollTo({top: 0, behavior: 'smooth'});
+    setPreselectedSymbolIds([]);
+    setEntrySheetOpen(true);
   };
 
   const handleOpenSymbol = (symbolId: string) => {
     setOpenSymbolId(symbolId);
     setActiveTab('symbols');
-    window.scrollTo({top: 0, behavior: 'smooth'});
   };
 
   const handleJournalWithSymbol = (symbolId: string) => {
-    setPreselectedSymbolIds([symbolId]);
     setEditingEntry(null);
-    setActiveTab('today');
-    window.scrollTo({top: 0, behavior: 'smooth'});
+    setPreselectedSymbolIds([symbolId]);
+    setEntrySheetOpen(true);
   };
 
   const handleWriteForDate = (iso: string) => {
     setActiveDateIso(iso);
     setEditingEntry(null);
-    setActiveTab('today');
-    window.scrollTo({top: 0, behavior: 'smooth'});
+    setPreselectedSymbolIds([]);
+    setEntrySheetOpen(true);
   };
 
   const handleImportJson = (text: string) => {
@@ -111,22 +117,108 @@ export default function App() {
   ];
 
   return (
-    <div className="flex min-h-svh flex-col bg-[#0F172A] text-[#F8FAFC]">
-      {/* Compact Sticky Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0F172A]/90 backdrop-blur-md pt-safe">
-        <div className="mx-auto flex h-[54px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          {/* Zone 1: Brand Wordmark */}
+    <div className="min-h-[100dvh] w-full bg-[#05080F] text-[#F8FAFC]">
+      {/* Centered Mobile App Frame (100dvh exact height, zero unwanted outer overflow) */}
+      <div className="relative mx-auto flex h-[100dvh] w-full max-w-md flex-col justify-between overflow-hidden bg-[#090D16] sm:border-x sm:border-white/[0.06] sm:shadow-[0_0_80px_rgba(0,0,0,0.7)]">
+        {/* Subtle ambient zenith glow */}
+        <div
+          className="pointer-events-none absolute -top-24 left-1/2 h-56 w-80 -translate-x-1/2 rounded-full bg-[#EAB308]/[0.07] blur-3xl"
+          aria-hidden="true"
+        />
+
+        {/* Compact 48px Top Header */}
+        <header className="relative z-20 flex h-[48px] shrink-0 items-center justify-between gap-2 border-b border-white/[0.07] bg-[#090D16]/85 px-4 backdrop-blur-md pt-safe">
           <button
             type="button"
             onClick={() => setActiveTab('today')}
-            className="font-editorial text-lg font-medium tracking-tight text-[#F8FAFC] whitespace-nowrap shrink-0 cursor-pointer"
+            className="font-editorial text-[17px] font-medium tracking-tight text-[#F8FAFC] whitespace-nowrap shrink-0 cursor-pointer"
           >
             {UI_COPY.appName[lang]}
           </button>
 
-          {/* Zone 2: Desktop Navigation */}
-          <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+          <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton lang={lang} />
+            {/* Compact [VI | EN] pill toggle */}
+            <div
+              role="group"
+              aria-label="Language switch"
+              className="glass-pill inline-flex h-[30px] items-center rounded-full p-0.5 text-[11px] font-semibold"
+            >
+              <button
+                type="button"
+                onClick={() => setLang('vi')}
+                aria-pressed={lang === 'vi'}
+                className={`h-full rounded-full px-2.5 transition-all cursor-pointer ${
+                  lang === 'vi'
+                    ? 'bg-[#EAB308] text-[#090D16]'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                VI
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                aria-pressed={lang === 'en'}
+                className={`h-full rounded-full px-2.5 transition-all cursor-pointer ${
+                  lang === 'en'
+                    ? 'bg-[#EAB308] text-[#090D16]'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                EN
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <OfflineBanner lang={lang} />
+
+        {/* Main Viewport Slot: zero scroll on Today (100dvh fit), smooth scroll on Symbols & Calendar */}
+        <main
+          className={`relative z-10 min-h-0 flex-1 ${
+            activeTab === 'today' ? 'overflow-hidden' : 'calm-scroll overflow-y-auto'
+          }`}
+        >
+          {activeTab === 'today' && (
+            <TodayView
+              lang={lang}
+              entries={entries}
+              activeDateIso={activeDateIso}
+              onChangeActiveDate={setActiveDateIso}
+              onOpenNewEntry={handleOpenNewEntry}
+              onOpenArchive={() => setArchiveSheetOpen(true)}
+              onSelectEntry={setSelectedEntry}
+            />
+          )}
+
+          {activeTab === 'symbols' && (
+            <SymbolsView
+              lang={lang}
+              initialOpenSymbolId={openSymbolId}
+              onClearInitialSymbol={() => setOpenSymbolId(null)}
+              onJournalWithSymbol={handleJournalWithSymbol}
+            />
+          )}
+
+          {activeTab === 'calendar' && (
+            <CalendarView
+              lang={lang}
+              entries={entries}
+              onSelectEntry={setSelectedEntry}
+              onWriteForDate={handleWriteForDate}
+            />
+          )}
+        </main>
+
+        {/* Fixed 64px Bottom Navigation Bar with safe-area-inset-bottom */}
+        <nav
+          aria-label="Primary navigation"
+          className="relative z-20 shrink-0 border-t border-white/[0.08] bg-[#090D16]/90 backdrop-blur-lg pb-safe"
+        >
+          <div className="grid h-[64px] grid-cols-3 items-center">
             {navItems.map((item) => {
+              const Icon = item.icon;
               const active = activeTab === item.id;
               return (
                 <button
@@ -134,126 +226,67 @@ export default function App() {
                   type="button"
                   onClick={() => setActiveTab(item.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative py-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    active ? 'text-[#FBBF24]' : 'text-slate-300 hover:text-[#F8FAFC]'
+                  className={`flex h-full flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
+                    active ? 'text-[#FDE68A]' : 'text-slate-500 hover:text-slate-300'
                   }`}
                 >
-                  {item.label}
-                  {active && (
-                    <span
-                      className="absolute inset-x-0 -bottom-[15px] h-[2px] bg-[#FBBF24]"
-                      aria-hidden="true"
-                    />
-                  )}
+                  <Icon
+                    className="h-[20px] w-[20px]"
+                    strokeWidth={active ? 1.8 : 1.4}
+                    aria-hidden="true"
+                  />
+                  <span className="text-[10.5px] font-medium leading-none">{item.label}</span>
                 </button>
               );
             })}
-          </nav>
-
-          {/* Zone 3: Language Switcher + PWA Install */}
-          <div className="flex items-center gap-2 shrink-0">
-            <PWAInstallButton lang={lang} />
-            <button
-              type="button"
-              onClick={toggleLanguage}
-              aria-label={lang === 'vi' ? 'Switch language to English' : 'Chuyển sang Tiếng Việt'}
-              className="inline-flex min-h-[36px] items-center rounded-lg border border-slate-700/90 bg-[#151F35] px-2.5 py-1 text-xs font-semibold tracking-wide transition-colors hover:border-[#FBBF24]/50 cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <span className={lang === 'vi' ? 'text-[#FBBF24]' : 'text-slate-400'}>VI</span>
-              <span className="mx-1 text-slate-600" aria-hidden="true">/</span>
-              <span className={lang === 'en' ? 'text-[#FBBF24]' : 'text-slate-400'}>EN</span>
-            </button>
           </div>
-        </div>
-      </header>
+        </nav>
 
-      <OfflineBanner lang={lang} />
+        {/* Bottom Sheet Modals */}
+        <DreamEntrySheet
+          open={entrySheetOpen}
+          lang={lang}
+          activeDateIso={activeDateIso}
+          editingEntry={editingEntry}
+          preselectedSymbolIds={preselectedSymbolIds}
+          onClose={() => {
+            setEntrySheetOpen(false);
+            setEditingEntry(null);
+            setPreselectedSymbolIds([]);
+          }}
+          onSave={handleSaveEntry}
+        />
 
-      {/* Main Content */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 sm:px-6 md:pb-14 md:pt-8 lg:px-8">
-        {activeTab === 'today' && (
-          <TodayView
-            lang={lang}
-            entries={entries}
-            activeDateIso={activeDateIso}
-            editingEntry={editingEntry}
-            preselectedSymbolIds={preselectedSymbolIds}
-            onClearPreselectedSymbols={() => setPreselectedSymbolIds([])}
-            onChangeActiveDate={setActiveDateIso}
-            onSaveEntry={handleSaveEntry}
-            onCancelEdit={() => setEditingEntry(null)}
-            onSelectEntry={setSelectedEntry}
-            onExportJson={() => exportDreamsAsJson(entries)}
-            onImportJson={handleImportJson}
-          />
+        <JournalArchiveSheet
+          open={archiveSheetOpen}
+          lang={lang}
+          entries={entries}
+          onClose={() => setArchiveSheetOpen(false)}
+          onSelectEntry={setSelectedEntry}
+          onExportJson={() => exportDreamsAsJson(entries)}
+          onImportJson={handleImportJson}
+        />
+
+        <DreamDetailSheet
+          entry={selectedEntry}
+          lang={lang}
+          onClose={() => setSelectedEntry(null)}
+          onEdit={handleEditEntry}
+          onDelete={handleDeleteEntry}
+          onOpenSymbol={handleOpenSymbol}
+        />
+
+        {/* Quiet Floating Toast */}
+        {toast && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="animate-fade-in pointer-events-none fixed bottom-20 left-1/2 z-[60] -translate-x-1/2 rounded-full border border-[#EAB308]/35 bg-[#0F1420]/95 px-4 py-2 text-xs font-medium text-[#FDE68A] shadow-2xl backdrop-blur-md"
+          >
+            {toast}
+          </div>
         )}
-
-        {activeTab === 'symbols' && (
-          <SymbolsView
-            lang={lang}
-            initialOpenSymbolId={openSymbolId}
-            onClearInitialSymbol={() => setOpenSymbolId(null)}
-            onJournalWithSymbol={handleJournalWithSymbol}
-          />
-        )}
-
-        {activeTab === 'calendar' && (
-          <CalendarView
-            lang={lang}
-            entries={entries}
-            onSelectEntry={setSelectedEntry}
-            onWriteForDate={handleWriteForDate}
-          />
-        )}
-      </main>
-
-      {/* Fixed Bottom Tab Bar (Mobile only) */}
-      <nav
-        aria-label="Mobile navigation"
-        className="fixed bottom-0 left-0 right-0 z-30 border-t border-slate-800/90 bg-[#0F172A]/95 backdrop-blur-md pb-safe md:hidden"
-      >
-        <div className="grid h-[62px] grid-cols-3 items-center">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveTab(item.id)}
-                aria-current={active ? 'page' : undefined}
-                className={`flex h-full min-h-[44px] flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
-                  active ? 'text-[#FBBF24]' : 'text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                <Icon className="h-[21px] w-[21px]" strokeWidth={active ? 2 : 1.6} aria-hidden="true" />
-                <span className="text-[11px] font-medium leading-none">{item.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </nav>
-
-      {/* Dream Detail Modal */}
-      <DreamDetailSheet
-        entry={selectedEntry}
-        lang={lang}
-        onClose={() => setSelectedEntry(null)}
-        onEdit={handleEditEntry}
-        onDelete={handleDeleteEntry}
-        onOpenSymbol={handleOpenSymbol}
-      />
-
-      {/* Quiet Toast Feedback */}
-      {toast && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-xl border border-[#FBBF24]/35 bg-[#151F35] px-4 py-2.5 text-xs font-medium text-[#FDE68A] shadow-xl md:bottom-6"
-        >
-          {toast}
-        </div>
-      )}
+      </div>
     </div>
   );
 }

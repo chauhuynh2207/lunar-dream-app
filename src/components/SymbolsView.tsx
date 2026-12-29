@@ -34,7 +34,6 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
     return DREAM_SYMBOLS.find((s) => s.id === initialOpenSymbolId) ?? null;
   });
 
-  // Sync if navigated here from a dream entry symbol tag
   React.useEffect(() => {
     if (initialOpenSymbolId) {
       const found = DREAM_SYMBOLS.find((s) => s.id === initialOpenSymbolId);
@@ -56,21 +55,20 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
   }, [query, category]);
 
   return (
-    <div className="space-y-6">
-      <div className="max-w-2xl">
-        <h1 className="font-editorial text-2xl font-medium tracking-tight text-[#F8FAFC] sm:text-3xl">
-          {UI_COPY.symbols.heading[lang]}
-        </h1>
-        <p className="mt-2 text-sm leading-relaxed text-slate-300">
-          {UI_COPY.symbols.subtitle[lang]}
-        </p>
-      </div>
+    <div className="flex flex-col pb-4">
+      {/* Sticky rounded search bar & scrollable category filter */}
+      <div className="sticky top-0 z-20 space-y-2.5 bg-[#090D16]/90 px-4 pb-3 pt-2.5 backdrop-blur-lg">
+        <div className="flex items-baseline justify-between gap-2">
+          <h1 className="font-editorial text-xl font-medium text-[#F8FAFC]">
+            {UI_COPY.symbols.heading[lang]}
+          </h1>
+          <span className="text-[11px] text-slate-400 tabular-nums">{filtered.length}</span>
+        </div>
 
-      {/* Search + category filters */}
-      <div className="space-y-3">
-        <div className="relative max-w-xl">
+        <div className="relative">
           <Search
-            className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+            strokeWidth={1.6}
             aria-hidden="true"
           />
           <input
@@ -78,21 +76,25 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={UI_COPY.symbols.searchPlaceholder[lang]}
-            className="min-h-[46px] w-full rounded-xl border border-slate-700/80 bg-[#151F35] pl-11 pr-10 text-sm text-[#F8FAFC] placeholder:text-slate-500 transition-colors focus:border-[#FBBF24]/70 focus:outline-none"
+            className="min-h-[42px] w-full rounded-full border border-white/10 bg-white/[0.05] pl-10 pr-9 text-[13px] text-[#F8FAFC] placeholder:text-slate-500 transition-colors focus:border-[#EAB308]/60 focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label={UI_COPY.today.closeBtn[lang]}
-              className="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:text-[#F8FAFC] cursor-pointer"
+              className="absolute right-2 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 hover:text-white cursor-pointer"
             >
-              <X className="h-4 w-4" />
+              <X className="h-3.5 w-3.5" />
             </button>
           )}
         </div>
 
-        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Symbol categories">
+        <div
+          className="no-scrollbar flex gap-1.5 overflow-x-auto pb-0.5"
+          role="tablist"
+          aria-label="Symbol categories"
+        >
           {CATEGORIES.map((cat) => {
             const active = category === cat;
             return (
@@ -102,10 +104,10 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setCategory(cat)}
-                className={`min-h-[38px] rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                className={`min-h-[32px] shrink-0 rounded-full px-3 py-1 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                   active
-                    ? 'bg-[#FBBF24] text-[#0F172A]'
-                    : 'bg-[#151F35] text-slate-300 hover:bg-[#1B2741] hover:text-[#F8FAFC]'
+                    ? 'bg-[#EAB308] text-[#090D16]'
+                    : 'border border-white/10 bg-white/[0.03] text-slate-300 hover:bg-white/[0.07]'
                 }`}
               >
                 {cat === 'all' ? UI_COPY.symbols.allCategories[lang] : CATEGORY_LABELS[cat][lang]}
@@ -115,62 +117,62 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
         </div>
       </div>
 
-      {/* Results */}
-      {filtered.length === 0 ? (
-        <div className="rounded-3xl border border-slate-800/80 bg-[#151F35] px-6 py-12 text-center">
-          <p className="text-sm text-slate-300">{UI_COPY.symbols.noResults[lang]}</p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((sym) => (
-            <button
-              key={sym.id}
-              type="button"
-              onClick={() => setSelectedSymbol(sym)}
-              className="group flex flex-col items-start rounded-2xl border border-slate-800/90 bg-[#151F35] p-5 text-left transition-colors hover:border-[#FBBF24]/45 hover:bg-[#18243D] cursor-pointer"
-            >
-              <span className="text-[11px] font-medium text-slate-400">
-                {CATEGORY_LABELS[sym.category][lang]}
-              </span>
-              <h2 className="mt-1 font-editorial text-lg font-medium text-[#F8FAFC] transition-colors group-hover:text-[#FDE68A]">
-                {sym.name[lang]}
-              </h2>
-              <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-slate-300">
-                {sym.insight[lang]}
-              </p>
-              <p className="mt-auto pt-3.5 text-xs italic leading-relaxed text-[#FDE68A]/85 line-clamp-2">
-                “{sym.prompt[lang]}”
-              </p>
-            </button>
-          ))}
-        </div>
-      )}
+      {/* 2-Column Symbol Grid */}
+      <div className="px-4 pt-1">
+        {filtered.length === 0 ? (
+          <div className="glass-card rounded-2xl px-5 py-10 text-center">
+            <p className="text-xs text-slate-300">{UI_COPY.symbols.noResults[lang]}</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-2.5">
+            {filtered.map((sym) => (
+              <button
+                key={sym.id}
+                type="button"
+                onClick={() => setSelectedSymbol(sym)}
+                className="glass-card group flex min-h-[122px] flex-col items-start rounded-2xl p-3.5 text-left transition-all hover:border-[#EAB308]/40 hover:bg-white/[0.07] active:scale-[0.99] cursor-pointer"
+              >
+                <span className="text-[10px] font-medium text-slate-400">
+                  {CATEGORY_LABELS[sym.category][lang]}
+                </span>
+                <h2 className="mt-1 font-editorial text-[16px] font-medium leading-snug text-[#F8FAFC] group-hover:text-[#FDE68A] transition-colors">
+                  {sym.name[lang]}
+                </h2>
+                <p className="mt-1.5 line-clamp-2 text-[11.5px] leading-relaxed text-slate-300/90">
+                  {sym.insight[lang]}
+                </p>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
 
-      {/* Symbol Reading Sheet */}
+      {/* Symbol Reading Bottom Sheet */}
       {selectedSymbol && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/75 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+          className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
-          aria-labelledby="symbol-modal-title"
+          aria-labelledby="symbol-sheet-title"
           onClick={(e) => {
             if (e.target === e.currentTarget) setSelectedSymbol(null);
           }}
         >
-          <div className="max-h-[86svh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-slate-800 bg-[#151F35] p-6 shadow-2xl sm:rounded-2xl sm:p-7">
-            <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-slate-700 sm:hidden" aria-hidden="true" />
-            <div className="flex items-start justify-between gap-4">
+          <div className="animate-sheet-up flex max-h-[85dvh] w-full max-w-md flex-col rounded-t-[28px] border border-white/10 bg-[#0F1420]/95 shadow-[0_-20px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+            <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-white/15" aria-hidden="true" />
+
+            <div className="flex shrink-0 items-start justify-between gap-3 border-b border-white/[0.08] px-5 py-3.5">
               <div>
-                <p className="text-xs text-slate-400">
+                <p className="text-[10px] font-medium text-slate-400">
                   {CATEGORY_LABELS[selectedSymbol.category][lang]}
                 </p>
                 <h2
-                  id="symbol-modal-title"
-                  className="mt-1 font-editorial text-2xl font-medium text-[#F8FAFC]"
+                  id="symbol-sheet-title"
+                  className="mt-0.5 font-editorial text-2xl font-medium text-[#F8FAFC]"
                 >
                   {selectedSymbol.name[lang]}
                 </h2>
-                <p className="mt-0.5 text-xs text-slate-400">
+                <p className="text-[11px] text-slate-400">
                   {selectedSymbol.name[lang === 'vi' ? 'en' : 'vi']}
                 </p>
               </div>
@@ -178,33 +180,31 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
                 type="button"
                 onClick={() => setSelectedSymbol(null)}
                 aria-label={UI_COPY.today.closeBtn[lang]}
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-400 transition-colors hover:bg-slate-800 hover:text-[#F8FAFC] cursor-pointer"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white cursor-pointer"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" strokeWidth={1.7} />
               </button>
             </div>
 
-            <div className="mt-6 space-y-5">
+            <div className="calm-scroll flex-1 overflow-y-auto px-5 py-5 space-y-5 pb-safe">
               <div>
-                <p className="text-xs font-medium text-[#FBBF24]">
+                <p className="text-[11px] font-semibold tracking-wide text-[#FDE68A]">
                   {UI_COPY.symbols.insightLabel[lang]}
                 </p>
-                <p className="mt-2 text-[15px] leading-[1.7] text-slate-200">
+                <p className="mt-2 text-[14px] leading-[1.72] text-slate-200">
                   {selectedSymbol.insight[lang]}
                 </p>
               </div>
 
-              <div className="border-t border-slate-800/80 pt-5">
-                <p className="text-xs font-medium text-slate-400">
+              <div className="rounded-2xl border border-[#EAB308]/20 bg-[#EAB308]/[0.05] p-4">
+                <p className="text-[11px] font-medium text-slate-400">
                   {UI_COPY.symbols.promptLabel[lang]}
                 </p>
-                <p className="mt-2 font-editorial text-base italic leading-relaxed text-[#FDE68A]">
+                <p className="mt-1.5 font-editorial text-[15px] italic leading-relaxed text-[#FDE68A]">
                   “{selectedSymbol.prompt[lang]}”
                 </p>
               </div>
-            </div>
 
-            <div className="mt-7 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => {
@@ -212,9 +212,9 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
                   setSelectedSymbol(null);
                   onJournalWithSymbol(id);
                 }}
-                className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#FBBF24] px-5 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#FDE68A] cursor-pointer"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#EAB308] px-5 py-2.5 text-sm font-semibold text-[#090D16] transition-colors hover:bg-[#FDE68A] cursor-pointer"
               >
-                <PenLine className="h-4 w-4" aria-hidden="true" />
+                <PenLine className="h-4 w-4" strokeWidth={1.8} />
                 <span>{UI_COPY.symbols.journalWithSymbolBtn[lang]}</span>
               </button>
             </div>
