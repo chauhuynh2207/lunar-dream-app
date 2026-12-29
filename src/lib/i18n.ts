@@ -2,12 +2,12 @@ import type {Lang, SymbolCategory} from '../types';
 
 export const UI_COPY = {
   appName: {
-    vi: 'Sổ Tay Giấc Mơ',
-    en: 'Lunar Dream & Mindful Journal',
+    vi: 'Lịch và Sổ tay giấc mơ',
+    en: 'Lunar Calendar & Dream Journal',
   },
   appFullName: {
-    vi: 'Sổ Tay Giấc Mơ',
-    en: 'Lunar Dream & Mindful Journal',
+    vi: 'Lịch và Sổ tay giấc mơ',
+    en: 'Lunar Calendar & Dream Journal',
   },
   tabs: {
     today: {vi: 'Giấc mơ', en: 'Dreams'},
