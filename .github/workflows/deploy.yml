@@ -27,16 +27,8 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install --no-audit --no-fund
-          fi
-
-      - name: Build application
-        run: npm run build
+      - name: Install and build
+        run: npm install && npm run build
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5

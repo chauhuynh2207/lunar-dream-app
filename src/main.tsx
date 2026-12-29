@@ -1,8 +1,16 @@
 import {createRoot} from 'react-dom/client';
-import {registerSW} from 'virtual:pwa-register';
 import App from './App.tsx';
 import './index.css';
 
-registerSW({immediate: true});
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    const swUrl = `${import.meta.env.BASE_URL}sw.js`;
+    navigator.serviceWorker
+      .register(swUrl, {scope: import.meta.env.BASE_URL})
+      .catch((error) => {
+        console.warn('Service worker registration skipped:', error);
+      });
+  });
+}
 
 createRoot(document.getElementById('root')!).render(<App />);
