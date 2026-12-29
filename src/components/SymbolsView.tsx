@@ -1,5 +1,5 @@
 import React, {useMemo, useState} from 'react';
-import {PenLine, Search, X} from 'lucide-react';
+import {Compass, Heart, Leaf, PenLine, Search, Users, X} from 'lucide-react';
 import {DREAM_SYMBOLS} from '../data/symbols';
 import {CATEGORY_LABELS, UI_COPY, normalizeText} from '../lib/i18n';
 import type {DreamSymbol, Lang, SymbolCategory} from '../types';
@@ -186,14 +186,66 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
               </button>
             </div>
 
-            <div className="calm-scroll flex-1 overflow-y-auto px-5 py-5 space-y-5 pb-safe">
-              <div>
-                <p className="text-[11px] font-semibold tracking-wide text-[#FDE68A]">
-                  {UI_COPY.symbols.insightLabel[lang]}
-                </p>
-                <p className="mt-2 text-[14px] leading-[1.72] text-slate-200">
-                  {selectedSymbol.insight[lang]}
-                </p>
+            <div className="calm-scroll flex-1 overflow-y-auto px-5 py-5 space-y-4 pb-safe">
+              <p className="text-[13.5px] leading-[1.7] text-slate-200">
+                {selectedSymbol.insight[lang]}
+              </p>
+
+              <div className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+                {[
+                  {
+                    key: 'emotional',
+                    label: UI_COPY.today.aspectEmotional[lang],
+                    text: selectedSymbol.aspects.emotional[lang],
+                    icon: Heart,
+                    iconClass: 'text-rose-300',
+                    bgClass: 'bg-rose-400/10',
+                  },
+                  {
+                    key: 'work',
+                    label: UI_COPY.today.aspectWork[lang],
+                    text: selectedSymbol.aspects.work[lang],
+                    icon: Compass,
+                    iconClass: 'text-sky-300',
+                    bgClass: 'bg-sky-400/10',
+                  },
+                  {
+                    key: 'relationships',
+                    label: UI_COPY.today.aspectRelationships[lang],
+                    text: selectedSymbol.aspects.relationships[lang],
+                    icon: Users,
+                    iconClass: 'text-violet-300',
+                    bgClass: 'bg-violet-400/10',
+                  },
+                  {
+                    key: 'advice',
+                    label: UI_COPY.today.aspectAdvice[lang],
+                    text: selectedSymbol.aspects.mindfulAdvice[lang],
+                    icon: Leaf,
+                    iconClass: 'text-emerald-300',
+                    bgClass: 'bg-emerald-400/10',
+                  },
+                ].map((aspect) => {
+                  const Icon = aspect.icon;
+                  return (
+                    <div key={aspect.key} className="flex items-start gap-3 p-3.5">
+                      <span
+                        className={`mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl ${aspect.bgClass}`}
+                        aria-hidden="true"
+                      >
+                        <Icon className={`h-3.5 w-3.5 ${aspect.iconClass}`} strokeWidth={1.8} />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[11.5px] font-semibold text-slate-100">
+                          {aspect.label}
+                        </p>
+                        <p className="mt-1 text-[12.5px] leading-[1.68] text-slate-300">
+                          {aspect.text}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
 
               <div className="rounded-2xl border border-[#EAB308]/20 bg-[#EAB308]/[0.05] p-4">

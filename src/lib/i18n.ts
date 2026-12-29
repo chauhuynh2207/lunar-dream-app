@@ -41,14 +41,55 @@ export const UI_COPY = {
     },
     moodLabel: {vi: 'Cảm xúc khi thức giấc', en: 'Waking Feeling'},
     symbolsLabel: {vi: 'Biểu tượng xuất hiện', en: 'Symbols Present'},
-    symbolsToggleShow: {vi: 'Chọn thêm', en: 'Show all 50'},
+    symbolsToggleShow: {vi: 'Chọn thêm', en: 'Show all'},
     symbolsToggleHide: {vi: 'Thu gọn', en: 'Collapse'},
     autoDetectedPrefix: {vi: 'Tự nhận diện', en: 'Auto-detected'},
     manualSelectedTag: {vi: 'Tự chọn', en: 'Selected'},
     synthesisHeading: {
-      vi: 'Bản Luận Giải Tổng Hợp & Chiêm Nghiệm',
-      en: 'Symbolic Synthesis & Reflection',
+      vi: 'Bản Luận Giải Chuyên Sâu & Chánh Niệm',
+      en: 'Deep Multi-Aspect Dream Reflection',
     },
+    partATitle: {
+      vi: 'Phần A · Tổng quan Bối cảnh & Nhịp tự nhiên',
+      en: 'Part A · Context & Natural Rhythm Overview',
+    },
+    partBTitle: {
+      vi: 'Phần B · Phân tích Chuyên sâu Từng Hình tượng',
+      en: 'Part B · Deep Multi-Aspect Symbol Analysis',
+    },
+    partCTitle: {
+      vi: 'Phần C · Bài tập Tĩnh tâm 2 phút gợi ý ngay lúc này',
+      en: 'Part C · Suggested 2-Minute Mindful Practice',
+    },
+    aspectEmotional: {
+      vi: 'Cảm xúc & Tiềm thức',
+      en: 'Emotional & Subconscious',
+    },
+    aspectWork: {
+      vi: 'Công việc, Áp lực & Định hướng',
+      en: 'Work, Pressure & Direction',
+    },
+    aspectRelationships: {
+      vi: 'Mối quan hệ & Giao tiếp Nội tâm',
+      en: 'Relationships & Inner Connection',
+    },
+    aspectAdvice: {
+      vi: 'Lời khuyên Thực hành Chánh niệm',
+      en: 'Mindful Actionable Advice',
+    },
+    saveToJournalBtn: {
+      vi: 'Lưu vào Nhật ký',
+      en: 'Save to Journal',
+    },
+    savedNoticeBadge: {
+      vi: 'Đã lưu an toàn trên thiết bị',
+      en: 'Saved locally on this device',
+    },
+    timerStart: {vi: 'Bắt đầu 2:00', en: 'Start 2:00'},
+    timerPause: {vi: 'Tạm dừng', en: 'Pause'},
+    timerResume: {vi: 'Tiếp tục', en: 'Resume'},
+    timerReset: {vi: 'Đặt lại', en: 'Reset'},
+    timerDone: {vi: 'Hoàn thành tĩnh tâm', en: 'Practice complete'},
     part1Title: {
       vi: '1. Các hình tượng nhận diện được',
       en: '1. Recognized Imagery',
@@ -96,12 +137,12 @@ export const UI_COPY = {
   symbols: {
     heading: {vi: 'Từ điển Biểu tượng Tâm lý', en: 'Mindful Symbol Dictionary'},
     subtitle: {
-      vi: '50 hình ảnh phổ biến được tiếp cận theo hướng chánh niệm và tâm lý học tự chiêm nghiệm.',
-      en: '50 common dream motifs viewed through mindfulness and reflective psychology — never superstition.',
+      vi: '58 hình ảnh phổ biến được phân tích chuyên sâu theo 4 khía cạnh tâm lý học và chánh niệm.',
+      en: '58 common dream motifs analyzed across 4 psychological and mindfulness aspects.',
     },
     searchPlaceholder: {
-      vi: 'Tìm biểu tượng (vd: nước, bay, rừng, key, moon…)',
-      en: 'Search symbols (e.g., water, flying, forest, gương…)',
+      vi: 'Tìm biểu tượng (vd: rụng răng, rắn, rượt đuổi, thi cử…)',
+      en: 'Search symbols (e.g., teeth, snake, chased, exam…)',
     },
     allCategories: {vi: 'Tất cả', en: 'All'},
     insightLabel: {vi: 'Góc nhìn tâm lý', en: 'Psychological Insight'},

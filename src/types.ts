@@ -15,6 +15,13 @@ export interface BilingualText {
   en: string;
 }
 
+export interface SymbolDeepAspects {
+  emotional: BilingualText;
+  work: BilingualText;
+  relationships: BilingualText;
+  mindfulAdvice: BilingualText;
+}
+
 export interface DreamSymbol {
   id: string;
   name: BilingualText;
@@ -22,6 +29,7 @@ export interface DreamSymbol {
   category: SymbolCategory;
   insight: BilingualText;
   prompt: BilingualText;
+  aspects: SymbolDeepAspects;
 }
 
 export interface MoonPhaseInfo {
@@ -56,11 +64,22 @@ export interface LunarDateInfo {
   moonPhase: MoonPhaseInfo;
 }
 
+export interface MindfulPractice {
+  id: string;
+  tone: 'calming' | 'grounding' | 'clarity' | 'gratitude';
+  durationSeconds: number;
+  durationLabel: BilingualText;
+  title: BilingualText;
+  subtitle: BilingualText;
+  steps: BilingualText[];
+}
+
 export interface SymbolicSynthesis {
   detectedSymbolIds: string[];
   autoMatchedIds: string[];
   summaryNote: BilingualText;
   reflectionQuestions: BilingualText[];
+  mindfulPractice?: MindfulPractice;
   disclaimer: BilingualText;
 }
 

@@ -237,7 +237,7 @@ export const DreamEntrySheet: React.FC<DreamEntrySheetProps> = ({
                 <span>
                   {showAllSymbols
                     ? UI_COPY.today.symbolsToggleHide[lang]
-                    : UI_COPY.today.symbolsToggleShow[lang]}
+                    : `${UI_COPY.today.symbolsToggleShow[lang]} (${DREAM_SYMBOLS.length})`}
                 </span>
                 {showAllSymbols ? (
                   <ChevronUp className="h-3.5 w-3.5" />

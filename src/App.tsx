@@ -29,6 +29,7 @@ export default function App() {
   const [entrySheetOpen, setEntrySheetOpen] = useState(false);
   const [archiveSheetOpen, setArchiveSheetOpen] = useState(false);
   const [selectedEntry, setSelectedEntry] = useState<DreamEntry | null>(null);
+  const [isFreshReflection, setIsFreshReflection] = useState(false);
   const [editingEntry, setEditingEntry] = useState<DreamEntry | null>(null);
   const [openSymbolId, setOpenSymbolId] = useState<string | null>(null);
   const [preselectedSymbolIds, setPreselectedSymbolIds] = useState<string[]>([]);
@@ -56,8 +57,14 @@ export default function App() {
     );
     setEditingEntry(null);
     setPreselectedSymbolIds([]);
+    setIsFreshReflection(true);
     setSelectedEntry(saved);
     showToast(UI_COPY.today.savedToast[lang]);
+  };
+
+  const handleOpenExistingEntry = (entry: DreamEntry) => {
+    setIsFreshReflection(false);
+    setSelectedEntry(entry);
   };
 
   const handleDeleteEntry = (id: string) => {
@@ -189,7 +196,7 @@ export default function App() {
               onChangeActiveDate={setActiveDateIso}
               onOpenNewEntry={handleOpenNewEntry}
               onOpenArchive={() => setArchiveSheetOpen(true)}
-              onSelectEntry={setSelectedEntry}
+              onSelectEntry={handleOpenExistingEntry}
             />
           )}
 
@@ -206,7 +213,7 @@ export default function App() {
             <CalendarView
               lang={lang}
               entries={entries}
-              onSelectEntry={setSelectedEntry}
+              onSelectEntry={handleOpenExistingEntry}
               onWriteForDate={handleWriteForDate}
             />
           )}
@@ -263,7 +270,7 @@ export default function App() {
           lang={lang}
           entries={entries}
           onClose={() => setArchiveSheetOpen(false)}
-          onSelectEntry={setSelectedEntry}
+          onSelectEntry={handleOpenExistingEntry}
           onExportJson={() => exportDreamsAsJson(entries)}
           onImportJson={handleImportJson}
         />
@@ -271,7 +278,14 @@ export default function App() {
         <DreamDetailSheet
           entry={selectedEntry}
           lang={lang}
-          onClose={() => setSelectedEntry(null)}
+          isFreshReflection={isFreshReflection}
+          onClose={() => {
+            setSelectedEntry(null);
+            setIsFreshReflection(false);
+          }}
+          onConfirmSave={() => {
+            showToast(UI_COPY.today.savedNoticeBadge[lang]);
+          }}
           onEdit={handleEditEntry}
           onDelete={handleDeleteEntry}
           onOpenSymbol={handleOpenSymbol}
