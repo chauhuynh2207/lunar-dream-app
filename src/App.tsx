@@ -3,6 +3,7 @@ import {BookOpen, CalendarDays, Moon} from 'lucide-react';
 import {CalendarView} from './components/CalendarView';
 import {DreamDetailSheet} from './components/DreamDetailSheet';
 import {DreamEntrySheet} from './components/DreamEntrySheet';
+import {EastAsianMoonLakeSvg} from './components/IllustratedBackgrounds';
 import {JournalArchiveSheet} from './components/JournalArchiveSheet';
 import {OfflineBanner} from './components/OfflineBanner';
 import {PWAInstallButton} from './components/PWAInstallButton';
@@ -161,56 +162,19 @@ export default function App() {
             }`}
           />
           <div
-            className={`theme-bg-calendar absolute inset-0 overflow-hidden transition-opacity duration-500 ${
+            className={`absolute inset-0 overflow-hidden transition-opacity duration-500 ${
               activeTab === 'calendar' ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            {/* Delicate antique-brass astronomical orbits & 24 Solar Terms astrolabe (~6% opacity) */}
-            <svg
-              className="pointer-events-none absolute left-1/2 top-[38%] h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 opacity-[0.06]"
-              viewBox="0 0 400 400"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <circle cx="200" cy="200" r="186" stroke="#FDE68A" strokeWidth="0.9" strokeDasharray="2 5" />
-              <circle cx="200" cy="200" r="158" stroke="#EAB308" strokeWidth="0.85" />
-              <circle cx="200" cy="200" r="126" stroke="#FDE68A" strokeWidth="0.65" strokeDasharray="6 6" />
-              <circle cx="200" cy="200" r="92" stroke="#EAB308" strokeWidth="0.7" />
-              <circle cx="200" cy="200" r="54" stroke="#FDE68A" strokeWidth="0.55" />
-              <ellipse cx="200" cy="200" rx="176" ry="74" stroke="#EAB308" strokeWidth="0.6" transform="rotate(-24 200 200)" />
-              <ellipse cx="200" cy="200" rx="154" ry="58" stroke="#FDE68A" strokeWidth="0.5" transform="rotate(32 200 200)" />
-              {/* 24 radial ticks evoking the 24 Solar Terms */}
-              {Array.from({length: 24}).map((_, i) => {
-                const rad = (i * 15 * Math.PI) / 180;
-                const inner = i % 6 === 0 ? 142 : 151;
-                const outer = i % 6 === 0 ? 168 : 163;
-                const x1 = 200 + Math.cos(rad) * inner;
-                const y1 = 200 + Math.sin(rad) * inner;
-                const x2 = 200 + Math.cos(rad) * outer;
-                const y2 = 200 + Math.sin(rad) * outer;
-                return (
-                  <line
-                    key={i}
-                    x1={x1}
-                    y1={y1}
-                    x2={x2}
-                    y2={y2}
-                    stroke="#FDE68A"
-                    strokeWidth={i % 6 === 0 ? 1.2 : 0.65}
-                  />
-                );
-              })}
-              {/* 4 solstice/equinox diamond nodes */}
-              <polygon points="200,11 203,14 200,17 197,14" fill="#FDE68A" />
-              <polygon points="200,383 203,386 200,389 197,386" fill="#FDE68A" />
-              <polygon points="11,200 14,197 17,200 14,203" fill="#FDE68A" />
-              <polygon points="383,200 386,197 389,200 386,203" fill="#FDE68A" />
-            </svg>
+            <EastAsianMoonLakeSvg className="absolute inset-0 h-full w-full" />
           </div>
-          <div className="starfield-layer absolute inset-0" />
-          <div className="starfield-twinkle absolute inset-0" />
-          <div className="mist-drift absolute inset-0" />
+          {activeTab !== 'calendar' && (
+            <>
+              <div className="starfield-layer absolute inset-0" />
+              <div className="starfield-twinkle absolute inset-0" />
+              <div className="mist-drift absolute inset-0" />
+            </>
+          )}
         </div>
 
         {/* Compact 48px Top Header */}

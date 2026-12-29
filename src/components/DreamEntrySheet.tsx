@@ -6,6 +6,7 @@ import {getLunarDateInfoFromIso, parseSolarIso} from '../lib/lunar';
 import {analyzeDream} from '../lib/reflection';
 import type {DreamEntry, Lang} from '../types';
 import {MoodGlyph} from './LunarIcons';
+import {MilkyWaySanctuarySvg} from './IllustratedBackgrounds';
 
 interface DreamEntrySheetProps {
   open: boolean;
@@ -108,7 +109,7 @@ export const DreamEntrySheet: React.FC<DreamEntrySheetProps> = ({
 
   return (
     <div
-      className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-sm"
+      className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-[#04060E]/65 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="entry-sheet-title"
@@ -116,10 +117,11 @@ export const DreamEntrySheet: React.FC<DreamEntrySheetProps> = ({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="animate-sheet-up theme-bg-modal flex max-h-[88dvh] w-full max-w-md flex-col rounded-t-[28px] border border-white/[0.12] shadow-[0_-24px_70px_rgba(0,0,0,0.8)] backdrop-blur-2xl">
-        <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-white/15" aria-hidden="true" />
+      <MilkyWaySanctuarySvg className="fixed inset-0 z-0 h-full w-full" />
+      <div className="animate-sheet-up relative z-10 flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[28px] border-t border-white/15 bg-transparent shadow-[0_-24px_70px_rgba(0,0,0,0.65)]">
+        <div className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-white/25" aria-hidden="true" />
 
-        <div className="flex shrink-0 items-center justify-between border-b border-white/[0.08] px-5 py-3.5">
+        <div className="flex shrink-0 items-center justify-between border-b border-white/10 bg-[#070B14]/55 px-5 py-3.5 backdrop-blur-md">
           <div>
             <h2 id="entry-sheet-title" className="font-editorial text-xl font-medium text-[#F8FAFC]">
               {editingEntry ? UI_COPY.today.updateBtn[lang] : UI_COPY.today.quickEntryTitle[lang]}
@@ -154,7 +156,7 @@ export const DreamEntrySheet: React.FC<DreamEntrySheetProps> = ({
                 if (errorMsg) setErrorMsg(null);
               }}
               placeholder={UI_COPY.today.contentPlaceholder[lang]}
-              className="min-h-[190px] w-full resize-none rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-[15px] leading-[1.7] text-[#F8FAFC] placeholder:text-slate-500 transition-colors focus:border-[#EAB308]/60 focus:outline-none"
+              className="min-h-[190px] w-full resize-none rounded-2xl border border-white/15 bg-[#070B14]/70 px-4 py-3.5 text-[15px] leading-[1.7] text-[#F8FAFC] placeholder:text-slate-400 backdrop-blur-md transition-colors focus:border-[#EAB308]/70 focus:outline-none"
             />
           </div>
 

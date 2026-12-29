@@ -104,9 +104,9 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   };
 
   return (
-    <div className="space-y-3.5 px-4 py-3 pb-5">
+    <div className="space-y-3.5 bg-transparent px-4 py-3 pb-5">
       {/* 7-Column Glass Calendar Card */}
-      <section className="rounded-[24px] border border-white/10 bg-white/[0.04] p-3.5 backdrop-blur-md">
+      <section className="rounded-[24px] border border-white/15 bg-[#070B14]/62 p-3.5 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
         <div className="flex items-center justify-between gap-2 px-1">
           <h1 className="font-editorial text-xl font-medium text-[#F8FAFC] tabular-nums">
             {formatMonthTitle(viewYear, viewMonth, lang)}
@@ -229,7 +229,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       </section>
 
       {/* Selected Day Details Card directly below the calendar */}
-      <section className="rounded-[24px] border border-white/10 bg-white/[0.04] p-4 space-y-4 backdrop-blur-md">
+      <section className="rounded-[24px] border border-white/15 bg-[#070B14]/68 p-4 space-y-4 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
         <div className="flex items-center gap-3.5">
           <MoonPhaseIcon phaseIndex={selectedLunar.moonPhase.index} size={54} glow className="shrink-0" />
           <div className="min-w-0 flex-1">
