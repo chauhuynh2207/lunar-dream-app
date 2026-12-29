@@ -47,12 +47,12 @@ export const UI_COPY = {
     autoDetectedPrefix: {vi: 'Tự nhận diện', en: 'Auto-detected'},
     manualSelectedTag: {vi: 'Tự chọn', en: 'Selected'},
     synthesisHeading: {
-      vi: 'Tổng thể giấc mơ & Kết luận',
-      en: 'Holistic Dream Synthesis',
+      vi: 'Chiêm nghiệm tổng thể giấc mơ',
+      en: 'Holistic Dream Reflection',
     },
     holisticPartLabel: {
-      vi: 'Phần 2 · Phân tích tổng thể giấc mơ & Kết luận',
-      en: 'Part 2 · Holistic Dream Synthesis & Conclusion',
+      vi: 'Phần 2 · Chiêm nghiệm tổng thể giấc mơ',
+      en: 'Part 2 · Holistic Dream Reflection',
     },
     bigPictureLabel: {
       vi: 'Bức tranh toàn cảnh',
