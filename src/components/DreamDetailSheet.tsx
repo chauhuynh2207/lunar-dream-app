@@ -1,17 +1,17 @@
 import React, {useEffect, useMemo, useState} from 'react';
 import {
+  ArrowUpRight,
   Check,
-  ChevronRight,
+  ChevronDown,
   Compass,
   Heart,
   Leaf,
-  Pause,
+  Lightbulb,
+  MessageSquareQuote,
   Pencil,
-  Play,
-  RotateCcw,
+  Sparkles,
   Trash2,
   Users,
-  Wind,
   X,
 } from 'lucide-react';
 import {DREAM_SYMBOLS} from '../data/symbols';
@@ -32,12 +32,6 @@ interface DreamDetailSheetProps {
   onOpenSymbol: (symbolId: string) => void;
 }
 
-function formatTimer(seconds: number): string {
-  const m = Math.floor(seconds / 60);
-  const s = seconds % 60;
-  return `${m}:${s < 10 ? '0' : ''}${s}`;
-}
-
 export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
   entry,
   lang,
@@ -51,37 +45,16 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [namingOpen, setNamingOpen] = useState(false);
   const [draftTitle, setDraftTitle] = useState('');
+  const [expandedIds, setExpandedIds] = useState<string[]>([]);
 
   const synthesis = useMemo(() => (entry ? getOrComputeSynthesis(entry) : null), [entry]);
 
-  const practiceDuration = synthesis?.mindfulPractice?.durationSeconds ?? 120;
-  const [remaining, setRemaining] = useState(practiceDuration);
-  const [timerRunning, setTimerRunning] = useState(false);
-
   useEffect(() => {
-    setRemaining(practiceDuration);
-    setTimerRunning(false);
     setConfirmingDelete(false);
     setNamingOpen(false);
-  }, [entry?.id, entry?.content, practiceDuration]);
-
-  useEffect(() => {
-    if (!timerRunning) return;
-    if (remaining <= 0) {
-      setTimerRunning(false);
-      return;
-    }
-    const id = window.setInterval(() => {
-      setRemaining((prev) => {
-        if (prev <= 1) {
-          setTimerRunning(false);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [timerRunning, remaining]);
+    const firstId = synthesis?.detectedSymbolIds[0];
+    setExpandedIds(firstId ? [firstId] : []);
+  }, [entry?.id, entry?.content, synthesis?.detectedSymbolIds]);
 
   if (!entry || !synthesis) return null;
 
@@ -92,17 +65,32 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
   const autoSet = new Set(synthesis.autoMatchedIds);
-  const practice = synthesis.mindfulPractice;
-  const timerProgress = Math.min(
-    100,
-    Math.max(0, ((practiceDuration - remaining) / practiceDuration) * 100)
+  const modifier = synthesis.modifierAnalysis;
+  const holistic = synthesis.holisticConclusion;
+  const twoInquiryQuestions = (synthesis.gestaltDialogue ?? synthesis.reflectionQuestions).slice(
+    0,
+    2
   );
   const suggestedTitle = suggestDreamTitle(synthesis.detectedSymbolIds, entry.solarIso, lang);
+
+  const toneBadgeClass =
+    modifier?.tone === 'turbulent'
+      ? 'border-rose-400/30 bg-rose-400/10 text-rose-200'
+      : modifier?.tone === 'serene'
+      ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-200'
+      : modifier?.tone === 'mixed'
+      ? 'border-violet-400/30 bg-violet-400/10 text-violet-200'
+      : 'border-white/15 bg-white/[0.06] text-slate-300';
+
+  const toggleSymbol = (symbolId: string) => {
+    setExpandedIds((prev) =>
+      prev.includes(symbolId) ? prev.filter((id) => id !== symbolId) : [...prev, symbolId]
+    );
+  };
 
   const handleClose = () => {
     setConfirmingDelete(false);
     setNamingOpen(false);
-    setTimerRunning(false);
     onClose();
   };
 
@@ -115,7 +103,6 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
     e.preventDefault();
     const finalTitle = draftTitle.trim() || suggestedTitle;
     setNamingOpen(false);
-    setTimerRunning(false);
     onCommitSave?.(finalTitle);
   };
 
@@ -158,9 +145,9 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
           </button>
         </div>
 
-        {/* Scrollable Personal Reflection Report */}
+        {/* Scrollable 3-Part Holistic Dream Reflection Report */}
         <div className="calm-scroll flex-1 overflow-y-auto px-5 py-5 space-y-5">
-          {/* Original Dream Entry Card */}
+          {/* Original Dream Entry Compact Card */}
           <div className="space-y-2.5">
             {!isDraft && entry.title && (
               <h2
@@ -187,78 +174,96 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
                 <MoodGlyph value={entry.mood} size={14} />
                 <span>{moodObj[lang]}</span>
               </span>
+              {modifier && (
+                <span
+                  className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-medium ${toneBadgeClass}`}
+                >
+                  {modifier.toneLabel[lang]}
+                </span>
+              )}
             </div>
           </div>
 
-          {/* Report Title Divider (for saved view) */}
-          {!isDraft && (
-            <div className="flex items-center gap-3 pt-1">
-              <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[#EAB308]/35" />
-              <span className="font-editorial text-[16px] font-medium text-[#FDE68A] text-center">
-                {UI_COPY.today.synthesisHeading[lang]}
-              </span>
-              <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[#EAB308]/35" />
-            </div>
-          )}
+          {/* PART 1: HOLISTIC DREAM SYNTHESIS & CONCLUSION (FIRST & MOST PROMINENT) */}
+          {holistic && (
+            <section
+              aria-label={UI_COPY.today.holisticPartLabel[lang]}
+              className="space-y-4 rounded-[24px] border border-[#EAB308]/35 bg-gradient-to-b from-[#EAB308]/[0.11] via-[#EAB308]/[0.05] to-white/[0.03] p-5 shadow-[0_12px_40px_rgba(234,179,8,0.08)]"
+            >
+              <div className="flex items-center gap-2">
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#EAB308]/40 bg-[#EAB308]/15 text-[#FDE68A]">
+                  <Sparkles className="h-3.5 w-3.5" strokeWidth={1.8} />
+                </span>
+                <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#FDE68A]">
+                  {UI_COPY.today.holisticPartLabel[lang]}
+                </h3>
+              </div>
 
-          {/* PART A: Context & Natural Rhythm Overview */}
-          <section
-            aria-label={UI_COPY.today.partATitle[lang]}
-            className="space-y-3 rounded-[22px] border border-white/10 bg-white/[0.035] p-4"
-          >
-            <h3 className="text-[11.5px] font-semibold tracking-wide text-[#FDE68A]">
-              {UI_COPY.today.partATitle[lang]}
-            </h3>
-
-            <div className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3">
-              <MoonPhaseIcon
-                phaseIndex={entry.lunarSnapshot.moonPhaseIndex}
-                size={44}
-                glow
-                className="shrink-0"
-              />
-              <div className="min-w-0 flex-1">
-                <p className="font-editorial text-[15px] font-medium text-[#F8FAFC]">
-                  {entry.lunarSnapshot.moonPhaseName[lang]}
-                </p>
-                <p className="mt-0.5 text-[11px] text-slate-400 tabular-nums">
-                  {entry.lunarSnapshot.illumination}% · {entry.lunarSnapshot.solarTerm[lang]} ·{' '}
-                  {entry.lunarSnapshot.canChiYear[lang]}
+              {/* 1. The Big Picture */}
+              <div className="space-y-1.5">
+                <h4 className="font-editorial text-[19px] font-medium leading-snug text-[#F8FAFC]">
+                  {UI_COPY.today.bigPictureLabel[lang]}
+                </h4>
+                <p className="text-[13.5px] leading-[1.74] text-slate-100/95">
+                  {holistic.bigPicture[lang]}
                 </p>
               </div>
+
+              {/* 2. Core Subconscious Message */}
+              <div className="rounded-2xl border border-[#EAB308]/25 bg-[#090D16]/60 px-4 py-3.5">
+                <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-[#FDE68A]">
+                  <Lightbulb className="h-3.5 w-3.5 shrink-0 text-[#EAB308]" strokeWidth={1.8} />
+                  <span>{UI_COPY.today.coreMessageLabel[lang]}</span>
+                </p>
+                <p className="mt-1.5 font-editorial text-[16px] font-medium leading-[1.6] text-[#F8FAFC]">
+                  {holistic.coreMessage[lang]}
+                </p>
+              </div>
+
+              {/* 3. Advice (strictly titled "Lời khuyên" / "Advice") */}
+              <div className="space-y-2.5 border-t border-white/[0.08] pt-3.5">
+                <p className="flex items-center gap-1.5 text-[11.5px] font-semibold tracking-wide text-emerald-200">
+                  <Leaf className="h-3.5 w-3.5 shrink-0 text-emerald-300" strokeWidth={1.8} />
+                  <span>{UI_COPY.today.aspectAdvice[lang]}</span>
+                </p>
+                <ul className="space-y-2.5">
+                  {holistic.combinedAdvice.map((tip, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2.5 text-[13px] leading-[1.68] text-slate-100/90"
+                    >
+                      <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-emerald-400/35 bg-emerald-400/10 text-[10px] font-semibold text-emerald-200 tabular-nums">
+                        {idx + 1}
+                      </span>
+                      <span>{tip[lang]}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          )}
+
+          {/* PART 2: SYMBOL BREAKDOWN (Collapsible Accordion Cards) */}
+          <section aria-label={UI_COPY.today.symbolBreakdownLabel[lang]} className="space-y-3">
+            <div className="px-0.5">
+              <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#FDE68A]">
+                {UI_COPY.today.symbolBreakdownLabel[lang]}
+              </h3>
+              {matchedSymbols.length > 0 && (
+                <p className="mt-0.5 text-[11.5px] text-slate-400">
+                  {UI_COPY.today.symbolExpandHint[lang]}
+                </p>
+              )}
             </div>
-
-            <p className="text-[13.5px] leading-[1.72] text-slate-200">
-              {synthesis.summaryNote[lang]}
-            </p>
-          </section>
-
-          {/* PART B: Deep 4-Aspect Analysis per Symbol */}
-          <section aria-label={UI_COPY.today.partBTitle[lang]} className="space-y-3">
-            <h3 className="px-0.5 text-[11.5px] font-semibold tracking-wide text-[#FDE68A]">
-              {UI_COPY.today.partBTitle[lang]}
-            </h3>
 
             {matchedSymbols.length === 0 ? (
               <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4 text-[13px] leading-relaxed text-slate-300">
                 <p>{UI_COPY.today.noMatchedSymbolsNote[lang]}</p>
-                <ol className="mt-3 space-y-2 border-t border-white/[0.07] pt-3">
-                  {synthesis.reflectionQuestions.map((q, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-start gap-2 font-editorial text-[13.5px] italic text-[#FDE68A]/95"
-                    >
-                      <span className="mt-0.5 text-[11px] not-italic font-semibold text-[#EAB308] tabular-nums">
-                        {idx + 1}.
-                      </span>
-                      <span>“{q[lang]}”</span>
-                    </li>
-                  ))}
-                </ol>
               </div>
             ) : (
-              <div className="space-y-3.5">
+              <div className="space-y-2.5">
                 {matchedSymbols.map((sym) => {
+                  const isExpanded = expandedIds.includes(sym.id);
                   const aspectsList = [
                     {
                       key: 'emotional',
@@ -297,66 +302,88 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
                   return (
                     <article
                       key={sym.id}
-                      className="overflow-hidden rounded-[22px] border border-white/10 bg-white/[0.035]"
+                      className={`overflow-hidden rounded-[20px] border transition-colors ${
+                        isExpanded
+                          ? 'border-[#EAB308]/25 bg-white/[0.045]'
+                          : 'border-white/10 bg-white/[0.03]'
+                      }`}
                     >
                       <button
                         type="button"
-                        onClick={() => {
-                          handleClose();
-                          onOpenSymbol(sym.id);
-                        }}
-                        className="flex w-full items-center justify-between gap-2 border-b border-white/[0.07] bg-white/[0.025] px-4 py-3 text-left transition-colors hover:bg-white/[0.06] cursor-pointer"
+                        onClick={() => toggleSymbol(sym.id)}
+                        aria-expanded={isExpanded}
+                        className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-white/[0.04] cursor-pointer"
                       >
-                        <div className="min-w-0">
-                          <h4 className="font-editorial text-[17px] font-medium text-[#FDE68A]">
-                            {sym.name[lang]}
-                          </h4>
-                          <p className="text-[11px] text-slate-400">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h4 className="font-editorial text-[17.5px] font-medium leading-snug text-[#FDE68A]">
+                              {sym.name[lang]}
+                            </h4>
+                            <span className="inline-flex shrink-0 items-center rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] font-medium text-slate-300">
+                              {autoSet.has(sym.id)
+                                ? UI_COPY.today.autoDetectedPrefix[lang]
+                                : UI_COPY.today.manualSelectedTag[lang]}
+                            </span>
+                          </div>
+                          <p className="mt-0.5 truncate text-[11px] text-slate-400">
                             {sym.name[lang === 'vi' ? 'en' : 'vi']}
                           </p>
                         </div>
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-medium text-slate-300">
-                          <span>
-                            {autoSet.has(sym.id)
-                              ? UI_COPY.today.autoDetectedPrefix[lang]
-                              : UI_COPY.today.manualSelectedTag[lang]}
-                          </span>
-                          <ChevronRight className="h-3 w-3" />
-                        </span>
+                        <ChevronDown
+                          className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
+                            isExpanded ? 'rotate-180 text-[#FDE68A]' : ''
+                          }`}
+                          strokeWidth={1.8}
+                        />
                       </button>
 
-                      <div className="divide-y divide-white/[0.06] px-4 py-1">
-                        {aspectsList.map((aspect) => {
-                          const Icon = aspect.icon;
-                          return (
-                            <div key={aspect.key} className="flex items-start gap-3 py-3">
-                              <span
-                                className={`mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl ${aspect.bgClass}`}
-                                aria-hidden="true"
-                              >
-                                <Icon
-                                  className={`h-3.5 w-3.5 ${aspect.iconClass}`}
-                                  strokeWidth={1.8}
-                                />
-                              </span>
-                              <div className="min-w-0 flex-1">
-                                <p className="text-[11.5px] font-semibold text-slate-100">
-                                  {aspect.label}
-                                </p>
-                                <p className="mt-1 text-[12.5px] leading-[1.68] text-slate-300">
-                                  {aspect.text}
-                                </p>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
+                      {isExpanded && (
+                        <div className="border-t border-white/[0.07]">
+                          <div className="divide-y divide-white/[0.06] px-4 py-1">
+                            {aspectsList.map((aspect) => {
+                              const Icon = aspect.icon;
+                              return (
+                                <div key={aspect.key} className="flex items-start gap-3 py-3">
+                                  <span
+                                    className={`mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl ${aspect.bgClass}`}
+                                    aria-hidden="true"
+                                  >
+                                    <Icon
+                                      className={`h-3.5 w-3.5 ${aspect.iconClass}`}
+                                      strokeWidth={1.8}
+                                    />
+                                  </span>
+                                  <div className="min-w-0 flex-1">
+                                    <p className="text-[11.5px] font-semibold text-slate-100">
+                                      {aspect.label}
+                                    </p>
+                                    <p className="mt-1 text-[12.5px] leading-[1.68] text-slate-300">
+                                      {aspect.text}
+                                    </p>
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
 
-                      <div className="border-t border-white/[0.06] bg-[#EAB308]/[0.035] px-4 py-2.5">
-                        <p className="font-editorial text-[13px] italic leading-relaxed text-[#FDE68A]/90">
-                          “{sym.prompt[lang]}”
-                        </p>
-                      </div>
+                          <div className="flex items-center justify-between gap-2 border-t border-white/[0.06] bg-[#EAB308]/[0.035] px-4 py-2.5">
+                            <p className="font-editorial text-[12.5px] italic leading-relaxed text-[#FDE68A]/90 flex-1">
+                              “{sym.prompt[lang]}”
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                handleClose();
+                                onOpenSymbol(sym.id);
+                              }}
+                              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 text-[10.5px] font-medium text-slate-200 transition-colors hover:bg-white/[0.12] hover:text-white cursor-pointer"
+                            >
+                              <span>{UI_COPY.today.openInDictionaryBtn[lang]}</span>
+                              <ArrowUpRight className="h-3 w-3" strokeWidth={1.8} />
+                            </button>
+                          </div>
+                        </div>
+                      )}
                     </article>
                   );
                 })}
@@ -364,105 +391,66 @@ export const DreamDetailSheet: React.FC<DreamDetailSheetProps> = ({
             )}
           </section>
 
-          {/* PART C: Suggested 2-Minute Practice */}
-          {practice && (
-            <section
-              aria-label={UI_COPY.today.partCTitle[lang]}
-              className="space-y-3 rounded-[22px] border border-[#EAB308]/25 bg-[#EAB308]/[0.055] p-4"
-            >
-              <div className="min-w-0">
-                <p className="text-[11px] font-semibold tracking-wide text-[#FDE68A]">
-                  {UI_COPY.today.partCTitle[lang]}
+          {/* PART 3: NATURAL RHYTHM & 2 SHARP SELF-INQUIRY QUESTIONS */}
+          <section
+            aria-label={UI_COPY.today.rhythmAndInquiryLabel[lang]}
+            className="space-y-4 rounded-[22px] border border-white/10 bg-white/[0.035] p-4"
+          >
+            <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#FDE68A]">
+              {UI_COPY.today.rhythmAndInquiryLabel[lang]}
+            </h3>
+
+            {/* Gentle Moon Phase & Solar Term Link */}
+            <div className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3">
+              <MoonPhaseIcon
+                phaseIndex={entry.lunarSnapshot.moonPhaseIndex}
+                size={44}
+                glow
+                className="shrink-0"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="font-editorial text-[15px] font-medium text-[#F8FAFC]">
+                  {entry.lunarSnapshot.moonPhaseName[lang]}
                 </p>
-                <h4 className="mt-1 flex items-center gap-2 font-editorial text-[19px] font-medium text-[#F8FAFC]">
-                  <Wind className="h-4 w-4 shrink-0 text-[#EAB308]" strokeWidth={1.7} />
-                  <span>{practice.title[lang]}</span>
-                </h4>
-                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-300">
-                  {practice.subtitle[lang]}
+                <p className="mt-0.5 text-[11px] text-slate-400 tabular-nums">
+                  {entry.lunarSnapshot.illumination}% · {entry.lunarSnapshot.solarTerm[lang]} ·{' '}
+                  {entry.lunarSnapshot.canChiYear[lang]}
                 </p>
               </div>
+            </div>
 
-              {/* Interactive Gentle 2-Minute Timer */}
-              <div className="rounded-2xl border border-white/10 bg-[#090D16]/60 p-3">
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <p className="font-mono text-2xl font-medium tracking-tight text-[#FDE68A] tabular-nums">
-                      {formatTimer(remaining)}
-                    </p>
-                    <p className="text-[10.5px] text-slate-400">
-                      {remaining === 0
-                        ? UI_COPY.today.timerDone[lang]
-                        : practice.durationLabel[lang]}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (remaining === 0) {
-                          setRemaining(practiceDuration);
-                          setTimerRunning(true);
-                        } else {
-                          setTimerRunning((v) => !v);
-                        }
-                      }}
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#EAB308] px-3.5 text-xs font-semibold text-[#090D16] transition-colors hover:bg-[#FDE68A] cursor-pointer"
-                    >
-                      {timerRunning ? (
-                        <>
-                          <Pause className="h-3.5 w-3.5" strokeWidth={2} />
-                          <span>{UI_COPY.today.timerPause[lang]}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Play className="h-3.5 w-3.5" strokeWidth={2} />
-                          <span>
-                            {remaining === practiceDuration || remaining === 0
-                              ? UI_COPY.today.timerStart[lang]
-                              : UI_COPY.today.timerResume[lang]}
-                          </span>
-                        </>
-                      )}
-                    </button>
-                    {remaining !== practiceDuration && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setTimerRunning(false);
-                          setRemaining(practiceDuration);
-                        }}
-                        aria-label={UI_COPY.today.timerReset[lang]}
-                        className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/[0.09] hover:text-white cursor-pointer"
-                      >
-                        <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.8} />
-                      </button>
-                    )}
-                  </div>
-                </div>
-                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#EAB308] to-[#FDE68A] transition-all duration-500"
-                    style={{width: `${timerProgress}%`}}
+            <p className="text-[13px] leading-[1.7] text-slate-200/95">
+              {synthesis.summaryNote[lang]}
+            </p>
+
+            {/* Exactly 2 Sharp Self-Inquiry Questions */}
+            {twoInquiryQuestions.length > 0 && (
+              <div className="space-y-2.5 border-t border-white/[0.08] pt-3.5">
+                <p className="flex items-center gap-1.5 text-[11.5px] font-semibold tracking-wide text-sky-200">
+                  <MessageSquareQuote
+                    className="h-3.5 w-3.5 shrink-0 text-sky-300"
+                    strokeWidth={1.8}
                   />
-                </div>
+                  <span>{UI_COPY.today.selfInquirySubLabel[lang]}</span>
+                </p>
+                <ol className="space-y-2.5">
+                  {twoInquiryQuestions.map((q, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2.5 rounded-xl border border-sky-400/15 bg-sky-400/[0.045] p-3"
+                    >
+                      <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-sky-300/35 bg-sky-400/10 text-[10px] font-semibold text-sky-200 tabular-nums">
+                        {idx + 1}
+                      </span>
+                      <p className="font-editorial text-[14px] italic leading-relaxed text-[#F8FAFC]/95">
+                        “{q[lang]}”
+                      </p>
+                    </li>
+                  ))}
+                </ol>
               </div>
-
-              <ol className="space-y-2 pt-0.5">
-                {practice.steps.map((step, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-start gap-2.5 text-[12.5px] leading-relaxed text-slate-200"
-                  >
-                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#EAB308]/35 bg-[#EAB308]/10 text-[10px] font-semibold text-[#FDE68A] tabular-nums">
-                      {idx + 1}
-                    </span>
-                    <span>{step[lang]}</span>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
+            )}
+          </section>
 
           {/* Standard Psychology & Store-Safe Disclaimer */}
           <p className="rounded-2xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 text-[11px] italic leading-relaxed text-slate-400">

@@ -74,10 +74,36 @@ export interface MindfulPractice {
   steps: BilingualText[];
 }
 
+export type ModifierTone = 'turbulent' | 'serene' | 'mixed' | 'neutral';
+
+export interface ModifierAnalysis {
+  tone: ModifierTone;
+  toneLabel: BilingualText;
+  turbulentHits: string[];
+  sereneHits: string[];
+  note: BilingualText;
+}
+
+export interface SymbolicInteraction {
+  symbolIds: string[];
+  headline: BilingualText;
+  analysis: BilingualText;
+}
+
+export interface HolisticConclusion {
+  bigPicture: BilingualText;
+  coreMessage: BilingualText;
+  combinedAdvice: BilingualText[];
+}
+
 export interface SymbolicSynthesis {
   detectedSymbolIds: string[];
   autoMatchedIds: string[];
   summaryNote: BilingualText;
+  holisticConclusion?: HolisticConclusion;
+  modifierAnalysis?: ModifierAnalysis;
+  interactions?: SymbolicInteraction[];
+  gestaltDialogue?: BilingualText[];
   reflectionQuestions: BilingualText[];
   mindfulPractice?: MindfulPractice;
   disclaimer: BilingualText;

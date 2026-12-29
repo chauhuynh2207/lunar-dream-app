@@ -3,78 +3,81 @@ import type {
   BilingualText,
   DreamEntry,
   DreamSymbol,
+  HolisticConclusion,
   Lang,
   MindfulPractice,
+  ModifierAnalysis,
+  ModifierTone,
+  SymbolicInteraction,
   SymbolicSynthesis,
 } from '../types';
 
 /**
- * 100% Offline Deep Multi-Aspect Dream Reflection Engine.
- * Grounded purely in behavioral science, Jungian symbolic psychology, and modern mindfulness.
+ * 100% Offline Jungian & Gestalt Deep Dream Reflection Engine.
+ * Includes Context & Modifier Analysis, Symbolic Interaction Synthesis,
+ * and sharp 3-question Gestalt Dialogue.
  * Zero superstition, zero omens, zero fortune-telling, zero lucky numbers.
  */
 
 export const REFLECTION_DISCLAIMER: BilingualText = {
-  vi: 'Lưu ý: Nội dung luận giải dựa trên tâm lý học biểu tượng (Jung), khoa học hành vi và thực hành chánh niệm hiện đại nhằm hỗ trợ tự chiêm nghiệm cá nhân — không thay thế chẩn đoán hay trị liệu y khoa, tâm lý chuyên nghiệp và không mang tính bói toán hay dự đoán tương lai.',
-  en: 'Disclaimer: These reflections draw from Jungian symbolic psychology, behavioral science, and modern mindfulness solely for personal self-reflection. They are not fortune-telling or predictive omens and do not replace professional medical or psychological care.',
+  vi: 'Lưu ý: Nội dung luận giải dựa trên tâm lý học chiều sâu (Carl Jung), trị liệu Gestalt, khoa học hành vi và chánh niệm hiện đại nhằm hỗ trợ tự chiêm nghiệm cá nhân — không thay thế chẩn đoán hay trị liệu y khoa, tâm lý chuyên nghiệp và không mang tính bói toán hay dự đoán tương lai.',
+  en: 'Disclaimer: Reflections draw from Carl Jung’s depth psychology, Gestalt therapy, behavioral science, and modern mindfulness strictly for personal self-inquiry. They are not fortune-telling or predictive omens and do not replace professional medical or psychological care.',
 };
 
 /**
- * High-precision trigger phrases for all 58 dream symbols so natural Vietnamese
- * and English sentences match accurately without noisy false positives.
+ * High-precision trigger phrases for all 58 dream symbols.
  */
 const SYMBOL_TRIGGERS: Record<string, string[]> = {
-  water: ['nước', 'biển', 'đại dương', 'sóng', 'bơi', 'hồ nước', 'water', 'sea', 'ocean', 'wave', 'waves', 'swim', 'swimming'],
-  flying: ['bay', 'bay lượn', 'lơ lửng', 'cất cánh', 'flying', 'fly', 'flew', 'soar', 'soaring', 'float', 'floating', 'hover'],
-  'old-house': ['ngôi nhà cũ', 'nhà cũ', 'căn nhà cũ', 'nhà xưa', 'ngôi nhà', 'căn phòng', 'old house', 'childhood home', 'old home', 'house', 'attic', 'basement'],
+  water: ['nước', 'biển', 'đại dương', 'sóng', 'bơi', 'hồ nước', 'nước đục', 'water', 'sea', 'ocean', 'wave', 'waves', 'swim', 'swimming'],
+  flying: ['bay', 'bay lượn', 'bay cao', 'lơ lửng', 'cất cánh', 'flying', 'fly', 'flew', 'soar', 'soaring', 'float', 'floating', 'hover'],
+  'old-house': ['ngôi nhà cũ', 'nhà cũ', 'căn nhà cũ', 'nhà xưa', 'ngôi nhà', 'căn nhà', 'nhà', 'căn phòng', 'old house', 'childhood home', 'old home', 'house', 'home', 'attic', 'basement'],
   forest: ['rừng', 'khu rừng', 'rừng cây', 'cánh rừng', 'lạc trong rừng', 'forest', 'woods', 'woodland', 'jungle', 'trees'],
   moonlight: ['ánh trăng', 'mặt trăng', 'trăng', 'dưới trăng', 'trăng sáng', 'moonlight', 'moon', 'moonbeam', 'lunar'],
   path: ['con đường', 'lối đi', 'ngã rẽ', 'đường mòn', 'đại lộ', 'road', 'path', 'pathway', 'trail', 'crossroads'],
   falling: ['rơi', 'rơi tự do', 'ngã', 'trượt chân', 'hụt hẫng', 'tụt xuống', 'falling', 'fall', 'fell', 'drop', 'dropping', 'plummet'],
-  fire: ['lửa', 'ngọn lửa', 'cháy', 'đống lửa', 'bếp lửa', 'tro tàn', 'fire', 'flame', 'flames', 'burning', 'bonfire', 'blaze'],
-  doorway: ['cánh cửa', 'cửa ra vào', 'ngưỡng cửa', 'cổng', 'cửa đóng', 'cửa mở', 'doorway', 'door', 'doors', 'gate', 'threshold'],
+  fire: ['lửa', 'ngọn lửa', 'cháy lớn', 'đám cháy', 'cháy', 'đống lửa', 'bếp lửa', 'tro tàn', 'fire', 'flame', 'flames', 'burning', 'blazing', 'bonfire', 'blaze'],
+  doorway: ['cánh cửa', 'cửa ra vào', 'ngưỡng cửa', 'cổng', 'cửa đóng', 'cửa mở', 'mở cửa', 'doorway', 'door', 'doors', 'gate', 'threshold'],
   'starry-sky': ['bầu trời sao', 'ngôi sao', 'dải ngân hà', 'đầy sao', 'bầu trời đêm', 'vũ trụ', 'starry sky', 'stars', 'star', 'cosmos', 'milky way', 'constellation'],
   rain: ['mưa', 'cơn mưa', 'mưa lớn', 'mưa rào', 'mưa phùn', 'giọt mưa', 'ướt mưa', 'rain', 'raining', 'rainstorm', 'shower', 'drizzle', 'downpour'],
   'ancient-tree': ['cây cổ thụ', 'cây lớn', 'gốc cây', 'tán cây', 'rễ cây', 'ancient tree', 'old tree', 'oak', 'banyan', 'roots'],
-  river: ['dòng sông', 'con sông', 'bờ sông', 'suối', 'dòng nước', 'river', 'stream', 'creek', 'brook', 'current'],
+  river: ['dòng sông', 'con sông', 'bờ sông', 'bơi xuôi', 'suối', 'dòng nước', 'river', 'stream', 'creek', 'brook', 'current', 'downstream'],
   mountain: ['ngọn núi', 'núi', 'đỉnh núi', 'leo núi', 'sườn núi', 'dốc núi', 'mountain', 'mountains', 'peak', 'summit', 'cliff', 'ridge'],
-  mirror: ['chiếc gương', 'gương', 'soi gương', 'phản chiếu', 'mirror', 'reflection', 'looking glass'],
+  mirror: ['chiếc gương', 'gương', 'soi gương', 'phản chiếu', 'vỡ gương', 'mirror', 'reflection', 'looking glass'],
   darkness: ['bóng tối', 'tối tăm', 'đêm tối', 'bóng râm', 'hầm tối', 'màn đêm', 'darkness', 'dark', 'shadow', 'shadows', 'pitch black'],
   light: ['ánh sáng', 'tia nắng', 'tia sáng', 'bừng sáng', 'sáng rực', 'light', 'sunbeam', 'sunlight', 'beam of light', 'glow'],
-  key: ['chìa khóa', 'ổ khóa', 'mở khóa', 'khóa cửa', 'key', 'keys', 'unlock', 'padlock'],
+  key: ['chìa khóa', 'ổ khóa', 'mở khóa', 'khóa cửa', 'mất chìa khóa', 'key', 'keys', 'unlock', 'padlock'],
   staircase: ['cầu thang', 'bậc thang', 'leo thang', 'đi lên tầng', 'staircase', 'stairs', 'stairway', 'steps'],
   garden: ['khu vườn', 'vườn', 'mảnh vườn', 'sân vườn', 'vườn hoa', 'garden', 'courtyard', 'orchard', 'greenhouse'],
   bell: ['tiếng chuông', 'chuông', 'ngân vang', 'chuông chùa', 'chuông gió', 'bell', 'bells', 'chime', 'chimes', 'ringing'],
-  birds: ['cánh chim', 'con chim', 'đàn chim', 'chim', 'tiếng chim', 'chim hót', 'bird', 'birds', 'wings', 'wing', 'sparrow', 'dove'],
-  flower: ['hoa nở', 'bông hoa', 'hoa', 'nụ hoa', 'cánh hoa', 'đóa hoa', 'flower', 'flowers', 'bloom', 'blooming', 'blossom', 'petals'],
-  clock: ['đồng hồ', 'kim đồng hồ', 'thời gian', 'trễ giờ', 'muộn giờ', 'clock', 'watch', 'hourglass', 'timepiece', 'late'],
+  birds: ['cánh chim', 'con chim', 'đàn chim', 'chim', 'tiếng chim', 'chim hót', 'lồng chim', 'bird', 'birds', 'wings', 'wing', 'sparrow', 'dove'],
+  flower: ['hoa nở', 'bông hoa', 'nở hoa', 'hoa', 'nụ hoa', 'cánh hoa', 'đóa hoa', 'hoa héo', 'flower', 'flowers', 'bloom', 'blooming', 'blossom', 'petals'],
+  clock: ['đồng hồ', 'kim đồng hồ', 'thời gian', 'trễ giờ', 'muộn giờ', 'muộn', 'clock', 'watch', 'hourglass', 'timepiece', 'late'],
   mist: ['làn sương', 'sương mù', 'sương sớm', 'màn sương', 'sương', 'mờ ảo', 'mist', 'fog', 'foggy', 'haze', 'hazy', 'misty'],
-  sym_034: ['cây cầu', 'cầu', 'qua cầu', 'bắc qua', 'bridge', 'bridges', 'crossing', 'overpass'],
+  sym_034: ['cây cầu', 'cầu', 'qua cầu', 'bắc qua', 'sập cầu', 'bridge', 'bridges', 'crossing', 'overpass'],
   sym_035: ['cơn bão', 'bão', 'bão tố', 'giông bão', 'sấm', 'sấm sét', 'storm', 'thunder', 'lightning', 'tempest', 'hurricane', 'gale'],
   sym_036: ['đôi giày', 'giày', 'dép', 'lạc giày', 'chân trần', 'shoes', 'shoe', 'boots', 'sneakers', 'barefoot', 'footwear'],
   sym_037: ['thư viện', 'hiệu sách', 'kệ sách', 'sách', 'đọc sách', 'library', 'books', 'book', 'bookshelf', 'bookstore'],
-  sym_038: ['đám mây', 'mây', 'mây trắng', 'trên mây', 'bầu trời mây', 'clouds', 'cloud', 'cloudy', 'overcast'],
-  sym_039: ['con thuyền', 'thuyền', 'chèo thuyền', 'tàu thủy', 'ca nô', 'boat', 'boats', 'canoe', 'sailboat', 'vessel', 'rowing'],
+  sym_038: ['đám mây', 'mây', 'mây trắng', 'mây đen', 'trên mây', 'bầu trời mây', 'clouds', 'cloud', 'cloudy', 'overcast'],
+  sym_039: ['con thuyền', 'thuyền', 'chèo thuyền', 'lật thuyền', 'tàu thủy', 'ca nô', 'boat', 'boats', 'canoe', 'sailboat', 'vessel', 'rowing', 'capsize'],
   sym_040: ['hành lang', 'lối hành lang', 'dãy phòng', 'corridor', 'hallway', 'hall', 'passage', 'passageway'],
   sym_041: ['bức thư', 'lá thư', 'thư tay', 'phong bì', 'lời nhắn', 'tin nhắn', 'letter', 'letters', 'envelope', 'note', 'postcard'],
-  sym_042: ['chuyến tàu', 'tàu hỏa', 'xe lửa', 'nhà ga', 'đường ray', 'toa tàu', 'train', 'trains', 'railway', 'railroad', 'station', 'subway'],
+  sym_042: ['chuyến tàu', 'tàu hỏa', 'xe lửa', 'nhà ga', 'đường ray', 'toa tàu', 'lỡ tàu', 'train', 'trains', 'railway', 'railroad', 'station', 'subway'],
   sym_043: ['bình minh', 'rạng đông', 'mặt trời mọc', 'hừng đông', 'bầu trời sáng', 'dawn', 'sunrise', 'daybreak', 'first light'],
-  sym_044: ['mùa tuyết', 'tuyết rơi', 'tuyết', 'bông tuyết', 'trời tuyết', 'snow', 'snowing', 'snowfall', 'snowflake', 'winter snow'],
+  sym_044: ['mùa tuyết', 'tuyết rơi', 'tuyết', 'bông tuyết', 'trời tuyết', 'đóng băng', 'snow', 'snowing', 'snowfall', 'snowflake', 'winter snow'],
   sym_045: ['mặt nạ', 'chiếc mặt nạ', 'đeo mặt nạ', 'tháo mặt nạ', 'mask', 'masks', 'disguise', 'persona'],
   sym_046: ['đàn cá', 'con cá', 'cá bơi', 'hồ cá', 'cá vàng', 'cá', 'fish', 'fishes', 'koi', 'aquarium', 'school of fish'],
   sym_047: ['la bàn', 'chiếc la bàn', 'phương hướng', 'tìm hướng', 'compass', 'north', 'directions'],
-  sym_048: ['hòn đảo', 'đảo', 'ốc đảo', 'giữa biển', 'đảo hoang', 'island', 'islands', 'isle', 'shoreline'],
+  sym_048: ['hòn đảo', 'đảo', 'đảo hoang', 'ốc đảo', 'giữa biển', 'island', 'islands', 'isle', 'shoreline'],
   sym_049: ['cửa sổ', 'cánh cửa sổ', 'khung cửa sổ', 'bên cửa sổ', 'mở cửa sổ', 'window', 'windows', 'windowsill', 'curtain'],
-  sym_050: ['tiếng hát', 'ca hát', 'hát', 'âm nhạc', 'bài hát', 'giai điệu', 'đàn piano', 'singing', 'song', 'music', 'melody', 'humming', 'piano', 'guitar'],
+  sym_050: ['tiếng hát', 'ca hát', 'hát', 'âm nhạc', 'bài hát', 'giai điệu', 'đàn piano', 'mất tiếng', 'singing', 'song', 'music', 'melody', 'humming', 'piano', 'guitar'],
   sym_051: ['chiếc ô', 'cái ô', 'cây dù', 'che dù', 'che ô', 'umbrella', 'parasol'],
   sym_052: ['đồi cỏ', 'bãi cỏ', 'đồng cỏ', 'thảm cỏ', 'ngọn đồi', 'meadow', 'hill', 'hills', 'grass', 'grassland', 'field'],
   sym_053: ['dấu chân', 'vết chân', 'bước chân', 'footprints', 'footprint', 'footsteps', 'tracks'],
-  sym_054: ['ngọn đèn', 'đèn lồng', 'đèn dầu', 'cây đèn', 'chiếc đèn', 'nến', 'ngọn nến', 'lantern', 'lamp', 'candle', 'candlelight'],
-  sym_055: ['cánh bướm', 'con bướm', 'đàn bướm', 'bướm', 'butterfly', 'butterflies', 'chrysalis', 'moth'],
+  sym_054: ['ngọn đèn', 'đèn lồng', 'đèn dầu', 'cây đèn', 'chiếc đèn', 'nến', 'ngọn nến', 'tắt đèn', 'lantern', 'lamp', 'candle', 'candlelight'],
+  sym_055: ['cánh bướm', 'con bướm', 'đàn bướm', 'bướm', 'kén', 'butterfly', 'butterflies', 'chrysalis', 'moth'],
   sym_056: ['tiếng gió', 'cơn gió', 'gió thổi', 'gió lạnh', 'gió mát', 'làn gió', 'wind', 'breeze', 'windy', 'gust'],
   sym_057: ['ba lô', 'chiếc ba lô', 'hành lý', 'túi xách', 'vali', 'backpack', 'bag', 'luggage', 'suitcase', 'rucksack'],
-  sym_058: ['bãi cát', 'bờ cát', 'cát trắng', 'bãi biển', 'cát', 'beach', 'sand', 'sandy', 'dunes', 'shore'],
-  // 8 core psychological dream symbols
+  sym_058: ['bãi cát', 'bờ cát', 'cát trắng', 'bãi biển', 'cát lún', 'cát', 'beach', 'sand', 'sandy', 'dunes', 'shore', 'quicksand'],
   sym_059: [
     'rụng răng', 'răng lung lay', 'răng rụng', 'gãy răng', 'mất răng', 'sâu răng', 'nhổ răng', 'vỡ răng', 'răng',
     'losing teeth', 'lost tooth', 'loose tooth', 'falling teeth', 'teeth falling out', 'broken tooth', 'tooth', 'teeth',
@@ -96,7 +99,7 @@ const SYMBOL_TRIGGERS: Record<string, string[]> = {
     'exam', 'exams', 'test', 'tests', 'quiz', 'unprepared', 'forgot answers', 'classroom', 'school', 'late for exam', 'failing exam',
   ],
   sym_064: [
-    'nước dâng', 'lũ lụt', 'ngập lụt', 'nước lũ', 'ngập nước', 'nước ngập', 'sóng thần', 'tràn bờ', 'vỡ đê', 'lụt',
+    'nước dâng', 'lũ lụt', 'ngập lụt', 'nước lũ', 'ngập nước', 'nước ngập', 'ngập', 'sóng thần', 'tràn bờ', 'vỡ đê', 'lụt',
     'flood', 'flooding', 'flooded', 'rising water', 'tsunami', 'tidal wave', 'overflow', 'submerged', 'high tide',
   ],
   sym_065: [
@@ -109,172 +112,88 @@ const SYMBOL_TRIGGERS: Record<string, string[]> = {
   ],
 };
 
-const STRESS_SYMBOL_IDS = new Set([
-  'falling',
-  'sym_035', // Storm
-  'sym_059', // Losing Teeth
-  'sym_060', // Being Chased
-  'sym_063', // Exams & Unpreparedness
-  'sym_064', // Rising Water / Flood
-]);
+/**
+ * Context & Modifier Dictionaries (adjectives & verbs shifting tone).
+ */
+const TURBULENT_MODIFIERS: Array<{phrase: string; label: string}> = [
+  {phrase: 'đục', label: 'đục'},
+  {phrase: 'dữ dội', label: 'dữ dội'},
+  {phrase: 'rượt đuổi', label: 'rượt đuổi'},
+  {phrase: 'vỡ', label: 'vỡ'},
+  {phrase: 'nứt', label: 'nứt'},
+  {phrase: 'lạc', label: 'lạc'},
+  {phrase: 'tối', label: 'tối'},
+  {phrase: 'sợ', label: 'sợ'},
+  {phrase: 'hoảng', label: 'hoảng'},
+  {phrase: 'ngã', label: 'ngã'},
+  {phrase: 'kẹt', label: 'kẹt'},
+  {phrase: 'mất', label: 'mất'},
+  {phrase: 'cháy lớn', label: 'cháy lớn'},
+  {phrase: 'ngập', label: 'ngập'},
+  {phrase: 'máu', label: 'máu'},
+  {phrase: 'khóc', label: 'khóc'},
+  {phrase: 'muộn', label: 'muộn'},
+  {phrase: 'trễ', label: 'trễ'},
+  {phrase: 'đổ sập', label: 'đổ sập'},
+  {phrase: 'chìm', label: 'chìm'},
+  {phrase: 'murky', label: 'murky'},
+  {phrase: 'muddy', label: 'muddy'},
+  {phrase: 'fierce', label: 'fierce'},
+  {phrase: 'violent', label: 'violent'},
+  {phrase: 'chased', label: 'chased'},
+  {phrase: 'broken', label: 'broken'},
+  {phrase: 'shattered', label: 'shattered'},
+  {phrase: 'cracked', label: 'cracked'},
+  {phrase: 'lost', label: 'lost'},
+  {phrase: 'dark', label: 'dark'},
+  {phrase: 'afraid', label: 'afraid'},
+  {phrase: 'scared', label: 'scared'},
+  {phrase: 'terrified', label: 'terrified'},
+  {phrase: 'panic', label: 'panic'},
+  {phrase: 'falling', label: 'falling'},
+  {phrase: 'stuck', label: 'stuck'},
+  {phrase: 'trapped', label: 'trapped'},
+  {phrase: 'missing', label: 'missing'},
+  {phrase: 'blazing', label: 'blazing'},
+  {phrase: 'flooded', label: 'flooded'},
+  {phrase: 'blood', label: 'blood'},
+  {phrase: 'crying', label: 'crying'},
+  {phrase: 'late', label: 'late'},
+  {phrase: 'drowning', label: 'drowning'},
+];
 
-const LOSS_OR_REUNION_IDS = new Set([
-  'sym_062', // Loved Ones / Past Figures
-  'sym_065', // Money & Losing Valuables
-]);
-
-const MINDFUL_PRACTICES: Record<MindfulPractice['id'], MindfulPractice> = {
-  breath_478: {
-    id: 'breath_478',
-    tone: 'calming',
-    durationSeconds: 120,
-    durationLabel: {vi: '2 phút', en: '2 min'},
-    title: {
-      vi: 'Thở 4-7-8 hạ nhịp căng thẳng',
-      en: '4-7-8 Calming Breath',
-    },
-    subtitle: {
-      vi: 'Phù hợp khi giấc mơ mang dư âm gấp gáp, lo âu hoặc căng thẳng cơ thể.',
-      en: 'Tailored when a dream carries urgency, tension, or waking unease.',
-    },
-    steps: [
-      {
-        vi: 'Ngồi thả lỏng lưng, đặt hai bàn chân phẳng trên sàn và hé nhẹ môi thả lỏng cơ hàm.',
-        en: 'Sit supported with both feet flat on the floor and soften your jaw slightly.',
-      },
-      {
-        vi: 'Hít vào êm bằng mũi đếm chậm 1–2–3–4.',
-        en: 'Inhale quietly through your nose for a slow count of 4.',
-      },
-      {
-        vi: 'Giữ hơi nhẹ nhàng không gồng ngực trong 7 nhịp đếm.',
-        en: 'Hold gently without straining your chest for a count of 7.',
-      },
-      {
-        vi: 'Thở ra chậm và dài bằng miệng đếm 8 nhịp. Lặp lại 4–6 vòng theo nhịp thoải mái.',
-        en: 'Exhale slowly through your mouth for a count of 8. Repeat 4–6 comfortable cycles.',
-      },
-    ],
-  },
-  grounding_hand: {
-    id: 'grounding_hand',
-    tone: 'grounding',
-    durationSeconds: 120,
-    durationLabel: {vi: '2 phút', en: '2 min'},
-    title: {
-      vi: 'Tiếp đất & Viết buông xả dịu dàng',
-      en: 'Heart-Hold Grounding & Release',
-    },
-    subtitle: {
-      vi: 'Dành cho giấc mơ nặng lòng, gợi lại ký ức hoặc cảm giác đánh mất.',
-      en: 'Designed for heavy dreams echoing memory, attachment, or loss.',
-    },
-    steps: [
-      {
-        vi: 'Đặt một bàn tay ấm lên giữa ngực, cảm nhận nhịp phập phồng tự nhiên của lồng ngực.',
-        en: 'Rest one warm palm at the center of your chest and notice its gentle rise and fall.',
-      },
-      {
-        vi: 'Thầm gọi tên 1 cảm xúc thật lúc này (vd: “đang nhớ”, “đang mệt”) mà không cố sửa ngay.',
-        en: 'Silently name one honest feeling (“missing”, “tired”) without forcing it to vanish.',
-      },
-      {
-        vi: 'Mở mắt nhìn quanh và gọi tên 3 đồ vật an toàn có thật ngay trong căn phòng hiện tại.',
-        en: 'Look around softly and name 3 real, steady objects right in front of you.',
-      },
-      {
-        vi: 'Thở ra 3 nhịp dài, nhắc nhẹ: “Hôm nay mình được phép đi chậm và chăm sóc bản thân.”',
-        en: 'Take 3 long exhales and remind yourself: “I am allowed to move gently today.”',
-      },
-    ],
-  },
-  box_breath: {
-    id: 'box_breath',
-    tone: 'clarity',
-    durationSeconds: 120,
-    durationLabel: {vi: '2 phút', en: '2 min'},
-    title: {
-      vi: 'Thở vuông 4-4-4-4 cân bằng tâm trí',
-      en: '4-4-4-4 Box Breathing Reset',
-    },
-    subtitle: {
-      vi: 'Giúp ổn định sự tập trung và làm rõ suy nghĩ khi tâm trí ở trạng thái trung tính hoặc chuyển giao.',
-      en: 'Steadies attention and mental clarity during calm, reflective, or transitional dreams.',
-    },
-    steps: [
-      {
-        vi: 'Giữ cột sống thẳng tự nhiên, đặt nhẹ hai tay lên đùi.',
-        en: 'Rest your spine tall and easy, palms open or settled comfortably on your lap.',
-      },
-      {
-        vi: 'Hít vào đều 4 giây → giữ hơi nhẹ 4 giây.',
-        en: 'Inhale smoothly for 4 seconds, then pause softly for 4 seconds.',
-      },
-      {
-        vi: 'Thở ra chậm 4 giây → nghỉ nhẹ 4 giây ở cuối hơi thở.',
-        en: 'Exhale calmly for 4 seconds, then rest quietly for 4 seconds.',
-      },
-      {
-        vi: 'Tiếp tục 6–7 vòng đều đặn, quan sát tâm trí lắng xuống giống mặt nước tĩnh.',
-        en: 'Repeat 6–7 steady rounds, letting attention settle like still water.',
-      },
-    ],
-  },
-  gratitude_three: {
-    id: 'gratitude_three',
-    tone: 'gratitude',
-    durationSeconds: 120,
-    durationLabel: {vi: '2 phút', en: '2 min'},
-    title: {
-      vi: 'Ghi nhận 3 điều biết ơn giản dị',
-      en: 'Three Quiet Gratitudes',
-    },
-    subtitle: {
-      vi: 'Nuôi dưỡng và kéo dài nguồn năng lượng bình yên, tươi sáng sau giấc mơ đẹp.',
-      en: 'Anchors and extends peaceful, restorative tone after a calm or uplifting dream.',
-    },
-    steps: [
-      {
-        vi: 'Hít sâu 2 nhịp chậm để cơ thể thưởng thức cảm giác nhẹ nhàng sau khi thức giấc.',
-        en: 'Take 2 slow breaths, savoring the quiet lightness left from your sleep.',
-      },
-      {
-        vi: 'Nhớ lại 1 điều nhỏ từ chính cơ thể hoặc nỗ lực của bạn khiến bạn biết ơn sáng nay.',
-        en: 'Name one small thing about your body or steady effort that you appreciate today.',
-      },
-      {
-        vi: 'Nghĩ về 1 không gian, mùi hương hoặc con người mang lại cảm giác ấm áp gần đây.',
-        en: 'Recall one person, place, or warm scent that recently brought comfort.',
-      },
-      {
-        vi: 'Chọn 1 ý định giản dị cho hôm nay (vd: uống trà chậm, nhắn lời hỏi thăm) và mỉm cười nhẹ.',
-        en: 'Pick one gentle intention for today — like sipping tea slowly — with a soft smile.',
-      },
-    ],
-  },
-};
-
-function selectMindfulPractice(
-  mood: 1 | 2 | 3 | 4 | 5,
-  matchedIds: string[]
-): MindfulPractice {
-  const hasStress = matchedIds.some((id) => STRESS_SYMBOL_IDS.has(id));
-  const hasLossOrReunion = matchedIds.some((id) => LOSS_OR_REUNION_IDS.has(id));
-
-  if (mood <= 1 && hasLossOrReunion) {
-    return MINDFUL_PRACTICES.grounding_hand;
-  }
-  if (mood <= 2 || hasStress) {
-    return MINDFUL_PRACTICES.breath_478;
-  }
-  if (mood >= 4 && !hasLossOrReunion) {
-    return MINDFUL_PRACTICES.gratitude_three;
-  }
-  if (mood === 3 && hasLossOrReunion) {
-    return MINDFUL_PRACTICES.grounding_hand;
-  }
-  return MINDFUL_PRACTICES.box_breath;
-}
+const SERENE_MODIFIERS: Array<{phrase: string; label: string}> = [
+  {phrase: 'nước trong', label: 'nước trong'},
+  {phrase: 'trong vắt', label: 'trong vắt'},
+  {phrase: 'trong xanh', label: 'trong xanh'},
+  {phrase: 'trong trẻo', label: 'trong trẻo'},
+  {phrase: 'phẳng lặng', label: 'phẳng lặng'},
+  {phrase: 'sáng', label: 'sáng'},
+  {phrase: 'bay cao', label: 'bay cao'},
+  {phrase: 'mở cửa', label: 'mở cửa'},
+  {phrase: 'nở hoa', label: 'nở hoa'},
+  {phrase: 'tìm thấy', label: 'tìm thấy'},
+  {phrase: 'bình yên', label: 'bình yên'},
+  {phrase: 'ấm áp', label: 'ấm áp'},
+  {phrase: 'vượt qua', label: 'vượt qua'},
+  {phrase: 'bơi xuôi', label: 'bơi xuôi'},
+  {phrase: 'dịu', label: 'dịu'},
+  {phrase: 'nhẹ nhõm', label: 'nhẹ nhõm'},
+  {phrase: 'clear', label: 'clear'},
+  {phrase: 'still', label: 'still'},
+  {phrase: 'calm', label: 'calm'},
+  {phrase: 'bright', label: 'bright'},
+  {phrase: 'soaring', label: 'soaring'},
+  {phrase: 'open door', label: 'open door'},
+  {phrase: 'blooming', label: 'blooming'},
+  {phrase: 'found', label: 'found'},
+  {phrase: 'peaceful', label: 'peaceful'},
+  {phrase: 'warm', label: 'warm'},
+  {phrase: 'overcome', label: 'overcome'},
+  {phrase: 'relieved', label: 'relieved'},
+  {phrase: 'gentle', label: 'gentle'},
+  {phrase: 'floating downstream', label: 'downstream'},
+];
 
 function escapeRegExp(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -288,8 +207,583 @@ function hasWholePhrase(haystack: string, phrase: string): boolean {
 }
 
 /**
+ * Analyze accompanying adjectives and verbs (modifiers) in the dream narrative.
+ */
+export function analyzeModifiers(
+  title: string,
+  content: string,
+  matchedSymbolIds: string[] = []
+): ModifierAnalysis {
+  const combined = `${title} ${content}`.toLowerCase();
+  const turbulentHits: string[] = [];
+  const sereneHits: string[] = [];
+
+  for (const mod of TURBULENT_MODIFIERS) {
+    if (hasWholePhrase(combined, mod.phrase) && !turbulentHits.includes(mod.label)) {
+      turbulentHits.push(mod.label);
+    }
+  }
+  for (const mod of SERENE_MODIFIERS) {
+    if (hasWholePhrase(combined, mod.phrase) && !sereneHits.includes(mod.label)) {
+      sereneHits.push(mod.label);
+    }
+  }
+
+  const hasStressSymbol = matchedSymbolIds.some((id) => STRESS_SYMBOL_IDS.has(id));
+  let tone: ModifierTone = 'neutral';
+  if ((turbulentHits.length > 0 || hasStressSymbol) && sereneHits.length > 0) {
+    tone = 'mixed';
+  } else if (turbulentHits.length > 0) {
+    tone = 'turbulent';
+  } else if (sereneHits.length > 0) {
+    tone = 'serene';
+  }
+
+  if (tone === 'turbulent') {
+    const words = turbulentHits.slice(0, 6).join(', ');
+    return {
+      tone,
+      toneLabel: {vi: 'Hỗn loạn / Áp lực cao', en: 'Turbulent / High Pressure'},
+      turbulentHits,
+      sereneHits,
+      note: {
+        vi: `Các tính từ/động từ đi kèm (“${words}”) đẩy toàn bộ biểu tượng sang sắc thái báo động và dồn nén. Trong tâm lý học chiều sâu, đây không phải điềm xấu mà là bằng chứng cơ chế phòng vệ ban ngày đang căng cứng đến mức phải bung ra trong giấc ngủ REM.`,
+        en: `Accompanying modifiers (“${words}”) push these images into heightened pressure. In depth psychology, this is never a bad omen — it proves daytime defenses are taut enough that unresolved stress breaks open during REM sleep.`,
+      },
+    };
+  }
+
+  if (tone === 'serene') {
+    const words = sereneHits.slice(0, 6).join(', ');
+    return {
+      tone,
+      toneLabel: {vi: 'Tĩnh tại / Chuyển hóa', en: 'Serene / Transformative'},
+      turbulentHits,
+      sereneHits,
+      note: {
+        vi: `Các từ khóa bối cảnh (“${words}”) mang sắc thái thông thoáng và tích hợp. Ngay cả khi biểu tượng trung tâm vốn mạnh mẽ, cách nó diễn ra êm ả cho thấy cái tôi của bạn đang tiêu hóa thay đổi một cách chín chắn mà không rơi vào phản xạ chống cự hoảng loạn.`,
+        en: `Contextual modifiers (“${words}”) tint this dream with clearing and integration. Even intense motifs unfolding gently indicate your psyche is metabolizing change cleanly without collapsing into panic.`,
+      },
+    };
+  }
+
+  if (tone === 'mixed') {
+    const tLabel =
+      turbulentHits.length > 0
+        ? `“${turbulentHits.slice(0, 4).join(', ')}”`
+        : 'hình tượng áp lực';
+    const sWords = sereneHits.slice(0, 4).join(', ');
+    return {
+      tone,
+      toneLabel: {vi: 'Chuyển pha / Đối lập song hành', en: 'Transitional / Polarized'},
+      turbulentHits,
+      sereneHits,
+      note: {
+        vi: `Giấc mơ đan xen đồng thời áp lực (${tLabel}) và điểm sáng tĩnh tại (“${sWords}”). Theo Carl Jung, cấu trúc tương phản này là dấu hiệu điển hình của giai đoạn chuyển hóa thật sự: phần cũ đang vỡ ra nhường chỗ cho sự ổn định mới đang kịp hình thành.`,
+        en: `Pressure motifs intertwine directly with calm markers (“${sWords}”). Jung read such contrast as genuine transformation — outdated patterns cracking open while sturdier footing forms beside them.`,
+      },
+    };
+  }
+
+  return {
+    tone,
+    toneLabel: {vi: 'Trung tính / Quan sát khách quan', en: 'Neutral / Observational'},
+    turbulentHits,
+    sereneHits,
+    note: {
+      vi: 'Văn bản kể lại mang tông trung tính, không nghiêng hẳn về hoảng loạn hay hân hoan. Điều này cho phép bạn quan sát biểu tượng như một bản chụp X-quang khách quan về mối bận tâm hiện tại thay vì bị cuốn theo cảm xúc kịch tính.',
+      en: 'Your narrative reads calmly and factually without extreme panic or euphoria — acting like a clean psychological X-ray of present priorities rather than dramatized distress.',
+    },
+  };
+}
+
+/**
+ * Curated high-precision pairwise Jungian & Gestalt interactions.
+ */
+const PAIRWISE_INTERACTIONS: Record<
+  string,
+  {headline: BilingualText; analysis: BilingualText}
+> = {
+  'old-house+sym_064': {
+    headline: {
+      vi: 'Ngôi nhà & Nước ngập: Ranh giới nội tâm bị cảm xúc xâm lấn',
+      en: 'House & Flooding: Private Identity Overrun by Emotion',
+    },
+    analysis: {
+      vi: 'Ngôi nhà là không gian riêng tư của cái tôi, còn nước lũ là cảm xúc vượt ngoài đê kiểm soát. Khi hai hình ảnh này đi cùng nhau, tiềm thức chỉ thẳng rằng bạn không còn tách nổi đời sống bình an bên trong khỏi áp lực hoặc kỳ vọng dồn dập bên ngoài — mọi mệt mỏi nơi công sở hay chuyện người khác đang tràn thẳng vào “phòng ngủ tinh thần” của bạn.',
+      en: 'The house guards private selfhood; floodwater marks overwhelmed emotion. Together, they reveal dissolved insulation: outside expectations and fatigue are spilling straight into your inner sanctuary.',
+    },
+  },
+  'old-house+water': {
+    headline: {
+      vi: 'Ngôi nhà & Nước: Ký ức cũ chạm vào dòng cảm xúc hiện tại',
+      en: 'House & Water: Old Structure Meets Present Feeling',
+    },
+    analysis: {
+      vi: 'Sự kết hợp giữa ngôi nhà cũ và nước cho thấy một trải nghiệm hiện tại đang đánh thức tầng ký ức gắn bó sâu hơn. Nếu nước trong, bạn đang chữa lành dịu dàng nền tảng xưa; nếu nước đục hay dâng cao, cảm xúc cũ chưa giải quyết vẫn âm ỉ rò rỉ vào cách bạn phản ứng hôm nay.',
+      en: 'An old house meeting water links a current feeling back to an older foundation. Clear water heals old ground; murky rising water flags unclosed memory leaking into today’s reflexes.',
+    },
+  },
+  'mist+path': {
+    headline: {
+      vi: 'Con đường & Sương mù: Ép bản thân quyết định khi chưa đủ dữ kiện',
+      en: 'Road & Fog: Forcing a Call Without Visibility',
+    },
+    analysis: {
+      vi: 'Bạn đang mang áp lực phải chốt hướng đi dài hạn ngay giữa giai đoạn thực tế còn thiếu thông tin rõ ràng. Nỗi sốt ruột muốn thoát khỏi sự khó chịu của trạng thái “chưa biết” dễ xúi bạn chọn bừa thay vì kiên nhẫn chờ tầm nhìn mở lại từng bước.',
+      en: 'You are pressuring yourself to lock in direction while key evidence remains obscured. Impatience with ambiguity tempts premature turns rather than testing one clear pace ahead.',
+    },
+  },
+  'sym_059+sym_063': {
+    headline: {
+      vi: 'Rụng răng & Thi cử: Áp lực hoàn hảo hóa làm rạn nứt sự tự tin',
+      en: 'Losing Teeth & Exams: Perfectionism Cracks Composure',
+    },
+    analysis: {
+      vi: 'Cặp biểu tượng này tạo nên bức tranh kinh điển của nỗi sợ bị đánh giá gắt gao: bạn tự đặt mình trước một “hội đồng chấm điểm” vô hình và hoảng sợ nếu lộ bất kỳ sơ hở nào sẽ mất hết uy tín. Căng thẳng không đến từ thiếu năng lực mà từ tiêu chuẩn không cho phép bản thân được làm người bình thường.',
+      en: 'This textbook pairing captures dread of harsh judgment: performing before an invisible tribunal where any flaw feels fatal. The strain stems from inhuman standards, not missing ability.',
+    },
+  },
+  'doorway+sym_060': {
+    headline: {
+      vi: 'Bị rượt đuổi & Cánh cửa: Trốn chạy một quyết định chuyển giao',
+      en: 'Being Chased & Doorway: Running From an Overdue Threshold',
+    },
+    analysis: {
+      vi: 'Kẻ truy đuổi ép bạn lao về phía ngưỡng cửa nhưng cánh cửa lại đóng hoặc hẹp — bóc trần sự giằng xé: bạn biết rõ mình cần đóng một chương cũ hoặc bước qua ranh giới mới, nhưng càng trì hoãn đối diện thì áp lực thúc sau lưng càng trở nên ngột ngạt.',
+      en: 'Pursuit toward a narrow or locked door exposes knowing a shift is overdue while stalling right at the threshold — intensifying the very pressure chasing your heels.',
+    },
+  },
+  'mirror+sym_045': {
+    headline: {
+      vi: 'Chiếc gương & Mặt nạ: Khủng hoảng giữa vai diễn và con người thật',
+      en: 'Mirror & Mask: Friction Between Persona and Real Self',
+    },
+    analysis: {
+      vi: 'Khi gương đi cùng mặt nạ, tâm thức đang từ chối duy trì vở diễn cũ thêm nữa. Bạn đã tiêu hao quá nhiều sức lực để tỏ ra dễ mến, vững chãi hoặc đúng khuôn mẫu, đến mức chính mình cũng bắt đầu cảm thấy xa lạ khi nhìn lại những gì mình thực sự cần.',
+      en: 'A mirror paired with a mask announces persona fatigue — spending so much effort holding an agreeable facade that looking straight at your real needs feels startling.',
+    },
+  },
+  'old-house+sym_061': {
+    headline: {
+      vi: 'Ngôi nhà cũ & Loài rắn: Bản năng phòng vệ thức tỉnh ở vùng an toàn',
+      en: 'Old House & Snake: Deep Instinct Enters Familiar Ground',
+    },
+    analysis: {
+      vi: 'Sự xuất hiện của loài rắn trong không gian quen thuộc báo hiệu một thói quen hoặc niềm tin cốt lõi cũ đang buộc phải “lột xác”. Một sự bất an hoặc trực giác sắc lạnh đang gõ cửa ngay tại nơi bạn tưởng là an toàn tuyệt đối.',
+      en: 'A serpent moving inside familiar rooms signals an inherited habit or core assumption ready to shed — keen instinct interrupting what you thought stayed permanently safe.',
+    },
+  },
+  'sym_062+sym_066': {
+    headline: {
+      vi: 'Người cũ/Người thân & Em bé: Ký ức gắn bó đánh thức đứa trẻ bên trong',
+      en: 'Past Figure & Child: Attachment Memory Wakes the Inner Child',
+    },
+    analysis: {
+      vi: 'Cặp biểu tượng cực kỳ sâu sắc: hình ảnh quá khứ xuất hiện không nhằm kéo bạn quay lại chuyện cũ, mà để phơi bày nhu cầu được yêu thương, vỗ về hoặc lắng nghe từ phần non nớt bên trong bạn đang bị bỏ rơi giữa nhịp sống người lớn quá khắc nghiệt.',
+      en: 'Rather than beckoning backward, this pairing reveals old attachment memories waking unmet needs for gentle reassurance inside your present vulnerable self.',
+    },
+  },
+  'falling+flying': {
+    headline: {
+      vi: 'Bay lượn & Rơi tự do: Giao động giữa khát vọng cao và nỗi sợ mất kiểm soát',
+      en: 'Flying & Falling: Swing Between Ambition and Loss of Control',
+    },
+    analysis: {
+      vi: 'Tâm trí bạn đang dao động cực mạnh giữa mong muốn bứt phá vươn lên và nỗi hoảng sợ ngã đau nếu trượt chân. Đẩy mình bay cao quá nhanh trong khi chưa kịp xây điểm tựa an toàn phía dưới dễ tạo cảm giác chênh vênh kiệt lực.',
+      en: 'You swing between soaring ambition and steep fear of failure — leaping upward faster than solid grounding beneath can steady your confidence.',
+    },
+  },
+  'fire+water': {
+    headline: {
+      vi: 'Lửa & Nước: Xung đột gay gắt giữa cơn giận bộc phát và sự kìm nén lạnh',
+      en: 'Fire & Water: Collision Between Anger and Suppressed Feeling',
+    },
+    analysis: {
+      vi: 'Trong tâm lý học Jung, hai nguyên tố đối nghịch cùng xuất hiện biểu thị mâu thuẫn nội tâm nóng – lạnh dữ dội: một phần muốn bùng lên khẳng định ranh giới và phản đối mạnh mẽ, trong khi phần còn lại liên tục dội nước dập tắt để giữ hòa khí an toàn.',
+      en: 'Opposing elements signal intense inner tug-of-war: fierce impulse demanding boundaries colliding immediately with fear dousing the flame to preserve calm.',
+    },
+  },
+  'clock+sym_063': {
+    headline: {
+      vi: 'Đồng hồ & Thi cử: Nỗi ám ảnh “không kịp” bóp nghẹt sự tập trung',
+      en: 'Clock & Exams: Scarcity Panic Choking Clear Recall',
+    },
+    analysis: {
+      vi: 'Sự kết hợp giữa đếm ngược thời gian và kiểm tra đánh giá cho thấy áp lực hiệu suất đang ở ngưỡng đỏ: nỗi sợ trễ hạn và sợ làm chưa hoàn hảo cùng lúc khóa chặt bộ nhớ làm việc khiến bạn càng vội càng dễ rối.',
+      en: 'Countdown urgency paired with evaluation dread freezes working memory — the harder you sprint against an imagined buzzer, the murkier simple thinking turns.',
+    },
+  },
+  'sym_060+sym_065': {
+    headline: {
+      vi: 'Bị rượt đuổi & Mất đồ/Tiền: Sợ hãi cạn kiệt nguồn lực và vị thế',
+      en: 'Chased & Lost Valuables: Dread of Depletion and Lost Ground',
+    },
+    analysis: {
+      vi: 'Bạn vừa gồng mình né tránh một tình huống khó vừa lo mất đi thứ tạo cảm giác an toàn (thời gian, tài chính, uy tín hay sự công nhận). Khi đối chiếu với thực tế rõ ràng, nỗi sợ mất mát này thường bớt đáng sợ hơn nhiều so với kịch bản chạy trốn trong đầu.',
+      en: 'Avoidance fuses with scarcity dread — fearing depletion of standing, money, or safety. Grounding in plain real-world numbers rapidly shrinks the imagined chase.',
+    },
+  },
+  'forest+light': {
+    headline: {
+      vi: 'Rừng cây & Ánh sáng: Hướng mở đầu tiên giữa vùng chưa chắc chắn',
+      en: 'Forest & Light: First Clear Opening Amid Uncertainty',
+    },
+    analysis: {
+      vi: 'Dù bối cảnh còn rậm rạp chưa thấy hết bản đồ, tia sáng rọi xuyên tán lá là dấu hiệu nội lực đã bắt đầu tách được việc cốt lõi khỏi nhiễu loạn xung quanh. Chỉ cần đi đúng theo khoảng sáng nhỏ đó thay vì đòi hỏi toàn bộ khu rừng phải biến mất ngay.',
+      en: 'Though thick woods surround you, penetrating light signals emerging discernment. Follow that modest lit patch rather than demanding the entire forest vanish.',
+    },
+  },
+  'sym_034+sym_035': {
+    headline: {
+      vi: 'Cây cầu & Cơn bão: Bước chuyển tiếp giữa thời điểm nhiễu động',
+      en: 'Bridge & Storm: Crossing Between Chapters Under Pressure',
+    },
+    analysis: {
+      vi: 'Bạn buộc phải thực hiện một bước chuyển giao quan trọng ngay khi hoàn cảnh bên ngoài không hề êm đềm. Chờ cơn bão hoàn toàn tan có thể khiến bạn bỏ lỡ cơ hội; điều cần nhất lúc này là đi chậm, bám chắc lan can những giá trị ổn định của bản thân.',
+      en: 'Transition arrives mid-storm rather than on sunny days. Waiting for zero turbulence stalls growth — grip steady core habits and cross thoughtfully.',
+    },
+  },
+  'key+sym_037': {
+    headline: {
+      vi: 'Chìa khóa & Thư viện: Đã đủ hiểu biết, chỉ còn thiếu hành động thật',
+      en: 'Key & Library: Plenty of Insight, Ready for Real Action',
+    },
+    analysis: {
+      vi: 'Sự kết hợp này khẳng định bạn đã tích lũy đủ nền tảng lý thuyết để bước qua khúc mắc hiện tại. Rào cản duy nhất không còn nằm ở việc thiếu thông tin mới, mà là dũng khí tra chìa khóa vào thực tế dù kết quả đầu tiên có thể chưa hoàn mỹ.',
+      en: 'You already hold the insight needed to open this lock. Further reading stalls growth; turning the key in real life creates the real breakthrough.',
+    },
+  },
+  'sym_057+mountain': {
+    headline: {
+      vi: 'Ba lô nặng & Ngọn núi: Tham vọng cao bị ghìm bởi trách nhiệm thừa',
+      en: 'Heavy Backpack & Mountain: Climbing Loaded With Extra Weight',
+    },
+    analysis: {
+      vi: 'Bạn đang cố chinh phục một mục tiêu rất dốc trong khi vẫn tự nguyện đeo sau lưng hàng loạt kỳ vọng phụ và trách nhiệm của người khác. Trước khi tăng tốc bước tiếp, việc cấp bách nhất là tháo bớt nửa chiếc ba lô không thực sự thuộc về bạn.',
+      en: 'You are scaling a steep aim while voluntarily carrying others’ leftover expectations. Unpacking unnecessary cargo beats pushing harder uphill.',
+    },
+  },
+};
+
+type PsychAxis = 'structure' | 'emotion' | 'direction' | 'pressure' | 'insight' | 'bond' | 'vitality';
+
+const SYMBOL_AXIS: Record<string, PsychAxis> = {
+  water: 'emotion',
+  flying: 'direction',
+  'old-house': 'structure',
+  forest: 'direction',
+  moonlight: 'insight',
+  path: 'direction',
+  falling: 'pressure',
+  fire: 'pressure',
+  doorway: 'structure',
+  'starry-sky': 'insight',
+  rain: 'emotion',
+  'ancient-tree': 'structure',
+  river: 'emotion',
+  mountain: 'pressure',
+  mirror: 'insight',
+  darkness: 'emotion',
+  light: 'insight',
+  key: 'insight',
+  staircase: 'direction',
+  garden: 'vitality',
+  bell: 'insight',
+  birds: 'vitality',
+  flower: 'vitality',
+  clock: 'pressure',
+  mist: 'direction',
+  sym_034: 'direction',
+  sym_035: 'pressure',
+  sym_036: 'structure',
+  sym_037: 'insight',
+  sym_038: 'emotion',
+  sym_039: 'structure',
+  sym_040: 'direction',
+  sym_041: 'bond',
+  sym_042: 'direction',
+  sym_043: 'vitality',
+  sym_044: 'emotion',
+  sym_045: 'bond',
+  sym_046: 'vitality',
+  sym_047: 'insight',
+  sym_048: 'bond',
+  sym_049: 'structure',
+  sym_050: 'bond',
+  sym_051: 'structure',
+  sym_052: 'vitality',
+  sym_053: 'direction',
+  sym_054: 'insight',
+  sym_055: 'vitality',
+  sym_056: 'emotion',
+  sym_057: 'pressure',
+  sym_058: 'vitality',
+  sym_059: 'pressure',
+  sym_060: 'pressure',
+  sym_061: 'vitality',
+  sym_062: 'bond',
+  sym_063: 'pressure',
+  sym_064: 'emotion',
+  sym_065: 'structure',
+  sym_066: 'bond',
+};
+
+const AXIS_LABEL: Record<PsychAxis, BilingualText> = {
+  structure: {vi: 'cấu trúc nội tâm & ranh giới', en: 'inner structure & boundaries'},
+  emotion: {vi: 'dòng cảm xúc & tầng vô thức', en: 'emotional tide & unconscious'},
+  direction: {vi: 'định hướng & chuyển giao', en: 'direction & transition'},
+  pressure: {vi: 'áp lực & cơ chế phòng vệ', en: 'pressure & defense reflex'},
+  insight: {vi: 'nhận thức & giá trị lõi', en: 'clarity & core values'},
+  bond: {vi: 'mối quan hệ & sự bày tỏ thật', en: 'bonds & authentic expression'},
+  vitality: {vi: 'sinh khí & quá trình chuyển hóa', en: 'vitality & renewal'},
+};
+
+function buildSymbolicInteractions(
+  matchedSymbols: DreamSymbol[],
+  tone: ModifierTone
+): SymbolicInteraction[] {
+  if (matchedSymbols.length < 2) return [];
+  const results: SymbolicInteraction[] = [];
+  const usedPairs = new Set<string>();
+
+  // 1. Check curated high-precision pairs first
+  for (let i = 0; i < matchedSymbols.length; i++) {
+    for (let j = i + 1; j < matchedSymbols.length; j++) {
+      const a = matchedSymbols[i].id;
+      const b = matchedSymbols[j].id;
+      const key = [a, b].sort().join('+');
+      if (PAIRWISE_INTERACTIONS[key]) {
+        results.push({
+          symbolIds: [a, b],
+          ...PAIRWISE_INTERACTIONS[key],
+        });
+        usedPairs.add(key);
+        if (results.length >= 2) return results;
+      }
+    }
+  }
+
+  // 2. Dynamic axis-interaction synthesis if fewer than 2 curated pairs matched
+  if (results.length === 0) {
+    const first = matchedSymbols[0];
+    const second = matchedSymbols[1];
+    const axisA = SYMBOL_AXIS[first.id] ?? 'emotion';
+    const axisB = SYMBOL_AXIS[second.id] ?? 'insight';
+    const nameAVi = first.name.vi.split('/')[0].trim();
+    const nameBVi = second.name.vi.split('/')[0].trim();
+    const nameAEn = first.name.en.split('/')[0].trim();
+    const nameBEn = second.name.en.split('/')[0].trim();
+
+    let viDynamic: string;
+    let enDynamic: string;
+
+    if (axisA === axisB) {
+      viDynamic = `Cả “${nameAVi}” và “${nameBVi}” cùng đánh thẳng vào trục ${AXIS_LABEL[axisA].vi}. Việc tiềm thức lặp lại cùng một chủ đề qua hai hình ảnh khác nhau cho thấy đây đang là nút thắt trung tâm chiếm phần lớn năng lượng ngầm của bạn lúc này — khó giải quyết nếu chỉ tiếp tục né tránh bằng suy nghĩ bề mặt.`;
+      enDynamic = `Both “${nameAEn}” and “${nameBEn}” hammer the exact same axis (${AXIS_LABEL[axisA].en}). Repeating one theme through twin motifs proves it holds the central emotional charge behind your current week.`;
+    } else if (tone === 'turbulent') {
+      viDynamic = `Trong sắc thái áp lực cao, “${nameAVi}” (${AXIS_LABEL[axisA].vi}) đang va chạm trực diện với “${nameBVi}” (${AXIS_LABEL[axisB].vi}). Nói cách khác, phần bạn đang cố kiểm soát ở lĩnh vực này đang gây xáo trộn sang lĩnh vực kia — giải pháp thực tế là tách riêng từng đầu mối thay vì giải quyết dồn một lúc.`;
+      enDynamic = `Under high pressure, “${nameAEn}” (${AXIS_LABEL[axisA].en}) collides directly with “${nameBEn}” (${AXIS_LABEL[axisB].en}). Strain in one sphere is spilling straight into the other — separate the two tangles rather than tackling both blindly.`;
+    } else if (tone === 'serene') {
+      viDynamic = `Dưới sắc thái tĩnh tại, “${nameAVi}” (${AXIS_LABEL[axisA].vi}) và “${nameBVi}” (${AXIS_LABEL[axisB].vi}) đang nâng đỡ lẫn nhau. Tiềm thức ghi nhận bạn đang học được cách kết nối nhu cầu thực tế với sự hiểu biết chín chắn thay vì để chúng kéo ngược chiều nhau như trước.`;
+      enDynamic = `In calm tone, “${nameAEn}” (${AXIS_LABEL[axisA].en}) and “${nameBEn}” (${AXIS_LABEL[axisB].en}) reinforce each other cleanly — signaling mature alignment between real needs and clear perspective.`;
+    } else {
+      viDynamic = `Giấc mơ đặt “${nameAVi}” (${AXIS_LABEL[axisA].vi}) đối diện với “${nameBVi}” (${AXIS_LABEL[axisB].vi}). Trong tâm lý học Jung, việc ghép hai trục khác nhau đòi hỏi bạn quan sát sự cân bằng: đừng để một bên lấn át hoàn toàn bên còn lại trong quyết định hiện tại.`;
+      enDynamic = `Placing “${nameAEn}” (${AXIS_LABEL[axisA].en}) beside “${nameBEn}” (${AXIS_LABEL[axisB].en}) invites Jungian balance: verify that one priority is not silencing the other in your current choice.`;
+    }
+
+    results.push({
+      symbolIds: [first.id, second.id],
+      headline: {
+        vi: `Giao thoa: ${nameAVi} & ${nameBVi}`,
+        en: `Synthesis: ${nameAEn} & ${nameBEn}`,
+      },
+      analysis: {vi: viDynamic, en: enDynamic},
+    });
+  }
+
+  return results;
+}
+
+/**
+ * Generate 3 sharp Gestalt Dialogue self-inquiry questions tailored to detected symbols + modifier tone.
+ */
+function buildGestaltDialogue(
+  matchedSymbols: DreamSymbol[],
+  modifier: ModifierAnalysis
+): BilingualText[] {
+  const questions: BilingualText[] = [];
+
+  if (matchedSymbols.length > 0) {
+    // 1. Primary symbol's sharp direct prompt
+    questions.push(matchedSymbols[0].prompt);
+
+    // 2. Classic Gestalt "I am the object/figure" projection inquiry
+    const targetSym = matchedSymbols[1] ?? matchedSymbols[0];
+    const targetVi = targetSym.name.vi.split('/')[0].trim();
+    const targetEn = targetSym.name.en.split('/')[0].trim();
+    questions.push({
+      vi: `Hãy thử đóng vai chính “${targetVi}” trong giấc mơ và nói một câu bắt đầu bằng: “Tôi xuất hiện ở đây hôm nay vì bạn đang cứ cố tình…” — câu trả lời bật ra đầu tiên không qua suy nghĩ là gì?`,
+      en: `Speak aloud in first person as “${targetEn}” and finish this sentence fast: “I showed up tonight because you keep pretending…” — what unedited truth spills out first?`,
+    });
+
+    // 3. Tone-calibrated behavioral confrontation prompt
+    if (modifier.tone === 'turbulent' || modifier.tone === 'mixed') {
+      questions.push({
+        vi: 'Trong 7 ngày qua, hành động né tránh hoặc gồng giữ nào của chính bạn đã trực tiếp đổ thêm áp suất vào cảnh hỗn loạn này?',
+        en: 'Over the past seven days, which specific habit of avoidance or over-control quietly added pressure to this exact scene?',
+      });
+    } else if (modifier.tone === 'serene') {
+      questions.push({
+        vi: 'Khoảnh khắc bình yên này cho thấy điều gì bạn đã thực sự sẵn sàng buông tay hoặc tha thứ — và bước giữ vững nó trong tuần này là gì?',
+        en: 'What does this rare ease confirm you are genuinely ready to release — and how will you protect that footing this week?',
+      });
+    } else {
+      questions.push({
+        vi: 'Nếu phải tóm tắt xung đột cốt lõi giữa điều bạn ĐANG LÀM mỗi ngày và điều giấc mơ ĐANG CHỈ RA bằng một câu thẳng thắn, bạn sẽ viết gì?',
+        en: 'In one blunt line, what is the core contradiction between how you spend your days and what this dream keeps putting in front of you?',
+      });
+    }
+  } else {
+    questions.push(
+      {
+        vi: 'Đâu là khoảnh khắc khiến cơ thể bạn thấy rõ phản ứng nhất (tức ngực, nhẹ lòng, muốn quay đi) khi kể lại giấc mơ này?',
+        en: 'Which exact moment in retelling this dream triggered the clearest physical shift in your chest, jaw, or gut?',
+      },
+      {
+        vi: 'Hãy chọn một đồ vật hoặc nhân vật phụ tưởng như vô nghĩa nhất trong mơ — nếu nó đại diện cho một phần bị quên lãng của chính bạn, nó đang cần bạn thừa nhận điều gì?',
+        en: 'Pick the smallest background detail from the dream — if it spoke for a neglected part of you, what would it demand you admit?',
+      },
+      {
+        vi: 'Chuyện gì trong 72 giờ qua chưa được khép lại dứt khoát mà bạn cứ cố tự nhủ “thôi kệ đi”?',
+        en: 'What minor friction from the past 72 hours stayed unclosed while you brushed it off with “whatever, forget it”?',
+      }
+    );
+  }
+
+  return questions.slice(0, 3);
+}
+
+const STRESS_SYMBOL_IDS = new Set([
+  'falling',
+  'sym_035',
+  'sym_059',
+  'sym_060',
+  'sym_063',
+  'sym_064',
+]);
+
+const LOSS_OR_REUNION_IDS = new Set(['sym_062', 'sym_065']);
+
+const MINDFUL_PRACTICES: Record<MindfulPractice['id'], MindfulPractice> = {
+  breath_478: {
+    id: 'breath_478',
+    tone: 'calming',
+    durationSeconds: 120,
+    durationLabel: {vi: '2 phút', en: '2 min'},
+    title: {vi: 'Thở 4-7-8 hạ nhịp căng thẳng', en: '4-7-8 Calming Breath'},
+    subtitle: {
+      vi: 'Giảm nhanh phản xạ báo động khi giấc mơ mang sắc thái gấp gáp, rượt đuổi hoặc áp lực cao.',
+      en: 'Slows threat arousal after urgent, chasing, or high-pressure dreams.',
+    },
+    steps: [
+      {
+        vi: 'Ngồi thả lỏng lưng, hai chân bám phẳng xuống sàn, tách nhẹ hai hàm răng cách nhau 1–2mm.',
+        en: 'Sit supported, feet flat on the floor, letting upper and lower teeth part slightly.',
+      },
+      {vi: 'Hít êm qua mũi đếm chậm 1–2–3–4.', en: 'Inhale gently through your nose for a slow count of 4.'},
+      {vi: 'Giữ hơi tự nhiên không gồng ngực trong 7 nhịp.', en: 'Hold softly without chest tension for 7 counts.'},
+      {
+        vi: 'Thở ra dài qua miệng đếm 8 nhịp. Lặp lại 4–6 vòng đều đặn.',
+        en: 'Exhale slowly through your mouth for 8 counts. Repeat 4–6 steady cycles.',
+      },
+    ],
+  },
+  grounding_hand: {
+    id: 'grounding_hand',
+    tone: 'grounding',
+    durationSeconds: 120,
+    durationLabel: {vi: '2 phút', en: '2 min'},
+    title: {vi: 'Tiếp đất & Tách bạch quá khứ – hiện tại', en: 'Grounding & Present Anchor'},
+    subtitle: {
+      vi: 'Phù hợp khi giấc mơ gợi lại ký ức cũ, mất mát hoặc cảm giác nặng ngực kéo dài.',
+      en: 'Stabilizes heavy echoes from past figures, grief, or sudden loss.',
+    },
+    steps: [
+      {
+        vi: 'Đặt một bàn tay ấm giữa ngực, theo dõi nhịp lên xuống thực tế của lồng ngực.',
+        en: 'Place one warm palm at your sternum, tracking physical rise and fall.',
+      },
+      {
+        vi: 'Nói thầm thật ngắn: “Đó là ký ức / giấc mơ, còn hôm nay tôi đang ngồi an toàn ở đây.”',
+        en: 'Note quietly: “That was a dream or memory; right now I am seated safely here.”',
+      },
+      {
+        vi: 'Mở mắt nhìn quanh và chạm mắt vào 3 vật thể vững chắc thật sự trong căn phòng.',
+        en: 'Open your eyes and lock onto 3 solid real objects in the room.',
+      },
+      {
+        vi: 'Thở ra dài 3 nhịp, hạ mềm hai vai xuống.',
+        en: 'Take 3 long exhales while letting both shoulders drop heavily.',
+      },
+    ],
+  },
+  box_breath: {
+    id: 'box_breath',
+    tone: 'clarity',
+    durationSeconds: 120,
+    durationLabel: {vi: '2 phút', en: '2 min'},
+    title: {vi: 'Thở vuông 4-4-4-4 định tâm rõ ràng', en: '4-4-4-4 Box Breathing Reset'},
+    subtitle: {
+      vi: 'Ổn định sự tỉnh táo khi giấc mơ mang tính đối chiếu hoặc chuyển pha.',
+      en: 'Sharpens calm clarity when dreams surface transition or ambiguity.',
+    },
+    steps: [
+      {vi: 'Giữ cột sống thẳng tự nhiên, thả mềm cơ bụng.', en: 'Rest your spine tall and soften your abdomen.'},
+      {vi: 'Hít vào đều 4 giây → giữ hơi nhẹ 4 giây.', en: 'Inhale smoothly 4s → pause gently 4s.'},
+      {vi: 'Thở ra chậm 4 giây → nghỉ nhẹ 4 giây cuối hơi.', en: 'Exhale calmly 4s → rest softly 4s.'},
+      {
+        vi: 'Duy trì 6–7 vòng để trả tâm trí về độ phẳng khách quan.',
+        en: 'Hold 6–7 steady rounds until thoughts settle clearly.',
+      },
+    ],
+  },
+  gratitude_three: {
+    id: 'gratitude_three',
+    tone: 'gratitude',
+    durationSeconds: 120,
+    durationLabel: {vi: '2 phút', en: '2 min'},
+    title: {vi: 'Neo giữ 3 bằng chứng vững vàng hôm nay', en: 'Three Grounded Anchors'},
+    subtitle: {
+      vi: 'Củng cố sắc thái tĩnh tại và sáng rõ sau giấc mơ chuyển hóa tích cực.',
+      en: 'Reinforces steady calm after peaceful or integrating dreams.',
+    },
+    steps: [
+      {vi: 'Hít sâu 2 nhịp chậm, cảm nhận sự nhẹ nhõm trong cơ thể.', en: 'Take 2 unhurried breaths noting real physical ease.'},
+      {vi: 'Gọi tên 1 bước tiến thật sự bạn đã làm tốt tuần qua.', en: 'Name one genuine step forward handled well this week.'},
+      {vi: 'Gọi tên 1 nơi chốn hoặc con người mang lại sự chân thật ấm áp.', en: 'Recall one grounded place or honest tie offering real warmth.'},
+      {vi: 'Chọn 1 ưu tiên duy nhất đáng giữ vững trong hôm nay.', en: 'Commit calmly to one clear priority worth tending today.'},
+    ],
+  },
+};
+
+function selectMindfulPractice(
+  mood: 1 | 2 | 3 | 4 | 5,
+  matchedIds: string[],
+  tone: ModifierTone
+): MindfulPractice {
+  const hasStress = matchedIds.some((id) => STRESS_SYMBOL_IDS.has(id));
+  const hasLossOrReunion = matchedIds.some((id) => LOSS_OR_REUNION_IDS.has(id));
+
+  if (mood <= 1 && hasLossOrReunion) return MINDFUL_PRACTICES.grounding_hand;
+  if (mood <= 2 || hasStress || tone === 'turbulent') return MINDFUL_PRACTICES.breath_478;
+  if (mood >= 4 && !hasLossOrReunion && tone !== 'mixed') return MINDFUL_PRACTICES.gratitude_three;
+  if (mood === 3 && hasLossOrReunion) return MINDFUL_PRACTICES.grounding_hand;
+  return MINDFUL_PRACTICES.box_breath;
+}
+
+/**
  * Scan dream title & content across all 58 symbols in DREAM_SYMBOLS.
- * Returns matched symbol IDs in order of first appearance.
  */
 export function detectSymbolsFromText(title: string, content: string): string[] {
   const combined = `${title} ${content}`.toLowerCase();
@@ -299,7 +793,6 @@ export function detectSymbolsFromText(title: string, content: string): string[] 
 
   for (const sym of DREAM_SYMBOLS) {
     const candidates = new Set<string>();
-
     const triggers = SYMBOL_TRIGGERS[sym.id] ?? [];
     for (const t of triggers) candidates.add(t.toLowerCase());
 
@@ -330,61 +823,380 @@ export function detectSymbolsFromText(title: string, content: string): string[] 
 
 const MOOD_REFLECTIONS: Record<1 | 2 | 3 | 4 | 5, BilingualText> = {
   1: {
-    vi: 'Cảm giác nặng nề khi thức giấc cho thấy tâm trí bạn vừa làm việc khá vất vả trong lúc nghỉ ngơi. Hãy cho phép cơ thể được chậm lại, uống một ngụm nước ấm và thả lỏng vai trong vài nhịp thở sâu.',
-    en: 'Waking with a heavy feeling suggests your mind has been carrying real weight overnight. Allow yourself a slower opening to the day, a glass of warm water, and three unhurried breaths.',
+    vi: 'Cảm giác nặng nề lúc vừa mở mắt xác nhận giấc mơ không chỉ là hình ảnh ngẫu nhiên mà đã chạm thẳng vào điểm chịu tải thật của hệ thần kinh.',
+    en: 'Waking heavy confirms these images touched genuine nervous-system strain rather than passing sleep noise.',
   },
   2: {
-    vi: 'Một chút bất an dư âm là tín hiệu tự nhiên của hệ thần kinh khi đang xử lý những điều chưa rõ ràng. Bạn không cần giải quyết mọi việc ngay lập tức; chỉ cần gọi tên cảm xúc đó một cách nhẹ nhàng là đủ.',
-    en: 'Lingering unease is a natural nervous-system cue while your mind sorts through uncertainty. You do not need immediate answers — simply naming the feeling kindly helps it soften.',
+    vi: 'Dư âm bất an khi thức dậy cho thấy có một xung đột chưa được giải quyết triệt để vẫn giữ trạng thái cảnh giác ngầm bên trong bạn.',
+    en: 'Lingering waking unease indicates an unresolved inner conflict kept baseline vigilance switched on overnight.',
   },
   3: {
-    vi: 'Tâm thế bình lặng khi thức giấc là khoảng đệm rất quý để bạn quan sát giấc mơ mà không bị cuốn đi. Hãy giữ sự trung tính dịu dàng ấy như một điểm tựa suốt ngày hôm nay.',
-    en: 'Waking in calm neutrality gives you steady ground to observe your dream without urgency. Carry that quiet composure as an anchor through today.',
+    vi: 'Trạng thái bình lặng khi thức dậy là lợi thế hiếm có: bạn đủ khoảng cách khách quan để bóc tách thông điệp giấc mơ mà không bị hoảng loạn.',
+    en: 'Waking neutral grants clear distance to dissect these symbols honestly without emotional hijacking.',
   },
   4: {
-    vi: 'Cảm giác nhẹ nhàng là dấu hiệu tâm trí đang tự sắp xếp và tái tạo năng lượng khá hài hòa. Bạn có thể tận dụng sự thư thái này để nuôi dưỡng một thói quen nhỏ mình yêu thích.',
-    en: 'A peaceful waking tone reflects healthy emotional restoration and gentle alignment. Let that ease support one simple habit that nourishes you today.',
+    vi: 'Cảm giác nhẹ nhõm buổi sáng cho thấy quá trình sắp xếp lại ký ức và cảm xúc trong giấc ngủ REM vừa diễn ra khá mạch lạc.',
+    en: 'Morning ease confirms REM sleep integrated recent tension cleanly rather than looping threat.',
   },
   5: {
-    vi: 'Nguồn năng lượng rạng rỡ buổi sớm giống như một khoảng trời sáng sau giấc ngủ sâu. Hãy trân trọng cảm giác tươi mới ấy và chia sẻ sự dịu dàng với chính mình cũng như người xung quanh.',
-    en: 'A radiant morning feeling mirrors clear sky after restorative rest. Savor that vitality and let it move gently into your day.',
+    vi: 'Năng lượng tỉnh táo, sáng rõ là tín hiệu tốt lành của sự đồng pha giữa điều bạn thực sự muốn và hành động bạn đang thực hiện.',
+    en: 'Vibrant morning clarity echoes strong alignment between real values and daily choices.',
   },
 };
 
 const PHASE_RHYTHM_NOTES: Record<number, BilingualText> = {
   0: {
-    vi: 'Đặt trong nhịp Trăng Non (khởi đầu chu kỳ), đây là thời điểm lý tưởng để buông kỳ vọng cũ và gieo một ý định nhỏ giản dị.',
-    en: 'Set beneath the New Moon, this phase favors softening old expectations and planting one small, realistic intention.',
+    vi: 'Nhịp Trăng Non gợi bối cảnh khởi tạo — ưu tiên loại bỏ một thói quen cũ trước khi nhét thêm dự định mới.',
+    en: 'The New Moon favors clearing stale baggage before piling on fresh ambitions.',
   },
   1: {
-    vi: 'Trong pha Trăng Lưỡi Liềm Đầu Tháng, mọi tín hiệu còn khá tinh tế — hãy ghi nhận những điều vừa hé mở mà chưa cần vội kết luận.',
-    en: 'During the Waxing Crescent, impressions remain delicate — honor emerging clarity without rushing to conclude.',
+    vi: 'Trong pha Trăng Lưỡi Liềm Đầu Tháng, hãy kiểm chứng tín hiệu mới bằng những bước nhỏ thay vì vội kết luận.',
+    en: 'Waxing Crescent favors testing emerging clues modestly before committing hard.',
   },
   2: {
-    vi: 'Dưới ánh Thượng Huyền cân bằng giữa sáng và tối, bạn có thể nhìn nhận song song cả điều đang mong muốn lẫn trở ngại cần kiên nhẫn.',
-    en: 'At the balanced First Quarter, hold both aspiration and friction side by side with patient curiosity.',
+    vi: 'Nhịp Thượng Huyền cân bằng sáng – tối nhắc bạn nhìn thẳng song song cả khát vọng lẫn giới hạn thực tế.',
+    en: 'First Quarter splits light and dark — face ambition and real friction side by side.',
   },
   3: {
-    vi: 'Nhịp Trăng Khuyết Đầu Tháng khuyến khích sự tinh chỉnh nhẹ nhàng — giữ lại điều quan trọng và giản lược bớt những lo nghĩ phụ.',
-    en: 'The Waxing Gibbous invites gentle refinement — keep what genuinely matters and let minor noise settle.',
+    vi: 'Pha Trăng Khuyết Đầu Tháng khuyến khích cắt gọt phần thừa để giữ lại đúng trọng tâm quyết định.',
+    en: 'Waxing Gibbous favors trimming noise down to the decisive core.',
   },
   4: {
-    vi: 'Trong độ sáng Trăng Tròn (Rằm), cảm xúc và ký ức dễ hiện lên rõ nét hơn thường lệ; hãy ưu tiên sự nghỉ ngơi và tự trắc ẩn.',
-    en: 'Beneath the Full Moon’s brightness, feelings and imagery often surface vividly — lean into rest and self-compassion.',
+    vi: 'Độ sáng Trăng Tròn thường đẩy những cảm xúc âm ỉ lên bề mặt rõ rệt nhất — hãy quan sát thẳng thay vì đè nén lại.',
+    en: 'Full Moon brightness often forces simmering themes above the surface — inspect them plainly.',
   },
   5: {
-    vi: 'Pha Trăng Khuyết Cuối Tháng mang nhịp điệu chiêm nghiệm, phù hợp để chắt lọc bài học dịu dàng và biết ơn quãng đường đã đi.',
-    en: 'The Waning Gibbous favors reflective digestion — notice what you have learned and offer quiet gratitude.',
+    vi: 'Pha Trăng Khuyết Cuối Tháng phù hợp cho việc rà soát rút kinh nghiệm thực tế từ giai đoạn vừa qua.',
+    en: 'Waning Gibbous favors candid digestion of recent lessons.',
   },
   6: {
-    vi: 'Dưới nhịp Hạ Huyền, việc buông bớt những áp lực lặp lại sẽ giúp hệ thần kinh của bạn có thêm không gian thở.',
-    en: 'At the Last Quarter, gently releasing recurring pressure restores real breathing room for your mind.',
+    vi: 'Dưới nhịp Hạ Huyền, việc buông dứt điểm một kỳ vọng không còn hợp lý sẽ trả lại rất nhiều khoảng thở.',
+    en: 'Last Quarter favors dropping one outgrown expectation to recover breathing space.',
   },
   7: {
-    vi: 'Cuối chu kỳ Trăng Lưỡi Liềm, nhịp sinh học tự nhiên thiên về sự tĩnh tại; hãy chăm sóc giấc ngủ và những khoảng lặng sâu.',
-    en: 'In the Waning Crescent, natural rhythm turns quiet — favor deep rest, soft lighting, and unhurried evenings.',
+    vi: 'Cuối chu kỳ Trăng Lưỡi Liềm là lúc thu hẹp kích thích ngoài và củng cố lại chất lượng giấc ngủ thật.',
+    en: 'Waning Crescent turns attention inward toward quiet recovery and deep sleep.',
   },
 };
+
+const AXIS_CORE_NEED: Record<PsychAxis, BilingualText> = {
+  pressure: {
+    vi: 'giảm tải áp lực gồng giữ và tách bạch trách nhiệm thực tế khỏi nỗi sợ bị phán xét',
+    en: 'lowering acute self-pressure and separating real responsibility from fear of harsh judgment',
+  },
+  emotion: {
+    vi: 'gọi tên thẳng cảm xúc đang dâng tràn thay vì tiếp tục nén nó xuống dưới sự bận rộn',
+    en: 'naming surging emotion directly instead of burying it beneath busyness',
+  },
+  structure: {
+    vi: 'thiết lập lại ranh giới riêng tư giữa bình an bên trong và kỳ vọng từ bên ngoài',
+    en: 'rebuilding a firm boundary between private peace and external expectations',
+  },
+  direction: {
+    vi: 'chốt một bước đi nhỏ rõ ràng thay vì ép bản thân nhìn thấy trọn vẹn cả chặng đường dài',
+    en: 'choosing one clear next step rather than demanding full visibility across the entire horizon',
+  },
+  insight: {
+    vi: 'tin vào dữ kiện bạn đã thấy rõ và ngừng trì hoãn một quyết định trung thực',
+    en: 'trusting evidence already in view and stopping delay on one honest decision',
+  },
+  bond: {
+    vi: 'bày tỏ ranh giới và nhu cầu thật thay vì cố duy trì vai diễn làm vừa lòng người khác',
+    en: 'voicing genuine boundaries and needs instead of holding an agreeable facade',
+  },
+  vitality: {
+    vi: 'nhường không gian cho phần mới đang hình thành thay vì bám chặt vào cấu trúc cũ đã chật',
+    en: 'making real room for emerging energy instead of clinging to an outgrown shell',
+  },
+};
+
+const AXIS_ADVICE_ACTION: Record<PsychAxis, BilingualText> = {
+  pressure: {
+    vi: 'Viết ra giấy 3 việc đang đè nặng nhất lúc này, gạch bỏ hoặc dời lại ít nhất 1 việc không thật sự khẩn cấp trong 48 giờ tới.',
+    en: 'Write down the 3 heaviest demands on your plate right now and defer or drop at least 1 that is not truly urgent within 48 hours.',
+  },
+  emotion: {
+    vi: 'Dành 5 phút viết không chỉnh sửa đúng câu: “Điều khiến tôi thực sự khó chịu/xúc động nhất tuần này là…” để xả bớt áp suất trước khi nó quay lại trong giấc ngủ.',
+    en: 'Spend 5 unedited minutes finishing the line: “What genuinely frustrates or moves me most this week is…” so emotion vents consciously instead of spiking overnight.',
+  },
+  structure: {
+    vi: 'Đặt lại 1 ranh giới cụ thể trong ngày hôm nay (ví dụ: giờ tắt thông báo công việc, từ chối một yêu cầu vượt sức, hoặc dành riêng 30 phút không bị ngắt quãng).',
+    en: 'Enforce 1 concrete boundary today — such as muting work alerts at a set hour, declining one overload request, or claiming 30 uninterrupted minutes.',
+  },
+  direction: {
+    vi: 'Thay vì giải cả bài toán lớn trong đầu, chọn đúng 1 hành động kiểm chứng nhỏ có thể hoàn thành trong 20 phút ngay hôm nay để lấy lại cảm giác chủ động.',
+    en: 'Instead of solving the entire future mentally, pick 1 small reality-test you can finish in 20 minutes today to restore agency.',
+  },
+  insight: {
+    vi: 'Kiểm chứng lại giả định bạn đang lo nhất bằng một sự thật cụ thể (hỏi thẳng người liên quan hoặc đối chiếu số liệu) thay vì tự suy diễn kịch bản trong đầu.',
+    en: 'Test your sharpest worry against one plain fact — ask directly or verify the numbers — instead of spiraling inside mental assumptions.',
+  },
+  bond: {
+    vi: 'Gọi tên 1 điều bạn vẫn nuốt vào trong để giữ hòa khí và thử diễn đạt nó bằng câu ngắn, điềm tĩnh với người liên quan (hoặc viết trước thành bản nháp rõ ràng).',
+    en: 'Identify 1 truth you have swallowed to keep the peace and express it briefly and calmly — or draft it clearly before speaking.',
+  },
+  vitality: {
+    vi: 'Bảo vệ một thói quen phục hồi năng lượng thật trong 24 giờ tới (ngủ sớm hơn 45 phút, đi bộ không cầm điện thoại hoặc quay lại một việc giúp bạn thấy sống động).',
+    en: 'Protect one genuine renewal habit in the next 24 hours — sleeping 45 minutes earlier, a phone-free walk, or a small activity that restores aliveness.',
+  },
+};
+
+function joinListNatural(items: string[], lang: Lang): string {
+  if (items.length === 0) return '';
+  if (items.length === 1) return `“${items[0]}”`;
+  if (items.length === 2) {
+    return lang === 'vi' ? `“${items[0]}” và “${items[1]}”` : `“${items[0]}” and “${items[1]}”`;
+  }
+  const head = items.slice(0, -1).map((x) => `“${x}”`).join(', ');
+  const tail = `“${items[items.length - 1]}”`;
+  return lang === 'vi' ? `${head} và ${tail}` : `${head}, and ${tail}`;
+}
+
+function getMoodBrief(mood: 1 | 2 | 3 | 4 | 5): BilingualText {
+  switch (mood) {
+    case 1:
+      return {vi: 'cảm giác nặng nề lúc thức dậy', en: 'heavy waking weight'};
+    case 2:
+      return {vi: 'dư âm bất an khi mở mắt', en: 'lingering waking unease'};
+    case 3:
+      return {vi: 'trạng thái bình lặng quan sát khi thức dậy', en: 'calm observational distance on waking'};
+    case 4:
+      return {vi: 'cảm giác nhẹ nhõm buổi sáng', en: 'morning ease'};
+    case 5:
+      return {vi: 'năng lượng tỉnh táo, sáng rõ lúc thức giấc', en: 'bright morning clarity'};
+  }
+}
+
+/**
+ * Weave ALL detected symbols, pairwise interactions, modifier tone, and waking mood
+ * into a cohesive 3-part Holistic Dream Synthesis (bigPicture, coreMessage, combinedAdvice).
+ */
+function buildHolisticConclusion(
+  matchedSymbols: DreamSymbol[],
+  interactions: SymbolicInteraction[],
+  modifier: ModifierAnalysis,
+  mood: 1 | 2 | 3 | 4 | 5
+): HolisticConclusion {
+  const namesVi = matchedSymbols.map((s) => s.name.vi.split('/')[0].trim());
+  const namesEn = matchedSymbols.map((s) => s.name.en.split('/')[0].trim());
+
+  // Rank distinct psychological axes across ALL detected symbols
+  const axisCounts = new Map<PsychAxis, number>();
+  for (const sym of matchedSymbols) {
+    const ax = SYMBOL_AXIS[sym.id] ?? 'emotion';
+    axisCounts.set(ax, (axisCounts.get(ax) ?? 0) + 1);
+  }
+  const sortedAxes = Array.from(axisCounts.entries())
+    .sort((a, b) => b[1] - a[1])
+    .map(([ax]) => ax);
+
+  const primaryAxis: PsychAxis =
+    sortedAxes[0] ?? (modifier.tone === 'turbulent' || mood <= 2 ? 'pressure' : modifier.tone === 'serene' || mood >= 4 ? 'vitality' : 'insight');
+  const secondaryAxis: PsychAxis | undefined = sortedAxes[1];
+
+  const moodBrief = getMoodBrief(mood);
+  const topWords =
+    modifier.tone === 'turbulent'
+      ? modifier.turbulentHits.slice(0, 3)
+      : modifier.tone === 'serene'
+      ? modifier.sereneHits.slice(0, 3)
+      : modifier.tone === 'mixed'
+      ? [...modifier.turbulentHits.slice(0, 2), ...modifier.sereneHits.slice(0, 2)]
+      : [];
+
+  const modifierClauseVi =
+    topWords.length > 0
+      ? ` qua các sắc thái đi kèm (${topWords.map((w) => `“${w}”`).join(', ')})`
+      : '';
+  const modifierClauseEn =
+    topWords.length > 0
+      ? ` through cues like ${topWords.map((w) => `“${w}”`).join(', ')}`
+      : '';
+
+  // 1. BIG PICTURE
+  let bigPicture: BilingualText;
+  if (matchedSymbols.length >= 2) {
+    const listVi = joinListNatural(namesVi, 'vi');
+    const listEn = joinListNatural(namesEn, 'en');
+    const axisChainVi = sortedAxes
+      .slice(0, 3)
+      .map((ax) => AXIS_LABEL[ax].vi)
+      .join(' → ');
+    const axisChainEn = sortedAxes
+      .slice(0, 3)
+      .map((ax) => AXIS_LABEL[ax].en)
+      .join(' → ');
+    const leadInteraction = interactions[0];
+
+    const bridgeVi = leadInteraction
+      ? `Điểm va chạm sắc nét nhất là ${leadInteraction.headline.vi.toLowerCase()}: ${leadInteraction.analysis.vi}`
+      : `Chuỗi biểu tượng này vận hành theo mạch ${axisChainVi}, cho thấy các mảng đời sống đang kéo trực tiếp lên nhau thay vì tồn tại tách rời.`;
+    const bridgeEn = leadInteraction
+      ? `The sharpest collision is ${leadInteraction.headline.en.toLowerCase()}: ${leadInteraction.analysis.en}`
+      : `This sequence runs along ${axisChainEn}, confirming these areas are tugging directly on each other rather than existing in silos.`;
+
+    const toneWrapVi =
+      modifier.tone === 'turbulent'
+        ? `Cả câu chuyện bị đẩy lên sắc thái áp lực cao${modifierClauseVi}, cộng hưởng với ${moodBrief.vi} — chứng tỏ cơ chế phòng vệ ban ngày đang gồng quá mức để giữ vẻ ổn thỏa.`
+        : modifier.tone === 'serene'
+        ? `Đặt trong sắc thái tĩnh tại${modifierClauseVi} và ${moodBrief.vi}, tâm thức đang cho thấy một tiến trình tích hợp lành mạnh: những mảnh ghép tưởng như khác nhau bắt đầu tìm được nhịp khớp mới.`
+        : modifier.tone === 'mixed'
+        ? `Sự đan xen đối lập${modifierClauseVi} cùng ${moodBrief.vi} phản ánh giai đoạn chuyển pha thật sự: cấu trúc cũ đang lung lay ngay lúc điểm tựa mới kịp lộ diện.`
+        : `Giọng kể trung tính cùng ${moodBrief.vi} giúp bạn nhìn thẳng chuỗi hình tượng như một bản đồ khách quan về mối bận tâm ngầm hiện tại.`;
+
+    const toneWrapEn =
+      modifier.tone === 'turbulent'
+        ? `Heightened strain${modifierClauseEn}, paired with ${moodBrief.en}, signals daytime defenses working overtime to keep appearances intact.`
+        : modifier.tone === 'serene'
+        ? `Calm phrasing${modifierClauseEn} alongside ${moodBrief.en} points to clean integration: distinct threads are settling into sturdier alignment.`
+        : modifier.tone === 'mixed'
+        ? `Polarized shifts${modifierClauseEn} and ${moodBrief.en} mark authentic transition — older scaffolding loosening while fresh footing takes shape.`
+        : `Neutral tone alongside ${moodBrief.en} lets you read this sequence like a clean psychological map of current priorities.`;
+
+    bigPicture = {
+      vi: `Giấc mơ này không chỉ nói riêng lẻ về từng hình ảnh ${listVi}, mà là cách tiềm thức xâu chuỗi toàn bộ ${matchedSymbols.length} mắt xích đó thành một kịch bản duy nhất. ${bridgeVi} ${toneWrapVi}`,
+      en: `Rather than isolating ${listEn}, your subconscious weaves all ${matchedSymbols.length} motifs into one connected narrative. ${bridgeEn} ${toneWrapEn}`,
+    };
+  } else if (matchedSymbols.length === 1) {
+    const sym = matchedSymbols[0];
+    const singleVi = namesVi[0];
+    const singleEn = namesEn[0];
+    const toneLineVi =
+      modifier.tone === 'turbulent'
+        ? `Việc nó xuất hiện trong bối cảnh căng thẳng${modifierClauseVi} cùng ${moodBrief.vi} cho thấy vấn đề đã vượt qua mức khó chịu thoảng qua và chạm ngưỡng báo động.`
+        : modifier.tone === 'serene'
+        ? `Sắc thái êm ả${modifierClauseVi} kết hợp với ${moodBrief.vi} lại đổi nghĩa biểu tượng sang hướng tích cực: bạn đang tiêu hóa câu chuyện này chín chắn hơn bạn tưởng.`
+        : modifier.tone === 'mixed'
+        ? `Sự pha trộn giữa sức ép và điểm sáng${modifierClauseVi} cùng ${moodBrief.vi} cho thấy bạn đang đứng đúng giữa khúc giao thời của chủ đề này.`
+        : `Cùng với ${moodBrief.vi}, giấc mơ như một tấm gương phẳng đưa chủ đề này ra trước ánh sáng nhận thức.`;
+    const toneLineEn =
+      modifier.tone === 'turbulent'
+        ? `Surfacing under strain${modifierClauseEn} with ${moodBrief.en} shows this tension has moved past mild annoyance into active overload.`
+        : modifier.tone === 'serene'
+        ? `Gentle tone${modifierClauseEn} with ${moodBrief.en} flips the motif toward integration — you are metabolizing this steadier than you realize.`
+        : modifier.tone === 'mixed'
+        ? `Mixed friction and calm${modifierClauseEn} with ${moodBrief.en} place you squarely mid-transition around this theme.`
+        : `Paired with ${moodBrief.en}, the dream holds up a steady mirror to bring this theme into clear awareness.`;
+
+    bigPicture = {
+      vi: `Toàn bộ năng lượng của giấc mơ dồn thẳng vào một hình tượng trung tâm duy nhất là “${singleVi}” — đại diện cho trục ${AXIS_LABEL[primaryAxis].vi}. ${sym.insight.vi} ${toneLineVi}`,
+      en: `The dream’s entire charge concentrates into a single focal image — “${singleEn}” — anchoring ${AXIS_LABEL[primaryAxis].en}. ${sym.insight.en} ${toneLineEn}`,
+    };
+  } else {
+    const toneVi =
+      modifier.tone === 'turbulent'
+        ? `Dù không trùng từ khóa cố định, sắc thái dồn nén${modifierClauseVi} và ${moodBrief.vi} đủ chỉ rõ hệ thần kinh vừa xả ra một cụm áp lực bị kìm giữ ban ngày.`
+        : modifier.tone === 'serene'
+        ? `Sắc thái thông thoáng${modifierClauseVi} đi cùng ${moodBrief.vi} cho thấy giấc ngủ đêm qua đã hoàn tất một vòng cân bằng cảm xúc tương đối trọn vẹn.`
+        : modifier.tone === 'mixed'
+        ? `Bối cảnh đối lập${modifierClauseVi} xen lẫn ${moodBrief.vi} gợi ý tâm trí đang đặt cạnh nhau một điều bạn muốn buông bỏ và một hướng đi mới.`
+        : `Cách kể mộc mạc kết hợp với ${moodBrief.vi} cho thấy tiềm thức đang xếp lại ký ức đời thường mà chưa cần mượn đến hình ảnh biểu tượng mạnh.`;
+    const toneEn =
+      modifier.tone === 'turbulent'
+        ? `Even without a catalog keyword, tense cues${modifierClauseEn} and ${moodBrief.en} confirm your nervous system just vented pressurized daytime strain.`
+        : modifier.tone === 'serene'
+        ? `Open phrasing${modifierClauseEn} with ${moodBrief.en} indicates overnight sleep balanced recent emotion fairly cleanly.`
+        : modifier.tone === 'mixed'
+        ? `Contrasting cues${modifierClauseEn} alongside ${moodBrief.en} suggest weighing something to release against an emerging path.`
+        : `Plain phrasing plus ${moodBrief.en} reflects everyday memory consolidation without needing dramatic archetype imagery.`;
+
+    bigPicture = {
+      vi: `Câu chuyện này mang dấu ấn trải nghiệm cá nhân rất riêng nên nằm ngoài 58 biểu tượng phổ biến trong từ điển. ${toneVi} Trong trị liệu Gestalt, chính cảm giác cơ thể và chi tiết phụ bạn nhớ rõ nhất lại giữ chìa khóa thật sự.`,
+      en: `This narrative carries personal imagery outside our 58 common symbols. ${toneEn} In Gestalt work, the bodily shift and the oddest background detail you still recall hold the real clue.`,
+    };
+  }
+
+  // 2. CORE SUBCONSCIOUS MESSAGE (1–2 sharp sentences)
+  let coreMessage: BilingualText;
+  if (modifier.tone === 'turbulent' || mood <= 2) {
+    if (secondaryAxis && secondaryAxis !== primaryAxis) {
+      coreMessage = {
+        vi: `Càng cố gồng chịu cả hai đầu cùng lúc, bạn càng kiệt sức: nút thắt cốt lõi lúc này là ${AXIS_CORE_NEED[primaryAxis].vi}, đồng thời ${AXIS_CORE_NEED[secondaryAxis].vi}. Đây không phải cảnh báo xấu mà là tín hiệu cơ thể buộc bạn dừng lại để sắp xếp lại thứ tự ưu tiên ngay trong đời thực.`,
+        en: `Trying to brace both fronts at once is what drains you: the core need right now is ${AXIS_CORE_NEED[primaryAxis].en}, while also ${AXIS_CORE_NEED[secondaryAxis].en}. This is not a bad omen — it is a clear prompt to reorder waking priorities before overload builds further.`,
+      };
+    } else {
+      coreMessage = {
+        vi: `Thông điệp thẳng thắn nhất từ tiềm thức: bạn đang trì hoãn việc ${AXIS_CORE_NEED[primaryAxis].vi}. Khi bạn né tránh nó lúc tỉnh, giấc mơ sẽ phóng đại nó lên gấp nhiều lần để buộc bạn phải nhìn thẳng.`,
+        en: `Your subconscious puts it plainly: you have been postponing ${AXIS_CORE_NEED[primaryAxis].en}. Whatever gets sidestepped while awake returns magnified in sleep until faced directly.`,
+      };
+    }
+  } else if (modifier.tone === 'serene' && mood >= 4) {
+    coreMessage = {
+      vi: `Bạn đã vượt qua giai đoạn chống cự gay gắt nhất ở trục ${AXIS_LABEL[primaryAxis].vi}. Thông điệp cốt lõi là tiếp tục củng cố ${AXIS_CORE_NEED[primaryAxis].vi} bằng nhịp độ đều đặn thay vì tự phá hỏng sự bình yên vừa có bởi thói quen sốt ruột cũ.`,
+      en: `You are past the sharpest resistance around ${AXIS_LABEL[primaryAxis].en}. Keep reinforcing ${AXIS_CORE_NEED[primaryAxis].en} steadily rather than disrupting fresh calm with old impatience.`,
+    };
+  } else if (modifier.tone === 'mixed') {
+    coreMessage = {
+      vi: `Bạn đang đứng giữa hai lực kéo: một phần cũ muốn né tránh thay đổi, còn phần tỉnh táo bên trong đã sẵn sàng ${AXIS_CORE_NEED[primaryAxis].vi}. Sự khó chịu hiện tại không phải bước lùi mà là dấu hiệu chuyển hóa thật đang diễn ra.`,
+      en: `Two pulls compete inside you: an older reflex resisting change, and a clearer side ready for ${AXIS_CORE_NEED[primaryAxis].en}. Present discomfort is genuine transition, not regression.`,
+    };
+  } else {
+    coreMessage = {
+      vi: `Tiềm thức đang đặt trước mặt bạn một lời nhắc nhẹ nhưng rất rõ: hãy chủ động ${AXIS_CORE_NEED[primaryAxis].vi} trước khi áp lực nhỏ tích tụ thành mệt mỏi kéo dài.`,
+      en: `Your subconscious offers one quiet, firm cue: actively tend to ${AXIS_CORE_NEED[primaryAxis].en} before small friction hardens into chronic drain.`,
+    };
+  }
+
+  // 3. COMBINED ADVICE (2–3 concrete, tailored real-world tips)
+  const advice: BilingualText[] = [];
+  const usedAxes = new Set<PsychAxis>();
+
+  for (const ax of sortedAxes) {
+    if (advice.length >= 2) break;
+    advice.push(AXIS_ADVICE_ACTION[ax]);
+    usedAxes.add(ax);
+  }
+
+  if (advice.length === 0) {
+    advice.push(AXIS_ADVICE_ACTION[primaryAxis]);
+    usedAxes.add(primaryAxis);
+  }
+
+  // Add a sharp 2nd or 3rd behavioral action tailored to tone + mood + symbol count
+  if (modifier.tone === 'turbulent' || mood <= 2) {
+    advice.push({
+      vi: 'Tối nay hãy hạ tải trước giờ ngủ 45 phút: tránh tranh luận, tránh lướt tin gây kích thích mạnh và hạ nhẹ nhịp thở ra dài hơn nhịp hít vào để báo hiệu an toàn cho hệ thần kinh.',
+      en: 'Lower stimulation 45 minutes before bed tonight: pause tense debates and scrolling, and lengthen exhales past inhales so your nervous system registers safety.',
+    });
+  } else if (modifier.tone === 'mixed') {
+    advice.push({
+      vi: 'Lập một cột giấy đơn giản 2 bên: “Điều đã không còn phù hợp cần dừng lại” và “Điểm tựa mới đang bắt đầu ổn” — chọn đúng 1 mục bên trái để khép nhẹ trong tuần này.',
+      en: 'Draw two simple columns — “Outgrown pattern to stop” vs. “New footing already forming” — and gently close 1 item on the left this week.',
+    });
+  } else if (modifier.tone === 'serene' && mood >= 4) {
+    advice.push({
+      vi: 'Ghi ngắn lại 1 lựa chọn hoặc thói quen gần đây giúp bạn giữ được sự nhẹ nhõm này và lặp lại nó thêm ít nhất 2 lần trong tuần để neo thành nếp vững chắc.',
+      en: 'Note 1 recent habit or choice that supported this ease and repeat it at least twice this week so it locks in as steady rhythm.',
+    });
+  } else {
+    const fallbackAxis: PsychAxis = usedAxes.has('direction') ? 'emotion' : 'direction';
+    advice.push(AXIS_ADVICE_ACTION[fallbackAxis]);
+  }
+
+  // Add a 3rd targeted synthesis tip for multi-symbol dreams or extra grounding
+  if (matchedSymbols.length >= 2) {
+    const pairVi =
+      matchedSymbols.length === 2
+        ? `giữa “${namesVi[0]}” và “${namesVi[1]}”`
+        : `giữa ${namesVi.slice(0, 2).map((n) => `“${n}”`).join(', ')} và “${namesVi[2]}”`;
+    const pairEn =
+      matchedSymbols.length === 2
+        ? `between “${namesEn[0]}” and “${namesEn[1]}”`
+        : `between ${namesEn.slice(0, 2).map((n) => `“${n}”`).join(', ')} and “${namesEn[2]}”`;
+    advice.push({
+      vi: `Chọn tách riêng từng việc thay vì gộp chung: viết tên 2 tình huống thực tế tương ứng ${pairVi} trong tuần qua và giải quyết dứt điểm từng đầu mối nhỏ một.`,
+      en: `Separate tangled fronts: name the real-life situations behind ${pairEn} from this past week and address one small thread at a time.`,
+    });
+  } else if (advice.length < 3 && !usedAxes.has('structure')) {
+    advice.push(AXIS_ADVICE_ACTION.structure);
+  }
+
+  return {
+    bigPicture,
+    coreMessage,
+    combinedAdvice: advice.slice(0, 3),
+  };
+}
 
 export interface AnalyzeDreamInput {
   title: string;
@@ -397,7 +1209,7 @@ export interface AnalyzeDreamInput {
 }
 
 /**
- * Run full offline deep multi-aspect analysis returning merged symbols + Parts A/B/C.
+ * Execute full offline Jungian & Gestalt dream analysis with Holistic Dream Synthesis.
  */
 export function analyzeDream(input: AnalyzeDreamInput): SymbolicSynthesis {
   const autoMatchedIds = detectSymbolsFromText(input.title, input.content);
@@ -406,67 +1218,50 @@ export function analyzeDream(input: AnalyzeDreamInput): SymbolicSynthesis {
     .map((id) => DREAM_SYMBOLS.find((s) => s.id === id))
     .filter((s): s is DreamSymbol => Boolean(s));
 
+  const modifierAnalysis = analyzeModifiers(input.title, input.content, mergedIds);
+  const interactions = buildSymbolicInteractions(matchedSymbols, modifierAnalysis.tone);
+  const gestaltDialogue = buildGestaltDialogue(matchedSymbols, modifierAnalysis);
+  const holisticConclusion = buildHolisticConclusion(
+    matchedSymbols,
+    interactions,
+    modifierAnalysis,
+    input.mood
+  );
+
   const moodNote = MOOD_REFLECTIONS[input.mood];
   const phaseNote = PHASE_RHYTHM_NOTES[((input.moonPhaseIndex % 8) + 8) % 8];
 
-  let summaryNote: BilingualText;
-  if (matchedSymbols.length >= 2) {
-    const namesVi = matchedSymbols.map((s) => s.name.vi).join(', ');
-    const namesEn = matchedSymbols.map((s) => s.name.en).join(', ');
-    summaryNote = {
-      vi: `Giấc mơ của bạn kết nối ${matchedSymbols.length} hình tượng (${namesVi}), tạo nên một bức tranh tâm lý đa tầng. ${moodNote.vi} ${phaseNote.vi} Giữa tiết ${input.solarTerm.vi}, hãy xem sự xuất hiện đồng thời của các biểu tượng này như lời mời lắng nghe nhịp chuyển động cảm xúc bên trong.`,
-      en: `Your dream weaves together ${matchedSymbols.length} motifs (${namesEn}), reflecting layered inner processing. ${moodNote.en} ${phaseNote.en} Within the ${input.solarTerm.en} solar term, treat this pairing as a gentle invitation to notice how your emotional landscape is shifting.`,
-    };
-  } else if (matchedSymbols.length === 1) {
-    const sym = matchedSymbols[0];
-    summaryNote = {
-      vi: `Hình tượng trung tâm là “${sym.name.vi}”. ${moodNote.vi} ${phaseNote.vi} Gắn cùng nhịp tiết ${input.solarTerm.vi}, đây là khoảnh khắc thuận lợi để chiêm nghiệm sâu bốn khía cạnh xoay quanh chủ đề này bằng thái độ điềm tĩnh và không phán xét.`,
-      en: `The central motif here is “${sym.name.en}”. ${moodNote.en} ${phaseNote.en} Paired with the ${input.solarTerm.en} solar term, this is a calm moment to explore all four psychological facets of this theme without judgment.`,
-    };
-  } else {
-    summaryNote = {
-      vi: `Nội dung chưa trùng khớp trực tiếp với từ khóa có sẵn trong 58 biểu tượng — điều này hoàn toàn tự nhiên vì mỗi giấc mơ đều mang dấu ấn cá nhân riêng. ${moodNote.vi} ${phaseNote.vi} Trong tiết ${input.solarTerm.vi}, bạn vẫn có thể lưu lại câu chuyện và tự chiêm nghiệm cùng bài tập tĩnh tâm gợi ý bên dưới.`,
-      en: `No direct keyword matched our 58-symbol dictionary yet — completely natural since every dream carries personal texture. ${moodNote.en} ${phaseNote.en} During ${input.solarTerm.en}, you can still save your story and unwind with the suggested gentle practice below.`,
-    };
-  }
-
-  const reflectionQuestions: BilingualText[] =
-    matchedSymbols.length > 0
-      ? matchedSymbols.slice(0, 4).map((s) => s.prompt)
-      : [
-          {
-            vi: 'Chi tiết nhỏ nào trong giấc mơ đọng lại lâu nhất khi bạn vừa mở mắt?',
-            en: 'Which small detail stayed with you longest right after waking?',
-          },
-          {
-            vi: 'Nếu đặt tên cho bầu không khí cảm xúc của giấc mơ bằng một từ giản dị, bạn sẽ chọn từ nào?',
-            en: 'If you described the dream’s emotional atmosphere in one simple word, which would fit best?',
-          },
-          {
-            vi: 'Một thói quen chăm sóc nhẹ nhàng nào sẽ giúp bạn cân bằng năng lượng trong nhịp hôm nay?',
-            en: 'What simple act of care would help balance your energy through today’s rhythm?',
-          },
-        ];
+  const summaryNote: BilingualText = {
+    vi: `${phaseNote.vi} Trong nhịp tiết ${input.solarTerm.vi}, ${moodNote.vi.charAt(0).toLowerCase()}${moodNote.vi.slice(1)}`,
+    en: `${phaseNote.en} During ${input.solarTerm.en}, ${moodNote.en.charAt(0).toLowerCase()}${moodNote.en.slice(1)}`,
+  };
 
   return {
     detectedSymbolIds: mergedIds,
     autoMatchedIds,
     summaryNote,
-    reflectionQuestions,
-    mindfulPractice: selectMindfulPractice(input.mood, mergedIds),
+    holisticConclusion,
+    modifierAnalysis,
+    interactions,
+    gestaltDialogue,
+    reflectionQuestions: gestaltDialogue,
+    mindfulPractice: selectMindfulPractice(input.mood, mergedIds, modifierAnalysis.tone),
     disclaimer: REFLECTION_DISCLAIMER,
   };
 }
 
 /**
- * Retrieve saved synthesis or compute full deep report (including Parts A/B/C) for legacy entries.
+ * Retrieve saved synthesis or compute full holistic Jungian/Gestalt synthesis for older entries.
  */
 export function getOrComputeSynthesis(entry: DreamEntry): SymbolicSynthesis {
   if (
     entry.synthesis &&
     entry.synthesis.summaryNote &&
+    entry.synthesis.holisticConclusion &&
     entry.synthesis.disclaimer &&
-    entry.synthesis.mindfulPractice
+    entry.synthesis.mindfulPractice &&
+    entry.synthesis.modifierAnalysis &&
+    entry.synthesis.gestaltDialogue
   ) {
     return entry.synthesis;
   }

@@ -47,8 +47,40 @@ export const UI_COPY = {
     autoDetectedPrefix: {vi: 'Tự nhận diện', en: 'Auto-detected'},
     manualSelectedTag: {vi: 'Tự chọn', en: 'Selected'},
     synthesisHeading: {
-      vi: 'Bản Luận Giải Chuyên Sâu & Chánh Niệm',
-      en: 'Deep Multi-Aspect Dream Reflection',
+      vi: 'Tổng thể giấc mơ & Kết luận',
+      en: 'Holistic Dream Synthesis',
+    },
+    holisticPartLabel: {
+      vi: 'Phần 1 · Tổng thể giấc mơ & Kết luận',
+      en: 'Part 1 · Holistic Dream Synthesis',
+    },
+    bigPictureLabel: {
+      vi: 'Bức tranh toàn cảnh',
+      en: 'The Big Picture',
+    },
+    coreMessageLabel: {
+      vi: 'Thông điệp cốt lõi từ tiềm thức',
+      en: 'Core Subconscious Message',
+    },
+    symbolBreakdownLabel: {
+      vi: 'Phần 2 · Phân tích chi tiết từng hình tượng',
+      en: 'Part 2 · Symbol Breakdown',
+    },
+    symbolExpandHint: {
+      vi: 'Chạm từng thẻ để mở rộng hoặc thu gọn 4 khía cạnh',
+      en: 'Tap each card to expand or collapse all 4 aspects',
+    },
+    openInDictionaryBtn: {
+      vi: 'Xem trong Từ điển',
+      en: 'Open in Dictionary',
+    },
+    rhythmAndInquiryLabel: {
+      vi: 'Phần 3 · Bối cảnh nhịp tự nhiên & Câu hỏi tự chiêm nghiệm',
+      en: 'Part 3 · Natural Rhythm & Self-Inquiry',
+    },
+    selfInquirySubLabel: {
+      vi: '2 câu hỏi tự vấn trọng tâm',
+      en: '2 Core Self-Inquiry Questions',
     },
     partATitle: {
       vi: 'Phần A · Tổng quan Bối cảnh & Nhịp tự nhiên',
@@ -60,7 +92,23 @@ export const UI_COPY = {
     },
     partCTitle: {
       vi: 'Phần C · Bài tập Tĩnh tâm 2 phút gợi ý ngay lúc này',
-      en: 'Part C · Suggested 2-Minute Mindful Practice',
+      en: 'Part C · Suggested 2-Minute Practice',
+    },
+    modifierHeading: {
+      vi: 'Phân tích ngữ cảnh & sắc thái',
+      en: 'Context & Modifier Tone',
+    },
+    interactionHeading: {
+      vi: 'Sự giao thoa biểu tượng',
+      en: 'Symbolic Synthesis',
+    },
+    gestaltHeading: {
+      vi: 'Đối thoại với giấc mơ (Gestalt Dialogue)',
+      en: 'Gestalt Dialogue',
+    },
+    gestaltSubtitle: {
+      vi: '3 câu hỏi tự vấn sắc bén giúp bạn tự bóc tách nút thắt đằng sau giấc mơ:',
+      en: 'Three targeted self-inquiry prompts to unpack the core conflict directly:',
     },
     aspectEmotional: {
       vi: 'Trạng thái Cảm xúc & Tiềm thức',

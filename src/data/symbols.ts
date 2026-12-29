@@ -1,5 +1,16 @@
 import type {DreamSymbol} from '../types';
-import {SYMBOLS_PART_1} from './symbolsPart1';
-import {SYMBOLS_PART_2} from './symbolsPart2';
+import {SYMBOLS_GROUP_1} from './symbols/group1';
+import {SYMBOLS_GROUP_2} from './symbols/group2';
+import {SYMBOLS_GROUP_3} from './symbols/group3';
+import {SYMBOLS_GROUP_4} from './symbols/group4';
+import {SYMBOLS_GROUP_5} from './symbols/group5';
+import {SYMBOLS_GROUP_6} from './symbols/group6';
 
-export const DREAM_SYMBOLS: DreamSymbol[] = [...SYMBOLS_PART_1, ...SYMBOLS_PART_2];
+export const DREAM_SYMBOLS: DreamSymbol[] = [
+  ...SYMBOLS_GROUP_1,
+  ...SYMBOLS_GROUP_2,
+  ...SYMBOLS_GROUP_3,
+  ...SYMBOLS_GROUP_4,
+  ...SYMBOLS_GROUP_5,
+  ...SYMBOLS_GROUP_6,
+];
