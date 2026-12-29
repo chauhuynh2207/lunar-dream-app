@@ -39,6 +39,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    document.title = UI_COPY.appName[lang];
     saveLang(lang);
   }, [lang]);
 
@@ -184,7 +185,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setActiveTab('today')}
-            className="font-editorial text-[17px] font-medium tracking-tight text-[#F8FAFC] whitespace-nowrap shrink-0 cursor-pointer"
+            className="min-w-0 truncate text-left font-editorial text-[15px] sm:text-[16px] font-medium tracking-tight text-[#F8FAFC] cursor-pointer"
           >
             {UI_COPY.appName[lang]}
           </button>

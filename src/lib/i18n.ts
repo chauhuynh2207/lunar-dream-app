@@ -3,10 +3,10 @@ import type {Lang, SymbolCategory} from '../types';
 export const UI_COPY = {
   appName: {
     vi: 'Sổ Tay Giấc Mơ',
-    en: 'Lunar Dream',
+    en: 'Lunar Dream & Mindful Journal',
   },
   appFullName: {
-    vi: 'Sổ Tay Giấc Mơ & Nhịp Âm Lịch',
+    vi: 'Sổ Tay Giấc Mơ',
     en: 'Lunar Dream & Mindful Journal',
   },
   tabs: {
