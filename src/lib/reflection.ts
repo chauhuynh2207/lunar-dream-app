@@ -25,7 +25,7 @@ export const REFLECTION_DISCLAIMER: BilingualText = {
 };
 
 /**
- * High-precision trigger phrases for all 158 dream symbols.
+ * High-precision trigger phrases for all 183 dream symbols.
  */
 const SYMBOL_TRIGGERS: Record<string, string[]> = {
   water: ['nước', 'biển', 'đại dương', 'sóng', 'bơi', 'hồ nước', 'nước đục', 'water', 'sea', 'ocean', 'wave', 'waves', 'swim', 'swimming'],
@@ -509,6 +509,106 @@ const SYMBOL_TRIGGERS: Record<string, string[]> = {
   sym_166: [
     'chia tay ở sân ga', 'chia tay sân ga', 'sân ga', 'tiễn nhau ở ga tàu', 'chia tay bến xe', 'chia tay bến tàu', 'vẫy tay tạm biệt sân ga', 'tàu rời bến', 'tiễn người đi',
     'goodbye at a station', 'goodbye at station', 'said goodbye at the station', 'train platform farewell', 'parting at terminal', 'boat dock farewell', 'waving goodbye at the platform',
+  ],
+  sym_167: [
+    'bị đuổi việc', 'đuổi việc', 'mất việc', 'sa thải', 'bị sa thải', 'bị cho thôi việc', 'cắt giảm nhân sự', 'thất nghiệp', 'bị đuổi khỏi công ty',
+    'getting fired', 'got fired', 'fired from my job', 'job loss', 'laid off', 'losing my job', 'lost my job', 'dismissed', 'terminated',
+  ],
+  sym_168: [
+    'thăng chức', 'được thăng chức', 'nhận giải thưởng', 'nhận giải', 'lên chức', 'trao cúp', 'được khen thưởng', 'vinh danh', 'đạt giải thưởng',
+    'promotion', 'got promoted', 'promoted', 'winning an award', 'won an award', 'received a trophy', 'award ceremony', 'recognized at work',
+  ],
+  sym_169: [
+    'nợ nần', 'bị đòi nợ', 'đòi nợ', 'mắc nợ', 'vay nợ', 'áp lực tiền bạc', 'chủ nợ', 'trả nợ', 'túng thiếu', 'nợ tiền',
+    'debt', 'in debt', 'debt collector', 'chased for debt', 'owing money', 'financial pressure', 'money stress', 'unpaid bills',
+  ],
+  sym_170: [
+    'nhặt được tiền', 'nhặt được vàng', 'nhặt vàng', 'tiền rơi', 'vàng bạc', 'châu báu', 'nhặt được cọc tiền', 'tìm thấy tiền',
+    'finding money', 'found money', 'finding gold', 'found gold', 'gold coins', 'unexpected cash', 'cash on the ground',
+  ],
+  sym_171: [
+    'mất ví tiền', 'mất ví', 'mất bóp', 'rơi ví', 'bị trộm ví', 'mất giấy tờ tùy thân', 'mất giấy tờ', 'mất căn cước', 'mất hộ chiếu', 'mất cmnd',
+    'losing wallet', 'lost my wallet', 'lost wallet', 'stolen wallet', 'lost id', 'lost my id', 'missing passport', 'lost passport',
+  ],
+  sym_172: [
+    'xây nhà mới', 'xây nhà', 'sửa nhà', 'sửa sang nhà cửa', 'sửa sang nhà', 'cất nhà', 'nâng cấp nhà cửa', 'đập đi xây lại', 'đang xây nhà',
+    'building a house', 'building a new house', 'built a house', 'renovating a house', 'renovating house', 'home renovation', 'remodeling the house',
+  ],
+  sym_173: [
+    'nhà sập', 'nhà bị sập', 'sập nhà', 'tường đổ nát', 'tường đổ', 'tường sập', 'ngôi nhà sụp đổ', 'sập trần', 'đổ nát', 'mái nhà sập',
+    'collapsing house', 'house collapsed', 'house falling down', 'crumbling walls', 'walls crumbling', 'ceiling falling', 'structural collapse',
+  ],
+  sym_174: [
+    'chuyển nhà', 'dọn nhà', 'dọn đến nơi ở mới', 'đến nơi ở mới', 'dọn trọ', 'chuyển chỗ ở', 'đóng thùng chuyển nhà', 'về nhà mới',
+    'moving house', 'moving to a new home', 'moved to a new home', 'new apartment', 'packing boxes to move', 'relocating',
+  ],
+  sym_175: [
+    'phỏng vấn xin việc', 'phỏng vấn', 'đi phỏng vấn', 'thuyết trình dự án', 'thuyết trình', 'trình bày ý tưởng', 'ứng tuyển', 'thuyết trình trước đám đông',
+    'job interview', 'interview', 'pitching a project', 'pitching', 'giving a presentation', 'presentation', 'public speaking pitch',
+  ],
+  sym_176: [
+    'máy tính hỏng', 'máy tính bị hỏng', 'laptop hỏng', 'hư máy tính', 'mất dữ liệu', 'chưa lưu file', 'xóa nhầm file', 'sập nguồn máy tính', 'màn hình đen',
+    'broken computer', 'computer crashed', 'laptop crashed', 'computer crash', 'lost data', 'deleted files', 'unsaved work', 'lost important files',
+  ],
+  sym_177: [
+    'lạc mất hành lý', 'mất hành lý', 'trễ chuyến bay', 'lỡ chuyến bay', 'mất vali', 'trễ máy bay', 'trễ tàu xe', 'bỏ lỡ chuyến bay', 'ra sân bay muộn',
+    'missing a flight', 'missed my flight', 'missed flight', 'lost luggage', 'lost my luggage', 'lost suitcase', 'late for the airport',
+  ],
+  sym_178: [
+    'ký hợp đồng', 'hợp đồng', 'giấy tờ pháp lý', 'ký tên đóng dấu', 'thỏa thuận pháp lý', 'ký giấy tờ', 'đặt bút ký', 'ký kết',
+    'signing a contract', 'signed a contract', 'legal document', 'signing paperwork', 'formal agreement', 'sign a contract',
+  ],
+  sym_179: [
+    'trồng cây', 'gieo hạt', 'làm vườn', 'tưới cây', 'ươm mầm', 'vun trồng', 'chăm cây', 'gieo hạt giống',
+    'planting seeds', 'planted seeds', 'gardening', 'planting a tree', 'sowing seeds', 'watering plants', 'tending a garden',
+  ],
+  sym_180: [
+    'thu hoạch trái ngọt', 'thu hoạch', 'hái trái cây', 'hái quả', 'mùa màng bội thu', 'trái chín', 'gặt hái', 'vườn quả chín',
+    'harvesting ripe fruit', 'harvesting fruit', 'harvest', 'picking ripe fruit', 'picking fruit', 'reaping rewards', 'full crop',
+  ],
+  sym_181: [
+    'leo thang dây', 'leo vách đá', 'vách đá cheo leo', 'bám dây leo', 'núi đá dựng đứng', 'leo dốc cao', 'leo vách núi',
+    'climbing a steep cliff', 'climbing a cliff', 'climbed a cliff', 'rope ladder', 'rock climbing', 'steep cliff', 'precarious climb',
+  ],
+  sym_182: [
+    'vượt qua kỳ thi khó', 'vượt qua kỳ thi', 'thi đậu', 'đỗ kỳ thi', 'qua môn', 'làm bài tốt', 'đạt điểm cao', 'thi đỗ', 'tốt nghiệp',
+    'passing a difficult exam', 'passed a difficult exam', 'passing an exam', 'passed my exam', 'passed the test', 'aced the test', 'graduating',
+  ],
+  sym_183: [
+    'trượt chân xuống hố sâu', 'trượt chân xuống hố', 'rơi xuống hố', 'hố sâu', 'sụp hố', 'mắc kẹt dưới hố', 'rơi xuống vực sâu',
+    'slipping into a deep pit', 'slipped into a pit', 'deep pit', 'fell into a pit', 'falling in a hole', 'trapped in a pit',
+  ],
+  sym_184: [
+    'cầm chiếc cân', 'chiếc cân', 'cái cân', 'cân đo đong đếm', 'cân đo', 'đo lường', 'cán cân', 'đặt lên bàn cân',
+    'holding a scale', 'balance scale', 'measuring', 'weighing options', 'weighing choices', 'scale of justice',
+  ],
+  sym_185: [
+    'ngã tư đông đúc', 'đứng trước ngã tư', 'ngã tư đường', 'không biết rẽ hướng nào', 'ngã tư', 'giao lộ đông đúc', 'chọn lối rẽ',
+    'busy intersection', 'crowded intersection', 'crossroads', 'confused at intersection', 'which way to turn', 'traffic junction',
+  ],
+  sym_186: [
+    'mở cửa hàng', 'mở một cửa hàng', 'mở quán nhỏ', 'mở quán', 'mở tiệm', 'dựng cửa tiệm', 'mở shop', 'kinh doanh riêng',
+    'opening a small shop', 'opened a small shop', 'opening a shop', 'opening a cafe', 'starting a small business', 'my own shop',
+  ],
+  sym_187: [
+    'đếm tiền', 'kiểm tiền', 'phân loại đồ vật', 'phân loại đồ', 'sắp xếp đồ đạc', 'phân loại hồ sơ', 'kiểm kê', 'ngồi đếm tiền',
+    'counting money', 'counted money', 'sorting items', 'sorting things', 'organizing inventory', 'tallying cash',
+  ],
+  sym_188: [
+    'kẹt thang máy', 'bị kẹt trong thang máy', 'bị kẹt thang máy', 'thang máy chật hẹp', 'thang máy dừng đột ngột', 'mắc kẹt thang máy', 'mắc kẹt trong thang máy',
+    'stuck in a cramped elevator', 'stuck in an elevator', 'stuck in elevator', 'trapped in an elevator', 'trapped in elevator', 'cramped elevator', 'stalled elevator',
+  ],
+  sym_189: [
+    'lái xe trong đêm tối', 'lái xe không có đèn', 'không có đèn pha', 'mất đèn pha', 'lái xe ban đêm tối', 'xe mất đèn', 'đêm tối không có đèn',
+    'driving in the dark without headlights', 'driving in the dark', 'without headlights', 'no headlights', 'headlights went out', 'driving blind',
+  ],
+  sym_190: [
+    'tìm thấy kho báu', 'kho báu', 'căn hầm bí mật', 'tầng hầm bí mật', 'phòng bí mật', 'mở rương báu', 'rương kho báu', 'khám phá hầm ngầm',
+    'hidden treasure', 'found treasure', 'finding treasure', 'secret basement', 'treasure chest', 'secret room', 'hidden vault',
+  ],
+  sym_191: [
+    'dọn dẹp rác', 'dọn rác', 'đống đồ bừa bộn', 'dọn đồ bừa bộn', 'vứt rác', 'dọn dẹp đống đồ', 'quét dọn rác', 'dọn bừa bộn',
+    'cleaning up clutter', 'cleaning clutter', 'cleaning up mess', 'throwing out trash', 'decluttering', 'tidying a messy room', 'garbage mess',
   ],
 };
 
@@ -1004,6 +1104,66 @@ const PAIRWISE_INTERACTIONS: Record<
       en: 'Warmth at the table beside honest midnight candor reminds you what matters most now: rare, unhurried presence with people who truly know you.',
     },
   },
+  'sym_167+sym_169': {
+    headline: {
+      vi: 'Mất việc & Nợ nần: Nỗi lo an toàn tài chính đang phóng đại dưới áp lực dài ngày',
+      en: 'Job Loss & Debt: Security Alarm Amplified by Prolonged Pressure',
+    },
+    analysis: {
+      vi: 'Hai biểu tượng căng thẳng nghề nghiệp – tiền bạc đi cùng nhau cho thấy hệ thần kinh đang gồng quá mức để bảo vệ cảm giác an toàn. Hãy tách nỗi lo mơ hồ khỏi con số thật trên giấy và lập ngay 1 bước củng cố dự phòng nhỏ nhất.',
+      en: 'Both motifs converging reveal nervous-system overload around safety, not impending ruin. Put exact numbers on paper today to shrink vague panic into one calm action.',
+    },
+  },
+  'sym_172+sym_173': {
+    headline: {
+      vi: 'Nhà sập & Xây nhà mới: Tháo dỡ cấu trúc cũ để kiến thiết nền móng bền vững hơn',
+      en: 'Collapsing Walls & Building Anew: Clearing Outgrown Frames for Stronger Ground',
+    },
+    analysis: {
+      vi: 'Đây là tổ hợp chuyển hóa cực kỳ rõ nét: một cách làm việc hay niềm tin cũ đã nứt vỡ hết công năng, nhường chỗ trực tiếp cho phiên bản vững chãi mà bạn đang tự tay xây dựng lại.',
+      en: 'A striking transition pair: brittle old routines finally fall away so your steadier adult blueprint can rise on honest foundation.',
+    },
+  },
+  'sym_179+sym_180': {
+    headline: {
+      vi: 'Gieo hạt & Thu hoạch trái ngọt: Niềm tin lành mạnh vào quy luật tích lũy bền bỉ',
+      en: 'Planting Seeds & Harvesting Fruit: Rewarding Rhythm of Patient Compounding',
+    },
+    analysis: {
+      vi: 'Sự xuất hiện đồng thời của mùa gieo và mùa gặt khẳng định bạn đang đi đúng hướng đường dài: vừa biết trân trọng thành quả đã chín, vừa không quên gieo mầm cho chặng kế tiếp.',
+      en: 'Holding sowing beside harvest confirms mature rhythm — savoring earned progress while steadily planting tomorrow’s next season.',
+    },
+  },
+  'sym_175+sym_182': {
+    headline: {
+      vi: 'Phỏng vấn / Thuyết trình & Vượt qua kỳ thi khó: Tự tin bứt phá sau giai đoạn bị đánh giá',
+      en: 'Interview & Passing a Tough Exam: Proved Competence Quieting Impostor Doubt',
+    },
+    analysis: {
+      vi: 'Cặp biểu tượng này cho thấy tâm trí bạn vừa đi qua hồi hộp và bắt đầu công nhận thực lực thật sự của chính mình. Đừng quên ghi nhận cột mốc này thay vì lao ngay vào lo âu mới.',
+      en: 'Tension shifting into earned relief proves your preparation holds up under real eyes. Claim the win cleanly before chasing the next bar.',
+    },
+  },
+  'sym_185+sym_189': {
+    headline: {
+      vi: 'Ngã tư đông đúc & Lái xe không đèn: Tạm giảm tốc để lấy lại tầm nhìn rõ trước khi rẽ',
+      en: 'Busy Intersection & Driving Blind: Slow Down Until Facts Light the Turn',
+    },
+    analysis: {
+      vi: 'Khi vừa có quá nhiều lựa chọn vừa thiếu dữ kiện rõ ràng, trực giác nhắc bạn không được đạp ga theo áp lực đám đông. Tắt nhiễu bên ngoài và kiểm chứng sự thật trước khi quyết định.',
+      en: 'Crowded choices paired with dim visibility call for easing off the gas immediately — filter outside noise and gather clear facts first.',
+    },
+  },
+  'sym_190+sym_191': {
+    headline: {
+      vi: 'Dọn dẹp rác bừa bộn & Tìm thấy kho báu: Giá trị thật lộ diện sau khi thanh lọc điều thừa',
+      en: 'Clearing Clutter & Hidden Treasure: Fresh Value Revealed After Letting Go',
+    },
+    analysis: {
+      vi: 'Một thông điệp thực tiễn tuyệt đẹp: ý tưởng quý giá và năng lượng mới chỉ thực sự xuất hiện khi bạn dứt khoát dọn bỏ đống đầu việc vặt và mối lo cũ đang chiếm chỗ.',
+      en: 'A crisp practical insight: your sharpest energy and ideas sit right beneath the messy clutter waiting to be cleared out.',
+    },
+  },
 };
 
 type PsychAxis = 'structure' | 'emotion' | 'direction' | 'pressure' | 'insight' | 'bond' | 'vitality';
@@ -1167,6 +1327,31 @@ const SYMBOL_AXIS: Record<string, PsychAxis> = {
   sym_164: 'bond',
   sym_165: 'insight',
   sym_166: 'direction',
+  sym_167: 'pressure',
+  sym_168: 'vitality',
+  sym_169: 'pressure',
+  sym_170: 'vitality',
+  sym_171: 'structure',
+  sym_172: 'structure',
+  sym_173: 'pressure',
+  sym_174: 'direction',
+  sym_175: 'pressure',
+  sym_176: 'pressure',
+  sym_177: 'pressure',
+  sym_178: 'structure',
+  sym_179: 'vitality',
+  sym_180: 'vitality',
+  sym_181: 'direction',
+  sym_182: 'vitality',
+  sym_183: 'pressure',
+  sym_184: 'insight',
+  sym_185: 'direction',
+  sym_186: 'direction',
+  sym_187: 'structure',
+  sym_188: 'pressure',
+  sym_189: 'direction',
+  sym_190: 'insight',
+  sym_191: 'structure',
 };
 
 const AXIS_LABEL: Record<PsychAxis, BilingualText> = {
@@ -1339,6 +1524,18 @@ const STRESS_SYMBOL_IDS = new Set([
   'sym_160',
   'sym_161',
   'sym_163',
+  'sym_167',
+  'sym_169',
+  'sym_171',
+  'sym_173',
+  'sym_175',
+  'sym_176',
+  'sym_177',
+  'sym_181',
+  'sym_183',
+  'sym_185',
+  'sym_188',
+  'sym_189',
 ]);
 
 const LOSS_OR_REUNION_IDS = new Set([
@@ -1355,6 +1552,10 @@ const LOSS_OR_REUNION_IDS = new Set([
   'sym_155',
   'sym_159',
   'sym_166',
+  'sym_167',
+  'sym_171',
+  'sym_173',
+  'sym_174',
 ]);
 
 const MINDFUL_PRACTICES: Record<MindfulPractice['id'], MindfulPractice> = {
@@ -1465,7 +1666,7 @@ function selectMindfulPractice(
 }
 
 /**
- * Scan dream title & content across all 158 symbols in DREAM_SYMBOLS.
+ * Scan dream title & content across all 183 symbols in DREAM_SYMBOLS.
  */
 export function detectSymbolsFromText(title: string, content: string): string[] {
   const combined = `${title} ${content}`.toLowerCase();
@@ -1783,8 +1984,8 @@ function buildHolisticConclusion(
         : `Plain phrasing plus ${moodBrief.en} reflects everyday memory consolidation without needing dramatic archetype imagery.`;
 
     bigPicture = {
-      vi: `Câu chuyện này mang dấu ấn trải nghiệm cá nhân rất riêng nên nằm ngoài 158 biểu tượng phổ biến trong từ điển. ${toneVi} Trong trị liệu Gestalt, chính cảm giác cơ thể và chi tiết phụ bạn nhớ rõ nhất lại giữ chìa khóa thật sự.`,
-      en: `This narrative carries personal imagery outside our 158 common symbols. ${toneEn} In Gestalt work, the bodily shift and the oddest background detail you still recall hold the real clue.`,
+      vi: `Câu chuyện này mang dấu ấn trải nghiệm cá nhân rất riêng nên nằm ngoài 183 biểu tượng phổ biến trong từ điển. ${toneVi} Trong trị liệu Gestalt, chính cảm giác cơ thể và chi tiết phụ bạn nhớ rõ nhất lại giữ chìa khóa thật sự.`,
+      en: `This narrative carries personal imagery outside our 183 common symbols. ${toneEn} In Gestalt work, the bodily shift and the oddest background detail you still recall hold the real clue.`,
     };
   }
 
