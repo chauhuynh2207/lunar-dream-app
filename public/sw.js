@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lunar-dream-offline-v26';
+const CACHE_NAME = 'lunar-dream-offline-v27';
 const BASE_PATH = '/';
 
 const PRECACHE_ASSETS = [

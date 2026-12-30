@@ -14,7 +14,8 @@ export type SymbolCategory =
   | 'spaces'
   | 'relationships'
   | 'work'
-  | 'eastern';
+  | 'eastern'
+  | 'surreal';
 
 export interface BilingualText {
   vi: string;

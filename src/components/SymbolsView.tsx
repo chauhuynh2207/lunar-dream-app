@@ -14,6 +14,7 @@ interface SymbolsViewProps {
 
 const CATEGORIES: Array<'all' | SymbolCategory> = [
   'all',
+  'surreal',
   'eastern',
   'work',
   'relationships',

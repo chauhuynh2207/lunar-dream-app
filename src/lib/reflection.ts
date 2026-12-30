@@ -25,7 +25,7 @@ export const REFLECTION_DISCLAIMER: BilingualText = {
 };
 
 /**
- * High-precision trigger phrases for all 208 dream symbols.
+ * High-precision trigger phrases for all 233 dream symbols.
  */
 const SYMBOL_TRIGGERS: Record<string, string[]> = {
   water: ['nước', 'biển', 'đại dương', 'sóng', 'bơi', 'hồ nước', 'nước đục', 'water', 'sea', 'ocean', 'wave', 'waves', 'swim', 'swimming'],
@@ -710,6 +710,106 @@ const SYMBOL_TRIGGERS: Record<string, string[]> = {
     'mặt trăng máu', 'trăng máu', 'trăng đỏ', 'trăng khuyết đầu tháng', 'trăng khuyết', 'trăng lưỡi liềm',
     'blood moon', 'red moon', 'crescent moon', 'new crescent moon', 'lunar eclipse moon',
   ],
+  sym_217: [
+    'mọc cánh', 'biến hình thành chim', 'hóa thành chim', 'đôi cánh mọc', 'hóa chim', 'sải cánh bay',
+    'growing wings', 'grew wings', 'transforming into a bird', 'turned into a bird', 'sprouting wings',
+  ],
+  sym_218: [
+    'đi xuyên qua tường', 'đi xuyên tường', 'xuyên qua bức tường', 'bước qua tường', 'xuyên tường',
+    'walking through walls', 'walked through a wall', 'passing through walls', 'phase through wall',
+  ],
+  sym_219: [
+    'thở được dưới đáy nước', 'thở dưới nước', 'thở được dưới nước', 'hít thở dưới nước', 'không bị ngạt dưới nước',
+    'breathing underwater', 'breathed underwater', 'breathe underwater', 'calm underwater',
+  ],
+  sym_220: [
+    'nhìn thấy chính mình đang ngủ', 'thấy mình đang ngủ', 'nhìn mình ngủ', 'tự quan sát mình ngủ',
+    'seeing yourself sleeping', 'saw myself sleeping', 'watching myself sleep', 'observing my sleeping body',
+  ],
+  sym_221: [
+    'chạy mãi nhưng chân nặng như chì', 'chân nặng như chì', 'chân nặng không chạy nổi', 'bước chân nặng trĩu', 'chạy chậm ì ạch',
+    'running with heavy legs', 'heavy legs', 'running in slow motion', 'unable to run fast', 'sluggish legs',
+  ],
+  sym_222: [
+    'mất giọng', 'không thể mở miệng', 'mở miệng không ra tiếng', 'á khẩu', 'nghẹn lời', 'tắt tiếng',
+    'losing voice', 'lost my voice', 'unable to speak', 'no voice coming out', 'cannot talk',
+  ],
+  sym_223: [
+    'chảy máu cam', 'vết thương lành nhanh', 'chảy máu mũi', 'máu mũi', 'vết thương tự lành', 'liền sẹo nhanh',
+    'nosebleed', 'fast-healing wound', 'wound healing quickly', 'wound healed fast', 'bleeding nose',
+  ],
+  sym_224: [
+    'cắt móng tay', 'thay da đổi thịt', 'lột da', 'thay da', 'giũa móng', 'rũ bỏ lớp vỏ cũ',
+    'trimming nails', 'cutting nails', 'shedding skin', 'shed my skin', 'molting', 'peeling skin',
+  ],
+  sym_225: [
+    'nghe thấy tiếng nhạc du dương', 'tiếng nhạc du dương', 'nhạc không rõ nguồn', 'giai điệu bí ẩn', 'nghe thấy tiếng nhạc',
+    'hearing mysterious music', 'mysterious music', 'heard music', 'phantom melody', 'music from nowhere',
+  ],
+  sym_226: [
+    'ngửi thấy mùi hương quen thuộc', 'mùi hương quen thuộc', 'hương thơm cũ', 'mùi kỷ niệm', 'ngửi thấy mùi hương',
+    'smelling a familiar scent', 'familiar scent', 'nostalgic smell', 'scent of home', 'phantom scent',
+  ],
+  sym_227: [
+    'nhìn thấy màu sắc rực rỡ lạ thường', 'màu sắc rực rỡ lạ thường', 'màu sắc rực rỡ', 'màu sắc kỳ ảo', 'ánh màu lạ',
+    'seeing vivid unusual colors', 'vivid unusual colors', 'vivid colors', 'surreal colors', 'glowing hues',
+  ],
+  sym_228: [
+    'căn phòng thu nhỏ', 'căn phòng phóng to', 'phòng bé dần', 'phòng rộng ra', 'bức tường ép lại', 'không gian co giãn',
+    'shrinking room', 'expanding room', 'walls closing in', 'room growing larger', 'distorted room',
+  ],
+  sym_229: [
+    'thời gian ngừng trôi', 'đồng hồ quay ngược', 'thời gian dừng lại', 'quay ngược thời gian', 'đồng hồ chạy ngược',
+    'time standing still', 'time stopped', 'clock running backwards', 'reverse clock', 'time frozen',
+  ],
+  sym_230: [
+    'bước vào một bức tranh', 'bước vào bức tranh', 'thế giới trong gương', 'đi xuyên qua gương', 'bước vào gương', 'lạc vào tranh',
+    'stepping into a painting', 'stepped into a painting', 'mirror world', 'walking through a mirror', 'entering a painting',
+  ],
+  sym_231: [
+    'bị lạc trong mê cung', 'lạc trong mê cung', 'mê cung', 'không tìm thấy lối ra', 'đi mãi quay lại chỗ cũ',
+    'lost in a labyrinth', 'lost in a maze', 'labyrinth', 'trapped in a maze', 'wandering a maze',
+  ],
+  sym_232: [
+    'đứng trên bờ vực thẳm', 'bờ vực thẳm', 'nhìn xuống vực sâu', 'mép vực', 'sát vực thẳm', 'vực sâu hun hút',
+    'edge of an abyss', 'standing on the edge of an abyss', 'looking down into an abyss', 'abyss', 'precipice',
+  ],
+  sym_233: [
+    'cầm ngọn đuốc đi trong đêm', 'cầm ngọn đuốc', 'ngọn đuốc đi trong đêm', 'ngọn đuốc', 'đuốc sáng soi đường', 'ánh đuốc',
+    'carrying a torch in the dark', 'carrying a torch', 'carried a torch', 'torch in the dark', 'flaming torch',
+  ],
+  sym_234: [
+    'mở chiếc rương cũ kỹ', 'mở chiếc rương cũ', 'rương cũ kỹ', 'chiếc rương cũ', 'rương cổ', 'hòm gỗ cũ',
+    'opening an antique chest', 'opened an antique chest', 'antique chest', 'old wooden chest', 'old trunk',
+  ],
+  sym_235: [
+    'viết thư nhưng mực biến mất', 'mực biến mất', 'viết thư mực phai', 'chữ biến mất', 'viết không ra mực', 'mực phai',
+    'writing a letter with vanishing ink', 'vanishing ink', 'disappearing ink', 'fading words', 'pen ran out of ink',
+  ],
+  sym_236: [
+    'đeo mặt nạ', 'tháo bỏ mặt nạ', 'tháo mặt nạ', 'cởi mặt nạ', 'lột mặt nạ', 'mặt nạ',
+    'wearing a mask', 'removing a mask', 'taking off a mask', 'removed a mask', 'unmasking', 'mask',
+  ],
+  sym_237: [
+    'đôi chân trần bước trên cỏ ướt', 'chân trần bước trên cỏ ướt', 'chân trần trên cỏ', 'đi chân đất', 'cỏ ướt sương mai',
+    'walking barefoot on wet grass', 'barefoot on wet grass', 'walked barefoot', 'morning dew grass', 'barefoot',
+  ],
+  sym_238: [
+    'bơi ngược dòng nước xiết', 'ngược dòng nước xiết', 'bơi ngược dòng', 'nước xiết', 'chống lại dòng nước',
+    'swimming against a strong current', 'swimming against the current', 'strong current', 'fighting the current',
+  ],
+  sym_239: [
+    'ngồi thiền trên đỉnh đồi cao', 'ngồi thiền trên đỉnh đồi', 'ngồi thiền đỉnh đồi', 'tĩnh tọa trên núi', 'ngồi thiền',
+    'meditating on a high hill', 'meditating on a hill', 'meditated on a hilltop', 'hilltop meditation', 'meditating',
+  ],
+  sym_240: [
+    'nhìn thấy cầu vồng đôi sau bão', 'cầu vồng đôi sau bão', 'cầu vồng đôi', 'hai cầu vồng', 'cầu vồng sau bão',
+    'double rainbow after a storm', 'double rainbow', 'two rainbows', 'rainbow after the storm',
+  ],
+  sym_241: [
+    'thức giấc ngay trong giấc mơ', 'thức giấc trong mơ', 'biết mình đang mơ', 'giấc mơ tỉnh thức', 'nhận ra mình đang mơ', 'tỉnh lại giữa giấc mơ',
+    'lucid awakening inside a dream', 'lucid awakening', 'lucid dream', 'realizing i am dreaming', 'realized i was dreaming', 'waking up inside a dream',
+  ],
 };
 
 /**
@@ -1324,6 +1424,66 @@ const PAIRWISE_INTERACTIONS: Record<
       en: 'You need not see the entire summit through cloud — follow the single bright opening already lit right in front of you.',
     },
   },
+  'sym_217+sym_218': {
+    headline: {
+      vi: 'Mọc cánh & Đi xuyên qua tường: Phá vỡ giới hạn cũ bằng tư duy tự do hoàn toàn mới',
+      en: 'Growing Wings & Walking Through Walls: Outgrowing Perceived Limits',
+    },
+    analysis: {
+      vi: 'Tổ hợp siêu thực đầy phóng khoáng này xác nhận nhiều rào cản trước mặt chỉ là thói quen cũ trong suy nghĩ. Khi bạn đổi góc nhìn lên cao hơn, những bức tường từng tưởng kín bỗng tự động mở lối.',
+      en: 'This liberating pair signals old mental ceilings giving way — shifting altitude turns rigid habits into passable space.',
+    },
+  },
+  'sym_220+sym_241': {
+    headline: {
+      vi: 'Nhìn thấy mình ngủ & Thức giấc trong mơ: Tầng tự nhận thức sáng suốt hiếm có',
+      en: 'Seeing Yourself Sleeping & Lucid Awakening: Peak Conscious Self-Observation',
+    },
+    analysis: {
+      vi: 'Bạn đang đạt khả năng tách nhẹ khỏi kịch bản căng thẳng để quan sát chính mình bằng con mắt điềm tĩnh, bao dung. Đây là thời điểm lý tưởng để viết lại một thói quen tự động không còn phục vụ bạn.',
+      en: 'A rare metacognitive turning point: stepping awake inside automatic scripts gives you calm power to rewrite tired habits.',
+    },
+  },
+  'sym_221+sym_222': {
+    headline: {
+      vi: 'Chân nặng như chì & Mất giọng: Cơ thể kiệt sức đi kèm nhu cầu bày tỏ bị kìm nén',
+      en: 'Heavy Legs & Lost Voice: Fatigue Meeting Unspoken Words',
+    },
+    analysis: {
+      vi: 'Cả di chuyển lẫn lời nói đều tạm khựng lại cho thấy bạn đang chịu tải quá nhiều một mình mà chưa dám nói thẳng. Ngủ bù sớm và chia sẻ một câu thật ngắn gọn sẽ giải phóng áp lực ngay.',
+      en: 'Stalled steps beside silence flag quiet exhaustion from carrying unspoken needs solo. Rest early and share one plain sentence.',
+    },
+  },
+  'sym_231+sym_233': {
+    headline: {
+      vi: 'Lạc trong mê cung & Cầm ngọn đuốc: Đủ ánh sáng tự chủ để tự phá vòng lặp suy nghĩ',
+      en: 'Labyrinth & Torchlight: Steady Inner Clarity Lighting the Way Out',
+    },
+    analysis: {
+      vi: 'Bạn không bị kẹt hoàn toàn trong bóng tối — ngọn đuốc tỉnh táo ngay trên tay nhắc bạn ngừng xoay vòng đoán mò, chỉ cần soi rõ và bước đúng một ngã rẽ thực tế trước mặt.',
+      en: 'You already carry the clarity needed to escape rumination loops — focus strictly on the next lit turn right beside your feet.',
+    },
+  },
+  'sym_236+sym_235': {
+    headline: {
+      vi: 'Tháo bỏ mặt nạ & Mực viết biến mất: Khao khát sống thật đi kèm nỗi sợ chưa được thấu hiểu',
+      en: 'Mask & Vanishing Ink: Longing for Authenticity Meets Fear of Going Unheard',
+    },
+    analysis: {
+      vi: 'Cặp biểu tượng chạm đúng vào vết xước tinh tế nhất của giao tiếp: bạn muốn thôi diễn vai nhưng lại ngại bày tỏ xong chẳng ai đón nhận. Hãy bắt đầu sống thật ở không gian nhỏ an toàn nhất trước.',
+      en: 'Reveals delicate honesty meeting doubt over being received — start dropping performance gently inside your safest trusted space first.',
+    },
+  },
+  'sym_239+sym_240': {
+    headline: {
+      vi: 'Ngồi thiền trên đồi & Cầu vồng đôi sau bão: Sự bình an trưởng thành sau giông gió',
+      en: 'Hilltop Meditation & Double Rainbow: Grounded Peace Following Hard Weather',
+    },
+    analysis: {
+      vi: 'Đây là tổ hợp khép lại trọn vẹn nhất: giữ được tâm tĩnh lặng trên cao sau khi đã đi qua mưa bão giúp bạn nhìn thấy rõ vẻ đẹp gấp đôi đang nở ra trước mắt.',
+      en: 'A serene synthesis: quiet poise earned through tough rain opens clear gratitude for doubled calm ahead.',
+    },
+  },
 };
 
 type PsychAxis = 'structure' | 'emotion' | 'direction' | 'pressure' | 'insight' | 'bond' | 'vitality';
@@ -1537,6 +1697,31 @@ const SYMBOL_AXIS: Record<string, PsychAxis> = {
   sym_214: 'insight',
   sym_215: 'vitality',
   sym_216: 'emotion',
+  sym_217: 'direction',
+  sym_218: 'direction',
+  sym_219: 'emotion',
+  sym_220: 'insight',
+  sym_221: 'pressure',
+  sym_222: 'pressure',
+  sym_223: 'vitality',
+  sym_224: 'vitality',
+  sym_225: 'emotion',
+  sym_226: 'emotion',
+  sym_227: 'vitality',
+  sym_228: 'structure',
+  sym_229: 'insight',
+  sym_230: 'insight',
+  sym_231: 'pressure',
+  sym_232: 'direction',
+  sym_233: 'insight',
+  sym_234: 'insight',
+  sym_235: 'bond',
+  sym_236: 'bond',
+  sym_237: 'vitality',
+  sym_238: 'pressure',
+  sym_239: 'insight',
+  sym_240: 'vitality',
+  sym_241: 'insight',
 };
 
 const AXIS_LABEL: Record<PsychAxis, BilingualText> = {
@@ -1723,6 +1908,14 @@ const STRESS_SYMBOL_IDS = new Set([
   'sym_189',
   'sym_197',
   'sym_198',
+  'sym_221',
+  'sym_222',
+  'sym_228',
+  'sym_229',
+  'sym_231',
+  'sym_232',
+  'sym_235',
+  'sym_238',
 ]);
 
 const LOSS_OR_REUNION_IDS = new Set([
@@ -1747,6 +1940,9 @@ const LOSS_OR_REUNION_IDS = new Set([
   'sym_208',
   'sym_209',
   'sym_216',
+  'sym_226',
+  'sym_229',
+  'sym_234',
 ]);
 
 const MINDFUL_PRACTICES: Record<MindfulPractice['id'], MindfulPractice> = {
@@ -1857,7 +2053,7 @@ function selectMindfulPractice(
 }
 
 /**
- * Scan dream title & content across all 208 symbols in DREAM_SYMBOLS.
+ * Scan dream title & content across all 233 symbols in DREAM_SYMBOLS.
  */
 export function detectSymbolsFromText(title: string, content: string): string[] {
   const combined = `${title} ${content}`.toLowerCase();
@@ -2175,8 +2371,8 @@ function buildHolisticConclusion(
         : `Plain phrasing plus ${moodBrief.en} reflects everyday memory consolidation without needing dramatic archetype imagery.`;
 
     bigPicture = {
-      vi: `Câu chuyện này mang dấu ấn trải nghiệm cá nhân rất riêng nên nằm ngoài 208 biểu tượng phổ biến trong từ điển. ${toneVi} Trong trị liệu Gestalt, chính cảm giác cơ thể và chi tiết phụ bạn nhớ rõ nhất lại giữ chìa khóa thật sự.`,
-      en: `This narrative carries personal imagery outside our 208 common symbols. ${toneEn} In Gestalt work, the bodily shift and the oddest background detail you still recall hold the real clue.`,
+      vi: `Câu chuyện này mang dấu ấn trải nghiệm cá nhân rất riêng nên nằm ngoài 233 biểu tượng phổ biến trong từ điển. ${toneVi} Trong trị liệu Gestalt, chính cảm giác cơ thể và chi tiết phụ bạn nhớ rõ nhất lại giữ chìa khóa thật sự.`,
+      en: `This narrative carries personal imagery outside our 233 common symbols. ${toneEn} In Gestalt work, the bodily shift and the oddest background detail you still recall hold the real clue.`,
     };
   }
 
