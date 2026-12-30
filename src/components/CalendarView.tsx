@@ -1,5 +1,14 @@
 import React, {useMemo, useState} from 'react';
-import {ChevronLeft, ChevronRight, PenLine} from 'lucide-react';
+import {
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  MinusCircle,
+  PenLine,
+  Sparkles,
+  Sun,
+} from 'lucide-react';
+import {getDayEnergy, getDayHolidays, hasMajorHoliday} from '../lib/calendarInsights';
 import {MOODS, UI_COPY, formatMonthTitle, formatSolarHeaderDate} from '../lib/i18n';
 import {
   formatLunarShort,
@@ -26,6 +35,7 @@ interface CalendarCell {
   year: number;
   inCurrentMonth: boolean;
   lunar: LunarDateInfo;
+  isMajorHoliday: boolean;
 }
 
 export const CalendarView: React.FC<CalendarViewProps> = ({
@@ -63,19 +73,23 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       const y = dt.getFullYear();
       const m = dt.getMonth() + 1;
       const d = dt.getDate();
+      const lunar = getLunarDateInfo(d, m, y);
       list.push({
         iso: toSolarIso(y, m, d),
         day: d,
         month: m,
         year: y,
         inCurrentMonth: m === viewMonth && y === viewYear,
-        lunar: getLunarDateInfo(d, m, y),
+        lunar,
+        isMajorHoliday: hasMajorHoliday(lunar),
       });
     }
     return list;
   }, [viewYear, viewMonth]);
 
   const selectedLunar = useMemo(() => getLunarDateInfoFromIso(selectedIso), [selectedIso]);
+  const selectedHolidays = useMemo(() => getDayHolidays(selectedLunar), [selectedLunar]);
+  const selectedEnergy = useMemo(() => getDayEnergy(selectedLunar), [selectedLunar]);
   const [sy, sm, sd] = parseSolarIso(selectedIso);
   const selectedDayDreams = dreamsByIso.get(selectedIso) ?? [];
 
@@ -170,7 +184,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     setViewMonth(cell.month);
                   }
                 }}
-                className={`flex min-h-[54px] flex-col items-center justify-start rounded-xl border pt-1.5 pb-1 transition-all cursor-pointer ${
+                className={`relative flex min-h-[54px] flex-col items-center justify-start rounded-xl border pt-1.5 pb-1 transition-all cursor-pointer ${
                   isToday
                     ? 'border-[#EAB308]/75 bg-[#EAB308]/[0.12] shadow-[0_0_14px_rgba(234,179,8,0.22)] text-[#F8FAFC]'
                     : isSelected
@@ -180,6 +194,16 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     : 'border-transparent bg-transparent text-slate-600'
                 }`}
               >
+                {/* Small accent dot in top-right corner for major solar/lunar holidays */}
+                {cell.isMajorHoliday && (
+                  <span
+                    className={`absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full ${
+                      cell.inCurrentMonth ? 'bg-rose-400' : 'bg-rose-400/40'
+                    }`}
+                    aria-hidden="true"
+                  />
+                )}
+
                 <span
                   className={`text-[13px] font-semibold leading-none tabular-nums ${
                     isToday ? 'text-[#FDE68A]' : ''
@@ -202,7 +226,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                   {lunarLabel}
                 </span>
 
-                {/* Small dot directly below the lunar number if the day has a dream entry */}
+                {/* Small gold dot directly below lunar number if day has a dream entry */}
                 <span className="mt-1 flex h-1.5 items-center justify-center" aria-hidden="true">
                   {hasDream && <span className="h-1.5 w-1.5 rounded-full bg-[#EAB308]" />}
                 </span>
@@ -212,10 +236,14 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
         </div>
 
         {/* Quiet inline legend */}
-        <div className="mt-3 flex items-center justify-center gap-4 border-t border-white/[0.07] pt-2.5 text-[10px] text-slate-400">
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 border-t border-white/[0.07] pt-2.5 text-[10px] text-slate-300/90">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-[#EAB308]" />
             <span>{UI_COPY.calendar.legendDream[lang]}</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
+            <span>{UI_COPY.calendar.legendHoliday[lang]}</span>
           </span>
           <span className="inline-flex items-center gap-1">
             <span className="font-semibold text-[#EAB308]">1/M</span>
@@ -231,7 +259,13 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       {/* Selected Day Details Card directly below the calendar */}
       <section className="rounded-[24px] border border-white/15 bg-[#070B14]/68 p-4 space-y-4 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
         <div className="flex items-center gap-3.5">
-          <MoonPhaseIcon phaseIndex={selectedLunar.moonPhase.index} size={54} glow className="shrink-0" />
+          <MoonPhaseIcon
+            phaseIndex={selectedLunar.moonPhase.index}
+            phase={selectedLunar.moonPhase.phase}
+            size={54}
+            glow
+            className="shrink-0"
+          />
           <div className="min-w-0 flex-1">
             <p className="text-[11px] text-slate-400">
               {formatSolarHeaderDate(sy, sm, sd, lang)}
@@ -250,20 +284,47 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           </div>
         </div>
 
+        {/* Special Holidays & Observances Badges */}
+        {selectedHolidays.length > 0 && (
+          <div className="space-y-1.5 border-t border-white/[0.07] pt-3">
+            <p className="text-[10px] font-medium uppercase tracking-wide text-slate-400">
+              {UI_COPY.calendar.specialDaysLabel[lang]}
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {selectedHolidays.map((h, idx) => (
+                <span
+                  key={idx}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium ${
+                    h.kind === 'lunar'
+                      ? 'border-[#EAB308]/40 bg-[#EAB308]/15 text-[#FDE68A]'
+                      : h.kind === 'solar'
+                      ? 'border-rose-400/35 bg-rose-400/12 text-rose-200'
+                      : 'border-sky-400/30 bg-sky-400/10 text-sky-200'
+                  }`}
+                >
+                  <Sparkles className="h-3 w-3 shrink-0" strokeWidth={1.8} />
+                  <span>{h.label[lang]}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Year / Day Can Chi / Solar Term */}
         <div className="grid grid-cols-3 gap-2 border-t border-white/[0.07] pt-3 text-center">
-          <div className="rounded-xl bg-white/[0.03] px-1.5 py-2">
+          <div className="rounded-xl bg-white/[0.04] px-1.5 py-2">
             <p className="text-[9.5px] text-slate-400">{UI_COPY.today.yearLabel[lang]}</p>
             <p className="mt-0.5 truncate text-[11px] font-medium text-[#F8FAFC]">
               {selectedLunar.canChiYear[lang].split(' (')[0]}
             </p>
           </div>
-          <div className="rounded-xl bg-white/[0.03] px-1.5 py-2">
+          <div className="rounded-xl bg-white/[0.04] px-1.5 py-2">
             <p className="text-[9.5px] text-slate-400">{UI_COPY.today.dayLabel[lang]}</p>
             <p className="mt-0.5 truncate text-[11px] font-medium text-[#F8FAFC]">
               {selectedLunar.canChiDay[lang]}
             </p>
           </div>
-          <div className="rounded-xl bg-white/[0.03] px-1.5 py-2">
+          <div className="rounded-xl bg-white/[0.04] px-1.5 py-2">
             <p className="text-[9.5px] text-slate-400">{UI_COPY.today.solarTermLabel[lang]}</p>
             <p className="mt-0.5 truncate text-[11px] font-medium text-[#F8FAFC]">
               {selectedLunar.solarTerm.name[lang]}
@@ -271,6 +332,77 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           </div>
         </div>
 
+        {/* Traditional Almanac (Hoàng Đạo / Hắc Đạo & 12 Trực) */}
+        <div className="space-y-3 border-t border-white/[0.07] pt-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[10.5px] font-semibold uppercase tracking-wide text-slate-300">
+              {UI_COPY.calendar.energySectionLabel[lang]}
+            </p>
+            <span className="text-[10.5px] text-slate-400">
+              {UI_COPY.calendar.starPrefix[lang]}: {selectedEnergy.starName[lang]}
+            </span>
+          </div>
+
+          <div
+            className={`flex items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 text-[12.5px] font-semibold ${
+              selectedEnergy.isHoangDao
+                ? 'border-[#EAB308]/45 bg-[#EAB308]/[0.12] text-[#FDE68A]'
+                : 'border-indigo-300/35 bg-indigo-400/[0.12] text-indigo-200'
+            }`}
+          >
+            <Sun
+              className={`h-4 w-4 shrink-0 ${
+                selectedEnergy.isHoangDao ? 'text-[#EAB308]' : 'text-indigo-300'
+              }`}
+              strokeWidth={1.8}
+            />
+            <span>{selectedEnergy.statusTitle[lang]}</span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-2.5">
+            {/* Favorable Activities Tags */}
+            <div className="rounded-2xl border border-emerald-400/20 bg-emerald-400/[0.055] p-3">
+              <p className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-200">
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-300" strokeWidth={1.8} />
+                <span>{UI_COPY.calendar.favorableLabel[lang]}</span>
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                {selectedEnergy.favorable.map((item, idx) => (
+                  <span
+                    key={idx}
+                    className="inline-flex items-center rounded-lg border border-emerald-400/25 bg-emerald-400/[0.1] px-2.5 py-1 text-[11.5px] font-medium leading-snug text-emerald-100"
+                  >
+                    {item[lang]}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Activities to Avoid Tags */}
+            <div className="rounded-2xl border border-rose-400/20 bg-rose-400/[0.05] p-3">
+              <p className="flex items-center gap-1.5 text-[11px] font-semibold text-rose-200">
+                <MinusCircle className="h-3.5 w-3.5 shrink-0 text-rose-300" strokeWidth={1.8} />
+                <span>{UI_COPY.calendar.avoidLabel[lang]}</span>
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                {selectedEnergy.avoid.map((item, idx) => (
+                  <span
+                    key={idx}
+                    className="inline-flex items-center rounded-lg border border-rose-400/25 bg-rose-400/[0.1] px-2.5 py-1 text-[11.5px] font-medium leading-snug text-rose-100"
+                  >
+                    {item[lang]}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <p className="text-[10.5px] italic leading-relaxed text-slate-400">
+            {UI_COPY.calendar.energyGentleNote[lang]}
+          </p>
+        </div>
+
+        {/* Dreams on this Date */}
         <div className="border-t border-white/[0.07] pt-3">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-medium text-slate-300">
