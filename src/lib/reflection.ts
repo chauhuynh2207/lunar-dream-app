@@ -25,7 +25,7 @@ export const REFLECTION_DISCLAIMER: BilingualText = {
 };
 
 /**
- * High-precision trigger phrases for all 58 dream symbols.
+ * High-precision trigger phrases for all 83 dream symbols.
  */
 const SYMBOL_TRIGGERS: Record<string, string[]> = {
   water: ['nước', 'biển', 'đại dương', 'sóng', 'bơi', 'hồ nước', 'nước đục', 'water', 'sea', 'ocean', 'wave', 'waves', 'swim', 'swimming'],
@@ -109,6 +109,106 @@ const SYMBOL_TRIGGERS: Record<string, string[]> = {
   sym_066: [
     'trẻ em', 'em bé', 'đứa trẻ', 'đứa bé', 'con nít', 'trẻ nhỏ', 'bé sơ sinh', 'ẵm bé', 'bế em bé', 'tiếng khóc trẻ',
     'child', 'children', 'baby', 'infant', 'newborn', 'toddler', 'kid', 'inner child',
+  ],
+  sym_067: [
+    'khóc lóc', 'khóc', 'nước mắt', 'bật khóc', 'khóc nức nở', 'òa khóc', 'rơi lệ', 'khóc thầm', 'rưng rưng', 'nghẹn ngào',
+    'crying', 'cry', 'cried', 'tears', 'weeping', 'sobbing', 'sob', 'shedding tears', 'burst into tears',
+  ],
+  sym_068: [
+    'cười lớn', 'cười đùa', 'cười vang', 'vui vẻ', 'niềm vui', 'phá lên cười', 'mỉm cười', 'tiếng cười', 'cười sảng khoái', 'hạnh phúc',
+    'laughing', 'laughter', 'laugh', 'laughed', 'joy', 'joyful', 'giggling', 'delighted', 'smiling',
+  ],
+  sym_069: [
+    'la hét không ra tiếng', 'hét không ra tiếng', 'không ra tiếng', 'mất tiếng', 'la hét', 'hét không được', 'kêu cứu không ra tiếng', 'nghẹn giọng', 'ú ớ', 'không nói được',
+    'screaming without sound', 'muted scream', 'cannot scream', 'voiceless', 'no voice', 'trying to scream', 'unable to scream', 'lost voice',
+  ],
+  sym_070: [
+    'đám cưới', 'kết hôn', 'lễ cưới', 'hôn lễ', 'cô dâu', 'chú rể', 'lấy chồng', 'lấy vợ', 'nhẫn cưới', 'váy cưới',
+    'wedding', 'marriage', 'getting married', 'marry', 'bride', 'groom', 'wedding ring', 'wedding dress', 'ceremony',
+  ],
+  sym_071: [
+    'mang thai', 'có bầu', 'bầu bí', 'có thai', 'sinh nở', 'sinh con', 'đẻ con', 'chuyển dạ', 'thai nhi', 'cái thai',
+    'pregnancy', 'pregnant', 'giving birth', 'give birth', 'childbirth', 'in labor', 'expecting a baby', 'baby bump',
+  ],
+  sym_072: [
+    'chia tay', 'ly biệt', 'ly hôn', 'bị chia tay', 'kết thúc mối quan hệ', 'đoạn tuyệt', 'tiễn biệt', 'tạm biệt', 'rời xa',
+    'breakup', 'break up', 'broke up', 'separation', 'divorce', 'parting ways', 'farewell', 'ending relationship',
+  ],
+  sym_073: [
+    'đám đông', 'nơi công cộng', 'chỗ đông người', 'chen lấn', 'phố đông', 'chợ búa', 'trung tâm thương mại', 'quảng trường', 'người đông',
+    'crowd', 'crowds', 'crowded', 'public place', 'busy street', 'surrounded by people', 'plaza', 'marketplace',
+  ],
+  sym_074: [
+    'khỏa thân', 'trần truồng', 'không mặc quần áo', 'quên mặc đồ', 'thiếu vải', 'lộ hàng', 'hở hang', 'lộ khuyết điểm', 'xấu hổ trước đám đông',
+    'naked in public', 'naked', 'nude', 'no clothes', 'undressed', 'without clothes', 'exposed in public', 'unclothed',
+  ],
+  sym_075: [
+    'cắt tóc', 'tóc rụng', 'rụng tóc', 'cạo đầu', 'hói đầu', 'cắt phăng tóc', 'mất tóc', 'tóc bạc', 'đổi kiểu tóc',
+    'cutting hair', 'cut my hair', 'cutting my hair', 'haircut', 'hair loss', 'falling hair', 'hair was falling', 'hair falling', 'losing hair', 'losing my hair', 'hair falling out', 'shaving head', 'bald',
+  ],
+  sym_076: [
+    'bàn tay bị thương', 'tay bị thương', 'đứt tay', 'gãy tay', 'đau tay', 'bỏng tay', 'mất tay', 'đôi tay', 'bàn tay', 'run tay', 'vết thương ở tay',
+    'injured hand', 'broken hand', 'cut hand', 'hurt hand', 'bleeding hand', 'losing hand', 'shaking hands', 'hands',
+  ],
+  sym_077: [
+    'mất thị lực', 'mù lòa', 'không nhìn thấy', 'mắt mờ', 'đau mắt', 'mù mắt', 'đôi mắt', 'mù', 'mù loà', 'nhắm mắt',
+    'blindness', 'blind', 'blurred vision', 'cannot see', 'losing sight', 'eye injury', 'eyes',
+  ],
+  sym_078: [
+    'bị trói', 'trói buộc', 'tê liệt', 'không cử động được', 'bóng đè', 'cứng đờ', 'bất động', 'bị giam giữ', 'không nhúc nhích được',
+    'tied up', 'bound', 'paralyzed', 'sleep paralysis', 'cannot move', 'immobilized', 'unable to move', 'restrained',
+  ],
+  sym_079: [
+    'đánh nhau', 'xung đột', 'cãi nhau', 'ẩu đả', 'xô xát', 'tranh cãi', 'đánh đấm', 'gây gổ', 'đấu tranh', 'đối đầu',
+    'fighting', 'fight', 'conflict', 'argument', 'arguing', 'brawl', 'confrontation', 'clash', 'punch',
+  ],
+  sym_080: [
+    'ôm ấp', 'được ôm', 'ôm chặt', 'vòng tay', 'che chở', 'vỗ về', 'an ủi', 'dựa vào vai', 'được bảo vệ', 'ôm',
+    'hugging', 'hug', 'embrace', 'embraced', 'being hugged', 'held', 'comforted', 'sheltered', 'warm arms',
+  ],
+  sym_081: [
+    'người lạ mặt', 'người lạ', 'bóng người', 'bóng đen', 'kẻ lạ mặt', 'không rõ mặt', 'người vô diện', 'nhân vật lạ',
+    'stranger', 'strangers', 'shadow figure', 'dark figure', 'faceless person', 'unknown person', 'silhouette',
+  ],
+  sym_082: [
+    'thầy cô', 'giáo viên', 'cô giáo', 'thầy giáo', 'người hướng dẫn', 'sư phụ', 'cố vấn', 'giảng viên', 'mentor',
+    'teacher', 'teachers', 'mentor', 'coach', 'professor', 'instructor', 'tutor', 'wise guide',
+  ],
+  sym_083: [
+    'sếp', 'cấp trên', 'giám đốc', 'quản lý', 'lãnh đạo', 'người có quyền lực', 'ông chủ', 'bà chủ', 'bị sếp mắng',
+    'boss', 'manager', 'authority figure', 'supervisor', 'director', 'ceo', 'employer', 'leader',
+  ],
+  sym_084: [
+    'bạn cũ', 'bạn thời thơ ấu', 'bạn hồi nhỏ', 'bạn cấp 1', 'bạn cấp 2', 'bạn cấp 3', 'bạn đại học', 'gặp lại bạn cũ', 'tri kỷ cũ',
+    'old friend', 'childhood friend', 'former friend', 'school friend', 'classmate', 'best friend from past', 'childhood peer',
+  ],
+  sym_085: [
+    'người thân đã khuất', 'người đã khuất', 'người đã mất', 'ông bà đã mất', 'cha mẹ đã mất', 'bố đã mất', 'mẹ đã mất', 'người quá cố', 'hương linh',
+    'deceased loved one', 'passed away', 'late grandmother', 'late grandfather', 'late parent', 'lost loved one', 'departed', 'dead relative',
+  ],
+  sym_086: [
+    'bị lạc giữa thành phố', 'thành phố lạ', 'khu phố lạ', 'đi lạc', 'lạc đường', 'bị lạc', 'lạc lối', 'lạc giữa phố', 'mê cung đường phố',
+    'lost in a city', 'getting lost', 'unfamiliar city', 'wandering lost', 'lost direction', 'city maze', 'lost in town',
+  ],
+  sym_087: [
+    'quên đường về nhà', 'không tìm thấy đường về nhà', 'lạc đường về nhà', 'không nhớ nhà ở đâu', 'tìm nhà mãi không thấy', 'mất đường về',
+    'forgetting the way home', 'forgot the way home', 'forgot way home', 'cannot find home', 'lost way home', 'searching for home', 'way back home', 'no way home',
+  ],
+  sym_088: [
+    'bị bỏ rơi', 'cô đơn', 'bị bỏ lại', 'một mình', 'bị lãng quên', 'mọi người bỏ đi', 'lủi thủi', 'trơ trọi', 'lẻ loi', 'cô độc',
+    'left behind', 'abandoned', 'abandonment', 'loneliness', 'lonely', 'forgotten', 'left out', 'isolated', 'deserted',
+  ],
+  sym_089: [
+    'cứu người', 'được giải cứu', 'giải cứu', 'được cứu', 'cứu sống', 'thoát nạn', 'giúp người gặp nạn', 'kéo lên khỏi nguy hiểm',
+    'rescuing someone', 'being saved', 'rescue', 'rescued', 'saved', 'saving a life', 'pulled to safety',
+  ],
+  sym_090: [
+    'nói chuyện trước đám đông', 'diễn thuyết', 'thuyết trình', 'phát biểu', 'lên sân khấu', 'cầm micro', 'đứng trước lớp', 'quên lời khi phát biểu', 'nói lắp',
+    'public speaking', 'speech', 'presentation', 'on stage', 'microphone', 'addressing crowd', 'stage fright', 'forgetting lines',
+  ],
+  sym_091: [
+    'ăn uống', 'bữa tiệc', 'tiệc tùng', 'ăn ngon', 'bàn tiệc', 'ăn cơm cùng nhau', 'cỗ bàn', 'no nê', 'đói khát', 'ăn một mình',
+    'eating', 'feast', 'feasting', 'banquet', 'party', 'meal', 'dinner table', 'sharing food', 'dining',
   ],
 };
 
@@ -527,6 +627,31 @@ const SYMBOL_AXIS: Record<string, PsychAxis> = {
   sym_064: 'emotion',
   sym_065: 'structure',
   sym_066: 'bond',
+  sym_067: 'emotion',
+  sym_068: 'vitality',
+  sym_069: 'pressure',
+  sym_070: 'bond',
+  sym_071: 'vitality',
+  sym_072: 'bond',
+  sym_073: 'bond',
+  sym_074: 'pressure',
+  sym_075: 'structure',
+  sym_076: 'pressure',
+  sym_077: 'insight',
+  sym_078: 'pressure',
+  sym_079: 'pressure',
+  sym_080: 'bond',
+  sym_081: 'insight',
+  sym_082: 'direction',
+  sym_083: 'structure',
+  sym_084: 'bond',
+  sym_085: 'bond',
+  sym_086: 'direction',
+  sym_087: 'direction',
+  sym_088: 'emotion',
+  sym_089: 'vitality',
+  sym_090: 'pressure',
+  sym_091: 'vitality',
 };
 
 const AXIS_LABEL: Record<PsychAxis, BilingualText> = {
@@ -671,9 +796,17 @@ const STRESS_SYMBOL_IDS = new Set([
   'sym_060',
   'sym_063',
   'sym_064',
+  'sym_069',
+  'sym_074',
+  'sym_076',
+  'sym_078',
+  'sym_079',
+  'sym_086',
+  'sym_087',
+  'sym_090',
 ]);
 
-const LOSS_OR_REUNION_IDS = new Set(['sym_062', 'sym_065']);
+const LOSS_OR_REUNION_IDS = new Set(['sym_062', 'sym_065', 'sym_072', 'sym_085', 'sym_088']);
 
 const MINDFUL_PRACTICES: Record<MindfulPractice['id'], MindfulPractice> = {
   breath_478: {
@@ -783,7 +916,7 @@ function selectMindfulPractice(
 }
 
 /**
- * Scan dream title & content across all 58 symbols in DREAM_SYMBOLS.
+ * Scan dream title & content across all 83 symbols in DREAM_SYMBOLS.
  */
 export function detectSymbolsFromText(title: string, content: string): string[] {
   const combined = `${title} ${content}`.toLowerCase();
@@ -1101,8 +1234,8 @@ function buildHolisticConclusion(
         : `Plain phrasing plus ${moodBrief.en} reflects everyday memory consolidation without needing dramatic archetype imagery.`;
 
     bigPicture = {
-      vi: `Câu chuyện này mang dấu ấn trải nghiệm cá nhân rất riêng nên nằm ngoài 58 biểu tượng phổ biến trong từ điển. ${toneVi} Trong trị liệu Gestalt, chính cảm giác cơ thể và chi tiết phụ bạn nhớ rõ nhất lại giữ chìa khóa thật sự.`,
-      en: `This narrative carries personal imagery outside our 58 common symbols. ${toneEn} In Gestalt work, the bodily shift and the oddest background detail you still recall hold the real clue.`,
+      vi: `Câu chuyện này mang dấu ấn trải nghiệm cá nhân rất riêng nên nằm ngoài 83 biểu tượng phổ biến trong từ điển. ${toneVi} Trong trị liệu Gestalt, chính cảm giác cơ thể và chi tiết phụ bạn nhớ rõ nhất lại giữ chìa khóa thật sự.`,
+      en: `This narrative carries personal imagery outside our 83 common symbols. ${toneEn} In Gestalt work, the bodily shift and the oddest background detail you still recall hold the real clue.`,
     };
   }
 

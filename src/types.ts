@@ -8,7 +8,8 @@ export type SymbolCategory =
   | 'celestial'
   | 'architecture'
   | 'objects'
-  | 'sensations';
+  | 'sensations'
+  | 'people';
 
 export interface BilingualText {
   vi: string;
