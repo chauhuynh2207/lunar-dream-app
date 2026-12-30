@@ -16,6 +16,7 @@ const CATEGORIES: Array<'all' | SymbolCategory> = [
   'all',
   'people',
   'wildlife',
+  'spaces',
   'nature',
   'elements',
   'celestial',

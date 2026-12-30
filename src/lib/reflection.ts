@@ -25,7 +25,7 @@ export const REFLECTION_DISCLAIMER: BilingualText = {
 };
 
 /**
- * High-precision trigger phrases for all 108 dream symbols.
+ * High-precision trigger phrases for all 133 dream symbols.
  */
 const SYMBOL_TRIGGERS: Record<string, string[]> = {
   water: ['nước', 'biển', 'đại dương', 'sóng', 'bơi', 'hồ nước', 'nước đục', 'water', 'sea', 'ocean', 'wave', 'waves', 'swim', 'swimming'],
@@ -309,6 +309,106 @@ const SYMBOL_TRIGGERS: Record<string, string[]> = {
   sym_116: [
     'ngọn gió lớn', 'gió lớn', 'lốc xoáy', 'bão gió', 'gió cuốn', 'cơn lốc', 'vòi rồng', 'gió mạnh', 'gió thổi bay',
     'strong wind', 'tornado', 'whirlwind', 'cyclone', 'gale', 'windstorm', 'swept away', 'fierce wind',
+  ],
+  sym_117: [
+    'lái xe ô tô', 'lái ô tô', 'xe hơi', 'mất phanh xe', 'mất phanh', 'đứt thắng', 'không thắng được', 'xe lao dốc', 'xe mất lái', 'tai nạn xe', 'ô tô',
+    'driving a car', 'driving', 'car', 'failing brakes', 'no brakes', 'runaway car', 'losing control', 'steering wheel', 'car crash',
+  ],
+  sym_118: [
+    'đi xe máy', 'chạy xe máy', 'xe máy', 'đi xe đạp', 'xe đạp', 'đạp xe', 'xe tay ga', 'đứt xích xe', 'xe đạp hỏng',
+    'riding a motorbike', 'motorbike', 'motorcycle', 'bicycle', 'bike', 'cycling', 'flat tire', 'broken chain',
+  ],
+  sym_119: [
+    'thang máy rơi', 'thang máy đi lên', 'thang máy', 'kẹt thang máy', 'thang máy hỏng', 'thang máy trôi', 'thang máy kẹt',
+    'elevator falling', 'rising elevator', 'stuck in elevator', 'elevator', 'lift', 'elevator crash', 'plummeting lift',
+  ],
+  sym_120: [
+    'máy bay cất cánh', 'máy bay rơi', 'máy bay hạ cánh', 'máy bay', 'đi máy bay', 'trễ chuyến bay', 'chuyến bay', 'tai nạn máy bay',
+    'airplane takeoff', 'plane crash', 'airplane', 'plane', 'missed flight', 'flying on plane', 'flight', 'plane landing',
+  ],
+  sym_121: [
+    'con thuyền', 'chiếc thuyền', 'chèo thuyền', 'lênh đênh trên biển', 'lênh đênh', 'thuyền buồm', 'tàu thủy', 'chìm thuyền', 'thuyền',
+    'boat', 'sailing', 'drifting at sea', 'rowing boat', 'sailboat', 'sinking boat', 'ship', 'ocean voyage',
+  ],
+  sym_122: [
+    'điện thoại hỏng', 'không gọi được', 'mất sóng', 'vỡ màn hình', 'bấm sai số', 'hết pin', 'không liên lạc được', 'điện thoại bị hỏng',
+    'broken phone', 'cannot dial', 'no signal', 'cracked screen', 'dead battery', 'unable to call', 'phone not working',
+  ],
+  sym_123: [
+    'chiếc nhẫn', 'nhẫn cưới', 'trang sức', 'dây chuyền', 'vòng tay', 'mất nhẫn', 'tìm thấy nhẫn', 'đeo nhẫn', 'nhẫn',
+    'ring', 'wedding ring', 'jewelry', 'necklace', 'bracelet', 'lost ring', 'wearing ring', 'heirloom',
+  ],
+  sym_124: [
+    'quần áo mới', 'quần áo rách', 'đồ cũ', 'thay đồ', 'thử đồ', 'áo bẩn', 'mặc đồ rách', 'áo mới', 'váy đẹp', 'trang phục',
+    'new clothes', 'torn clothes', 'changing clothes', 'ragged clothes', 'outfit', 'wardrobe', 'stained clothes',
+  ],
+  sym_125: [
+    'đôi giày', 'mất giày', 'giày mới', 'giày rách', 'đi chân đất', 'mang giày chật', 'lạc giày', 'dép đứt quai', 'giày',
+    'shoes', 'losing shoes', 'lost shoes', 'new shoes', 'barefoot', 'tight shoes', 'broken shoe', 'footwear',
+  ],
+  sym_126: [
+    'chiếc giường', 'phòng ngủ', 'cái giường', 'giường ngủ', 'chăn gối', 'nằm ngủ', 'giường bừa bộn', 'phòng riêng',
+    'bed', 'bedroom', 'mattress', 'pillow', 'blanket', 'messy bed', 'cozy bedroom',
+  ],
+  sym_127: [
+    'nhà bếp', 'nấu ăn', 'căn bếp', 'bếp lửa', 'nấu cơm', 'bếp bừa bộn', 'nồi chảo', 'chuẩn bị món ăn',
+    'kitchen', 'cooking', 'stove', 'preparing food', 'messy kitchen', 'baking', 'pot', 'pan',
+  ],
+  sym_128: [
+    'bàn thờ', 'ngôi chùa', 'chùa chiền', 'nhà thờ', 'đền miếu', 'thắp hương', 'linh thiêng', 'cầu nguyện', 'ngôi đền', 'chùa',
+    'temple', 'sanctuary', 'church', 'altar', 'sacred space', 'praying', 'shrine', 'monastery',
+  ],
+  sym_129: [
+    'nghĩa trang', 'nghĩa địa', 'quan tài', 'ngôi mộ', 'mộ phần', 'đám ma', 'chôn cất', 'phần mộ', 'bia mộ', 'tang lễ',
+    'cemetery', 'graveyard', 'coffin', 'grave', 'funeral', 'tomb', 'burial',
+  ],
+  sym_130: [
+    'bệnh viện', 'bác sĩ', 'phòng khám', 'cấp cứu', 'y tá', 'chữa bệnh', 'thuốc men', 'giường bệnh', 'khám bệnh',
+    'hospital', 'doctor', 'clinic', 'nurse', 'medical treatment', 'emergency room', 'patient', 'recovery',
+  ],
+  sym_131: [
+    'trường học', 'lớp học cũ', 'trường cũ', 'bàn học', 'bảng đen', 'hành lang trường', 'giờ học', 'đồng phục', 'lớp học',
+    'school', 'old classroom', 'classroom', 'desk', 'chalkboard', 'school hallway', 'student', 'campus',
+  ],
+  sym_132: [
+    'văn phòng', 'nơi làm việc', 'công ty', 'bàn làm việc', 'phòng họp', 'đồng nghiệp', 'tăng ca', 'văn phòng cũ', 'chỗ làm',
+    'office', 'workplace', 'company', 'meeting room', 'coworkers', 'overtime', 'work desk', 'work stress',
+  ],
+  sym_133: [
+    'sân bay', 'bến xe', 'nhà ga', 'ga tàu', 'phòng chờ', 'cửa lên máy bay', 'chờ xe', 'khởi hành', 'nhà chờ',
+    'airport', 'bus terminal', 'train station', 'departure gate', 'waiting room', 'transit', 'missed bus',
+  ],
+  sym_134: [
+    'chiếc vali', 'vali', 'hành lý nặng', 'hành lý', 'kéo vali', 'mất hành lý', 'đóng vali', 'túi xách nặng', 'gánh nặng hành trang',
+    'suitcase', 'heavy luggage', 'luggage', 'baggage', 'packing suitcase', 'lost luggage', 'carrying bags',
+  ],
+  sym_135: [
+    'bức thư', 'lá thư', 'tin nhắn bí mật', 'phong bì', 'mở thư', 'đọc thư', 'mật thư', 'lời nhắn bí ẩn', 'nhận thư',
+    'letter', 'secret message', 'envelope', 'reading a letter', 'hidden note', 'mystery message',
+  ],
+  sym_136: [
+    'bức ảnh cũ', 'ảnh cũ', 'album ảnh', 'tấm hình cũ', 'hình kỷ niệm', 'ảnh gia đình', 'xem lại ảnh cũ', 'bức hình cũ',
+    'old photograph', 'old photo', 'photo album', 'vintage picture', 'old photos', 'looking at old photos',
+  ],
+  sym_137: [
+    'món quà', 'hộp bí mật', 'nhận quà', 'tặng quà', 'mở quà', 'gói quà', 'hộp đóng kín', 'quà bất ngờ', 'hộp khóa',
+    'gift', 'present', 'mystery box', 'opening a gift', 'wrapped box', 'surprise gift', 'locked box',
+  ],
+  sym_138: [
+    'con dao', 'cái kéo', 'dao kéo', 'cắt đứt', 'lưỡi dao', 'mũi kéo', 'cắt dây', 'gọt tỉa', 'cầm dao', 'kéo',
+    'knife', 'scissors', 'blade', 'sharp knife', 'cutting ties', 'shears',
+  ],
+  sym_139: [
+    'dây xích', 'xiềng xích', 'bức tường cao', 'bức tường', 'tường rào', 'bị trói xích', 'tường chắn', 'vượt tường', 'phá tường', 'rào cản',
+    'chains', 'high wall', 'barrier wall', 'fence', 'shackles', 'chained', 'trapped behind wall', 'wall',
+  ],
+  sym_140: [
+    'ngọn đèn tắt', 'mất điện', 'cúp điện', 'đèn tắt', 'bóng đèn cháy', 'tối om', 'bật đèn không sáng', 'tối mù', 'mất nguồn sáng',
+    'power outage', 'blackout', 'lights out', 'broken lamp', 'no electricity', 'dead light bulb',
+  ],
+  sym_141: [
+    'bể bơi', 'hồ bơi', 'lặn dưới nước', 'bơi lặn', 'nín thở dưới nước', 'nước hồ trong', 'hồ sâu', 'nhảy xuống nước', 'lặn',
+    'swimming pool', 'pool', 'diving underwater', 'holding breath underwater', 'deep pool', 'diving',
   ],
 };
 
@@ -664,6 +764,86 @@ const PAIRWISE_INTERACTIONS: Record<
       en: 'You are scaling a steep aim while voluntarily carrying others’ leftover expectations. Unpacking unnecessary cargo beats pushing harder uphill.',
     },
   },
+  'sym_117+sym_122': {
+    headline: {
+      vi: 'Lái xe mất phanh & Điện thoại hỏng: Quá tải tốc độ đi kèm mất kết nối',
+      en: 'Failing Brakes & Broken Phone: Speeding Ahead Out of Reach',
+    },
+    analysis: {
+      vi: 'Hai hình ảnh này ghép thành một bức tranh rất rõ: nhịp công việc hoặc cảm xúc đang lao nhanh hơn tầm kiểm soát, trong khi bạn lại cảm thấy không ai nghe hoặc không tìm được sự trợ giúp kịp thời. Hãy chủ động giảm tốc và chuyển từ tự gồng sang lên tiếng rõ ràng.',
+      en: 'Momentum is outpacing your comfort zone while support feels unreachable. Slow down deliberately and ask for direct, real-world clarity instead of navigating solo.',
+    },
+  },
+  'sym_120+sym_133': {
+    headline: {
+      vi: 'Máy bay & Sân bay: Tâm thế chuyển giao giữa hai chương lớn',
+      en: 'Airplane & Airport: Standing Between Two Major Chapters',
+    },
+    analysis: {
+      vi: 'Giấc mơ khắc họa rõ trạng thái chờ khởi hành trước một bước ngoặt. Thay vì dằn vặt nỗi lo trễ chuyến, hãy kiểm tra gọn những việc chuẩn bị thiết thực nhất hôm nay và giữ lòng cởi mở đón chặng mới.',
+      en: 'Clearly marks a threshold between chapters. Focus on packing practical essentials rather than spiraling over boarding anxiety.',
+    },
+  },
+  'sym_133+sym_134': {
+    headline: {
+      vi: 'Sân bay & Vali nặng: Muốn đi xa nhưng còn mang theo quá nhiều chuyện cũ',
+      en: 'Airport & Heavy Luggage: Ready to Depart, Weighted by Past Cargo',
+    },
+    analysis: {
+      vi: 'Bạn đang sẵn sàng cho một bước chuyển mới nhưng hành trang cảm xúc vẫn nặng trĩu những nuối tiếc hay trách nhiệm quá hạn. Chỉ khi mạnh dạn mở vali và bỏ lại bớt thứ không còn dùng, hành trình tiếp theo mới nhẹ nhàng.',
+      en: 'New horizons beckon, yet lingering regrets and excess obligation weigh down takeoff. Repack intentionally before boarding.',
+    },
+  },
+  'sym_129+sym_124': {
+    headline: {
+      vi: 'Nghĩa trang & Quần áo mới: Khép lại quá khứ để khoác vai trò mới',
+      en: 'Cemetery & New Clothes: Honoring an Ending While Stepping Into Renewal',
+    },
+    analysis: {
+      vi: 'Một tổ hợp chuyển hóa sâu sắc: tâm trí bạn đang chính thức đặt xuống một hình ảnh cũ đã hoàn thành sứ mệnh để sẵn sàng khoác lên sự tự tin và vai trò tươi mới hơn.',
+      en: 'Deeply restorative pairing: an outdated identity quietly rests so fresher confidence and new roles can step forward cleanly.',
+    },
+  },
+  'sym_138+sym_139': {
+    headline: {
+      vi: 'Dao kéo & Dây xích: Tinh thần sẵn sàng cắt đứt rào cản kìm hãm',
+      en: 'Knife/Scissors & Chains: Decisive Readiness to Cut Old Limits',
+    },
+    analysis: {
+      vi: 'Cặp biểu tượng này khẳng định bạn đã không còn muốn cam chịu những ràng buộc gò bó nữa. Một ranh giới điềm tĩnh, dứt khoát ngay tuần này sẽ mở khóa không gian thở đáng giá.',
+      en: 'Signals genuine readiness to sever outdated restrictions. One calm, firm boundary creates immediate breathing room.',
+    },
+  },
+  'sym_131+sym_136': {
+    headline: {
+      vi: 'Trường học cũ & Bức ảnh cũ: Đối chiếu con người hôm nay với ký ức nền tảng',
+      en: 'Old Classroom & Photos: Reconciling Past Standards With Present Growth',
+    },
+    analysis: {
+      vi: 'Tiềm thức kéo bạn về điểm xuất phát để soi lại xem bạn đã tiến xa đến đâu — đồng thời nhắc rằng mình không còn cần phải sống theo “phiếu điểm” cũ của tuổi trẻ nữa.',
+      en: 'Looks back to highlight how far you have grown — freeing you from outdated rules or report cards from youth.',
+    },
+  },
+  'sym_126+sym_132': {
+    headline: {
+      vi: 'Phòng ngủ & Văn phòng: Ranh giới nghỉ ngơi bị công việc xâm lấn',
+      en: 'Bedroom & Office: Work Spillover Crowding Out True Recovery',
+    },
+    analysis: {
+      vi: 'Hai không gian vốn phải tách bạch đang đè chồng lên nhau trong mơ — tín hiệu thẳng thắn rằng não bộ không thực sự “tan ca” khi tối xuống. Thiết lập lại giờ tắt máy rõ ràng sẽ cải thiện chất lượng giấc ngủ tức thì.',
+      en: 'Two opposite spaces collapsing into one reveal thin boundaries keeping your mind clocked in overnight. Rebuilding a firm shutdown ritual restores deep rest fast.',
+    },
+  },
+  'sym_128+sym_140': {
+    headline: {
+      vi: 'Không gian linh thiêng & Mất điện: Tìm ánh sáng tĩnh lặng khi bên ngoài tạm tối',
+      en: 'Sacred Space & Blackout: Finding Quiet Inner Light Amid Uncertainty',
+    },
+    analysis: {
+      vi: 'Khi dữ kiện bên ngoài chưa sáng rõ, giấc mơ dẫn bạn vào khoảng lặng của lương tâm và giá trị lõi. Chính sự điềm tĩnh này mới là ngọn đèn bền nhất đưa bạn qua giai đoạn mờ sương.',
+      en: 'When outward answers go dim, turning quietly inward to core ethics and stillness steadies the entire path.',
+    },
+  },
 };
 
 type PsychAxis = 'structure' | 'emotion' | 'direction' | 'pressure' | 'insight' | 'bond' | 'vitality';
@@ -777,6 +957,31 @@ const SYMBOL_AXIS: Record<string, PsychAxis> = {
   sym_114: 'emotion',
   sym_115: 'vitality',
   sym_116: 'pressure',
+  sym_117: 'direction',
+  sym_118: 'direction',
+  sym_119: 'pressure',
+  sym_120: 'direction',
+  sym_121: 'emotion',
+  sym_122: 'bond',
+  sym_123: 'bond',
+  sym_124: 'structure',
+  sym_125: 'direction',
+  sym_126: 'vitality',
+  sym_127: 'vitality',
+  sym_128: 'insight',
+  sym_129: 'structure',
+  sym_130: 'vitality',
+  sym_131: 'structure',
+  sym_132: 'pressure',
+  sym_133: 'direction',
+  sym_134: 'pressure',
+  sym_135: 'insight',
+  sym_136: 'emotion',
+  sym_137: 'vitality',
+  sym_138: 'structure',
+  sym_139: 'pressure',
+  sym_140: 'insight',
+  sym_141: 'emotion',
 };
 
 const AXIS_LABEL: Record<PsychAxis, BilingualText> = {
@@ -935,9 +1140,24 @@ const STRESS_SYMBOL_IDS = new Set([
   'sym_107',
   'sym_108',
   'sym_116',
+  'sym_117',
+  'sym_119',
+  'sym_120',
+  'sym_122',
+  'sym_134',
+  'sym_139',
+  'sym_140',
 ]);
 
-const LOSS_OR_REUNION_IDS = new Set(['sym_062', 'sym_065', 'sym_072', 'sym_085', 'sym_088']);
+const LOSS_OR_REUNION_IDS = new Set([
+  'sym_062',
+  'sym_065',
+  'sym_072',
+  'sym_085',
+  'sym_088',
+  'sym_129',
+  'sym_136',
+]);
 
 const MINDFUL_PRACTICES: Record<MindfulPractice['id'], MindfulPractice> = {
   breath_478: {
@@ -1047,7 +1267,7 @@ function selectMindfulPractice(
 }
 
 /**
- * Scan dream title & content across all 108 symbols in DREAM_SYMBOLS.
+ * Scan dream title & content across all 133 symbols in DREAM_SYMBOLS.
  */
 export function detectSymbolsFromText(title: string, content: string): string[] {
   const combined = `${title} ${content}`.toLowerCase();
@@ -1365,8 +1585,8 @@ function buildHolisticConclusion(
         : `Plain phrasing plus ${moodBrief.en} reflects everyday memory consolidation without needing dramatic archetype imagery.`;
 
     bigPicture = {
-      vi: `Câu chuyện này mang dấu ấn trải nghiệm cá nhân rất riêng nên nằm ngoài 108 biểu tượng phổ biến trong từ điển. ${toneVi} Trong trị liệu Gestalt, chính cảm giác cơ thể và chi tiết phụ bạn nhớ rõ nhất lại giữ chìa khóa thật sự.`,
-      en: `This narrative carries personal imagery outside our 108 common symbols. ${toneEn} In Gestalt work, the bodily shift and the oddest background detail you still recall hold the real clue.`,
+      vi: `Câu chuyện này mang dấu ấn trải nghiệm cá nhân rất riêng nên nằm ngoài 133 biểu tượng phổ biến trong từ điển. ${toneVi} Trong trị liệu Gestalt, chính cảm giác cơ thể và chi tiết phụ bạn nhớ rõ nhất lại giữ chìa khóa thật sự.`,
+      en: `This narrative carries personal imagery outside our 133 common symbols. ${toneEn} In Gestalt work, the bodily shift and the oddest background detail you still recall hold the real clue.`,
     };
   }
 
