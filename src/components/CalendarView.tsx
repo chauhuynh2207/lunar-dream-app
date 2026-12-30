@@ -3,12 +3,20 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Compass,
   MinusCircle,
   PenLine,
+  Scale,
+  ShieldAlert,
   Sparkles,
   Sun,
 } from 'lucide-react';
-import {getDayEnergy, getDayHolidays, hasMajorHoliday} from '../lib/calendarInsights';
+import {
+  getDayEnergy,
+  getDayHolidays,
+  getZodiacCompatibility,
+  hasMajorHoliday,
+} from '../lib/calendarInsights';
 import {MOODS, UI_COPY, formatMonthTitle, formatSolarHeaderDate} from '../lib/i18n';
 import {
   formatLunarShort,
@@ -90,6 +98,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   const selectedLunar = useMemo(() => getLunarDateInfoFromIso(selectedIso), [selectedIso]);
   const selectedHolidays = useMemo(() => getDayHolidays(selectedLunar), [selectedLunar]);
   const selectedEnergy = useMemo(() => getDayEnergy(selectedLunar), [selectedLunar]);
+  const selectedZodiac = useMemo(() => getZodiacCompatibility(selectedLunar), [selectedLunar]);
   const [sy, sm, sd] = parseSolarIso(selectedIso);
   const selectedDayDreams = dreamsByIso.get(selectedIso) ?? [];
 
@@ -399,6 +408,103 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
           <p className="text-[10.5px] italic leading-relaxed text-slate-400">
             {UI_COPY.calendar.energyGentleNote[lang]}
+          </p>
+        </div>
+
+        {/* 12 Zodiac Compatibility */}
+        <div className="space-y-3 border-t border-white/[0.07] pt-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wide text-slate-300">
+              <Compass className="h-3.5 w-3.5 shrink-0 text-[#FDE68A]/90" strokeWidth={1.7} />
+              <span>{UI_COPY.calendar.zodiacSectionLabel[lang]}</span>
+            </p>
+            <span className="text-[10.5px] text-slate-400">
+              {UI_COPY.today.dayLabel[lang]} {selectedZodiac.dayChi[lang]}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-2">
+            {/* Harmonious (Lục Hợp & Tam Hợp) */}
+            <div className="rounded-2xl border border-teal-400/20 bg-teal-400/[0.055] p-3">
+              <p className="flex items-center gap-1.5 text-[11px] font-semibold text-teal-200">
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-teal-300" strokeWidth={1.8} />
+                <span>{UI_COPY.calendar.zodiacHarmonious[lang]}</span>
+              </p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {selectedZodiac.harmonious.map((item) => {
+                  const isLucHop = item.relation === 'lucHop';
+                  return (
+                    <span
+                      key={item.chiIndex}
+                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11.5px] font-medium ${
+                        isLucHop
+                          ? 'border-[#EAB308]/40 bg-[#EAB308]/[0.14] text-[#FDE68A]'
+                          : 'border-teal-300/30 bg-teal-300/[0.11] text-teal-100'
+                      }`}
+                    >
+                      <span>{item.label[lang]}</span>
+                      {isLucHop && (
+                        <span className="text-[9.5px] font-normal text-[#FDE68A]/85">
+                          ({UI_COPY.calendar.zodiacLucHopTag[lang]})
+                        </span>
+                      )}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Conflicting (Lục Xung & Tứ Hành Xung) */}
+            <div className="rounded-2xl border border-orange-300/20 bg-orange-400/[0.05] p-3">
+              <p className="flex items-center gap-1.5 text-[11px] font-semibold text-orange-200">
+                <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-orange-300" strokeWidth={1.8} />
+                <span>{UI_COPY.calendar.zodiacConflicting[lang]}</span>
+              </p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {selectedZodiac.conflicting.map((item) => {
+                  const isMain = item.relation === 'lucXung';
+                  return (
+                    <span
+                      key={item.chiIndex}
+                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11.5px] font-medium ${
+                        isMain
+                          ? 'border-orange-300/40 bg-orange-400/[0.15] text-orange-100'
+                          : 'border-purple-300/25 bg-purple-400/[0.1] text-purple-100'
+                      }`}
+                    >
+                      <span>{item.label[lang]}</span>
+                      {isMain && (
+                        <span className="text-[9.5px] font-normal text-orange-200/90">
+                          ({UI_COPY.calendar.zodiacMainConflict[lang]})
+                        </span>
+                      )}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Neutral (Bình Hòa) */}
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3">
+              <p className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-300">
+                <Scale className="h-3.5 w-3.5 shrink-0 text-slate-400" strokeWidth={1.8} />
+                <span>{UI_COPY.calendar.zodiacNeutral[lang]}</span>
+              </p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {selectedZodiac.neutral.map((item) => (
+                  <span
+                    key={item.chiIndex}
+                    className="inline-flex items-center rounded-full border border-white/12 bg-white/[0.05] px-2.5 py-1 text-[11px] text-slate-200/90"
+                  >
+                    {item.label[lang]}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <p className="text-[11px] italic leading-relaxed text-slate-400">
+            {UI_COPY.calendar.zodiacNote[lang]}
           </p>
         </div>
 

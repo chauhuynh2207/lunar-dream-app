@@ -241,6 +241,19 @@ export const UI_COPY = {
       vi: 'Tham khảo theo Lịch Vạn Niên truyền thống (12 Trực & Hoàng Đạo / Hắc Đạo).',
       en: 'Calculated offline from the traditional 12 Day Officers (Trực) & Hoàng Đạo / Hắc Đạo cycle.',
     },
+    zodiacSectionLabel: {
+      vi: 'Mức độ phù hợp với 12 Con Giáp',
+      en: '12 Zodiac Compatibility',
+    },
+    zodiacHarmonious: {vi: 'Tuổi Hợp', en: 'Harmonious'},
+    zodiacLucHopTag: {vi: 'Lục hợp', en: 'Six Harmony'},
+    zodiacConflicting: {vi: 'Tuổi Xung / Thận trọng', en: 'Conflicting / Mindful'},
+    zodiacMainConflict: {vi: 'xung chính', en: 'direct clash'},
+    zodiacNeutral: {vi: 'Tuổi Bình Hòa', en: 'Neutral'},
+    zodiacNote: {
+      vi: 'Người thuộc tuổi Hợp dễ gặp thuận lợi khi giao dịch, ký kết; tuổi Xung nên giữ bình tĩnh, tránh tranh cãi hoặc quyết định vội vàng.',
+      en: 'Harmonious signs enjoy smoother interactions today; conflicting signs should stay mindful and avoid hasty decisions.',
+    },
     selectedDayDreams: {vi: 'Giấc mơ trong ngày', en: 'Dreams on this date'},
     noDreamsDay: {
       vi: 'Chưa có giấc mơ nào trong ngày này.',

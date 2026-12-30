@@ -344,3 +344,106 @@ export function getDayEnergy(lunar: LunarDateInfo): DayEnergyInfo {
     avoid: truc.avoid,
   };
 }
+
+export interface ZodiacItem {
+  chiIndex: number;
+  label: BilingualText;
+  relation?: 'lucHop' | 'tamHop' | 'lucXung' | 'tuHanhXung';
+}
+
+export interface ZodiacCompatibility {
+  dayChi: BilingualText;
+  harmonious: ZodiacItem[];
+  conflicting: ZodiacItem[];
+  neutral: ZodiacItem[];
+}
+
+const ZODIAC_CHI: BilingualText[] = [
+  {vi: 'Tý', en: 'Rat (Tý)'},
+  {vi: 'Sửu', en: 'Ox (Sửu)'},
+  {vi: 'Dần', en: 'Tiger (Dần)'},
+  {vi: 'Mão', en: 'Cat (Mão)'},
+  {vi: 'Thìn', en: 'Dragon (Thìn)'},
+  {vi: 'Tỵ', en: 'Snake (Tỵ)'},
+  {vi: 'Ngọ', en: 'Horse (Ngọ)'},
+  {vi: 'Mùi', en: 'Goat (Mùi)'},
+  {vi: 'Thân', en: 'Monkey (Thân)'},
+  {vi: 'Dậu', en: 'Rooster (Dậu)'},
+  {vi: 'Tuất', en: 'Dog (Tuất)'},
+  {vi: 'Hợi', en: 'Pig (Hợi)'},
+];
+
+// Luc Hop (Six Harmonies) pairs: dayChi -> partnerChi
+const LUC_HOP: number[] = [1, 0, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2];
+
+// Tam Hop (Three Harmonies) triads: dayChi -> [otherTwo]
+const TAM_HOP: Record<number, [number, number]> = {
+  0: [8, 4],   // Tý -> Thân, Thìn
+  1: [5, 9],   // Sửu -> Tỵ, Dậu
+  2: [6, 10],  // Dần -> Ngọ, Tuất
+  3: [11, 7],  // Mão -> Hợi, Mùi
+  4: [8, 0],   // Thìn -> Thân, Tý
+  5: [9, 1],   // Tỵ -> Dậu, Sửu
+  6: [2, 10],  // Ngọ -> Dần, Tuất
+  7: [11, 3],  // Mùi -> Hợi, Mão
+  8: [0, 4],   // Thân -> Tý, Thìn
+  9: [5, 1],   // Dậu -> Tỵ, Sửu
+  10: [2, 6],  // Tuất -> Dần, Ngọ
+  11: [3, 7],  // Hợi -> Mão, Mùi
+};
+
+// Tu Hanh Xung (Four Clashes): [lucXung (direct clash), other1, other2]
+const XUNG_MAP: Record<number, [number, number, number]> = {
+  0: [6, 3, 9],   // Tý -> Ngọ (xung chính), Mão, Dậu
+  1: [7, 4, 10],  // Sửu -> Mùi (xung chính), Thìn, Tuất
+  2: [8, 5, 11],  // Dần -> Thân (xung chính), Tỵ, Hợi
+  3: [9, 0, 6],   // Mão -> Dậu (xung chính), Tý, Ngọ
+  4: [10, 1, 7],  // Thìn -> Tuất (xung chính), Sửu, Mùi
+  5: [11, 2, 8],  // Tỵ -> Hợi (xung chính), Dần, Thân
+  6: [0, 3, 9],   // Ngọ -> Tý (xung chính), Mão, Dậu
+  7: [1, 4, 10],  // Mùi -> Sửu (xung chính), Thìn, Tuất
+  8: [2, 5, 11],  // Thân -> Dần (xung chính), Tỵ, Hợi
+  9: [3, 0, 6],   // Dậu -> Mão (xung chính), Tý, Ngọ
+  10: [4, 1, 7],  // Tuất -> Thìn (xung chính), Sửu, Mùi
+  11: [5, 2, 8],  // Hợi -> Tỵ (xung chính), Dần, Thân
+};
+
+/**
+ * Compute traditional 12 Zodiac compatibility relative to the Day's Earthly Branch:
+ * - Harmonious (3 signs): Luc Hop + Tam Hop
+ * - Conflicting (3 signs): Luc Xung (direct clash) + remaining Tu Hanh Xung
+ * - Neutral (6 signs): all remaining signs
+ */
+export function getZodiacCompatibility(lunar: LunarDateInfo): ZodiacCompatibility {
+  const dayChiIdx = (lunar.jd + 1) % 12;
+
+  const lucHopIdx = LUC_HOP[dayChiIdx];
+  const [tam1, tam2] = TAM_HOP[dayChiIdx];
+  const harmonious: ZodiacItem[] = [
+    {chiIndex: lucHopIdx, label: ZODIAC_CHI[lucHopIdx], relation: 'lucHop'},
+    {chiIndex: tam1, label: ZODIAC_CHI[tam1], relation: 'tamHop'},
+    {chiIndex: tam2, label: ZODIAC_CHI[tam2], relation: 'tamHop'},
+  ];
+
+  const [lucXungIdx, xung1, xung2] = XUNG_MAP[dayChiIdx];
+  const conflicting: ZodiacItem[] = [
+    {chiIndex: lucXungIdx, label: ZODIAC_CHI[lucXungIdx], relation: 'lucXung'},
+    {chiIndex: xung1, label: ZODIAC_CHI[xung1], relation: 'tuHanhXung'},
+    {chiIndex: xung2, label: ZODIAC_CHI[xung2], relation: 'tuHanhXung'},
+  ];
+
+  const used = new Set([lucHopIdx, tam1, tam2, lucXungIdx, xung1, xung2]);
+  const neutral: ZodiacItem[] = [];
+  for (let i = 0; i < 12; i++) {
+    if (!used.has(i)) {
+      neutral.push({chiIndex: i, label: ZODIAC_CHI[i]});
+    }
+  }
+
+  return {
+    dayChi: ZODIAC_CHI[dayChiIdx],
+    harmonious,
+    conflicting,
+    neutral,
+  };
+}
