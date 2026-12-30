@@ -11,7 +11,8 @@ export type SymbolCategory =
   | 'sensations'
   | 'people'
   | 'wildlife'
-  | 'spaces';
+  | 'spaces'
+  | 'relationships';
 
 export interface BilingualText {
   vi: string;

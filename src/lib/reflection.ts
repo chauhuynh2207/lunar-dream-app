@@ -25,7 +25,7 @@ export const REFLECTION_DISCLAIMER: BilingualText = {
 };
 
 /**
- * High-precision trigger phrases for all 133 dream symbols.
+ * High-precision trigger phrases for all 158 dream symbols.
  */
 const SYMBOL_TRIGGERS: Record<string, string[]> = {
   water: ['nước', 'biển', 'đại dương', 'sóng', 'bơi', 'hồ nước', 'nước đục', 'water', 'sea', 'ocean', 'wave', 'waves', 'swim', 'swimming'],
@@ -409,6 +409,106 @@ const SYMBOL_TRIGGERS: Record<string, string[]> = {
   sym_141: [
     'bể bơi', 'hồ bơi', 'lặn dưới nước', 'bơi lặn', 'nín thở dưới nước', 'nước hồ trong', 'hồ sâu', 'nhảy xuống nước', 'lặn',
     'swimming pool', 'pool', 'diving underwater', 'holding breath underwater', 'deep pool', 'diving',
+  ],
+  sym_142: [
+    'người yêu cũ', 'ny cũ', 'tình cũ', 'gặp lại người yêu cũ', 'nhắn tin với người yêu cũ', 'nối lại tình xưa', 'bạn trai cũ', 'bạn gái cũ', 'chồng cũ', 'vợ cũ',
+    'ex-partner', 'ex boyfriend', 'ex-boyfriend', 'ex girlfriend', 'ex-girlfriend', 'my ex', 'ex returning', 'former lover', 'old flame', 'getting back together with ex',
+  ],
+  sym_143: [
+    'ngoại tình', 'bị phản bội', 'người yêu ngoại tình', 'chồng ngoại tình', 'vợ ngoại tình', 'cắm sừng', 'lừa dối tình cảm', 'bắt quả tang ngoại tình', 'phản bội trong mơ',
+    'infidelity', 'cheating', 'cheated on me', 'cheated on', 'unfaithful partner', 'affair', 'having an affair', 'betrayed by my partner', 'betrayal',
+  ],
+  sym_144: [
+    'cãi vã với cha mẹ', 'cãi nhau với bố mẹ', 'cãi mẹ', 'cãi bố', 'cãi cha mẹ', 'cãi nhau với mẹ', 'cãi nhau với bố', 'bất đồng với ba mẹ', 'mâu thuẫn gia đình', 'giận bố mẹ', 'cãi nhau với ba mẹ',
+    'arguing with parents', 'argued with my parents', 'argued with parents', 'fight with mom', 'fought with mom', 'fight with dad', 'fought with dad', 'yelling at parents', 'family argument', 'conflict with parents',
+  ],
+  sym_145: [
+    'bế em bé', 'ẵm em bé', 'cho con bú', 'chăm bé', 'ru con', 'bé sơ sinh', 'ôm em bé', 'bồng con', 'bế đứa trẻ', 'nuôi dưỡng trẻ nhỏ',
+    'holding a baby', 'held a baby', 'nursing baby', 'nursing a baby', 'breastfeeding', 'cradling newborn', 'cradling a baby', 'caring for infant', 'caring for a baby',
+  ],
+  sym_146: [
+    'gặp người nổi tiếng', 'người nổi tiếng', 'thần tượng', 'chụp ảnh với idol', 'nói chuyện với người nổi tiếng', 'gặp idol', 'gặp ca sĩ', 'gặp diễn viên', 'ngôi sao nổi tiếng',
+    'meeting a celebrity', 'met a celebrity', 'celebrity', 'movie star', 'famous person', 'famous singer', 'my idol', 'met an idol',
+  ],
+  sym_147: [
+    'hôn nhân với người lạ', 'cưới người lạ', 'kết hôn với người lạ', 'kết hôn với người không quen', 'lấy người lạ', 'làm lễ cưới với người xa lạ', 'cưới người xa lạ',
+    'marrying a stranger', 'married a stranger', 'wedding to a stranger', 'wedding to stranger', 'unknown spouse', 'arranged wedding', 'marrying someone i do not know',
+  ],
+  sym_148: [
+    'đám tang', 'đưa tiễn', 'tang lễ', 'viếng đám ma', 'đám ma', 'khóc trong đám tang', 'tiễn biệt', 'áo tang', 'dự đám tang',
+    'funeral', 'attending a funeral', 'mourning', 'funeral procession', 'wake', 'saying farewell at funeral', 'grieving at a funeral',
+  ],
+  sym_149: [
+    'bị người thân phớt lờ', 'người thân phớt lờ', 'không ai nghe thấy mình nói', 'nói không ai nghe', 'bị làm ngơ', 'gia đình không quan tâm', 'bị phớt lờ', 'như người vô hình', 'không ai lắng nghe',
+    'ignored by family', 'family ignored me', 'ignored me', 'nobody listening', 'no one could hear me', 'nobody heard me', 'invisible to family', 'feeling unseen', 'brushed off by family',
+  ],
+  sym_150: [
+    'mối tình đầu', 'tình đầu', 'gặp lại tình đầu', 'gặp lại mối tình đầu', 'người thương đầu tiên', 'tình học trò', 'rung động đầu đời',
+    'first love', 'met my first love', 'meeting first love', 'high school sweetheart', 'young love', 'early romance',
+  ],
+  sym_151: [
+    'chăm sóc người bệnh', 'chăm người ốm', 'nuôi bệnh', 'chăm cha mẹ ốm', 'chăm mẹ ốm', 'chăm bố ốm', 'lo cho người thân bệnh', 'túc trực bệnh viện', 'chăm người bệnh',
+    'caring for someone sick', 'caring for a sick', 'took care of a sick', 'nursing a loved one', 'sick family member', 'caregiving', 'tending a patient',
+  ],
+  sym_152: [
+    'nhận được lời xin lỗi', 'nhận lời xin lỗi', 'nghe lời xin lỗi', 'được xin lỗi', 'tha thứ', 'làm lành', 'giảng hòa', 'hòa giải', 'xin lỗi tôi',
+    'receiving an apology', 'received an apology', 'apologized to me', 'apology', 'forgiveness', 'forgiving', 'forgave me', 'making amends', 'reconciliation',
+  ],
+  sym_153: [
+    'bị bạn thân phản bội', 'bạn thân phản bội', 'bạn chơi xấu', 'bị nói xấu sau lưng', 'đâm sau lưng', 'mất niềm tin bạn bè', 'bạn phản bội',
+    'betrayed by a close friend', 'betrayed by close friend', 'betrayed by my best friend', 'best friend betrayed me', 'close friend betrayal', 'backstabbed', 'broken friendship',
+  ],
+  sym_154: [
+    'bữa cơm gia đình', 'quây quần', 'ăn cơm nhà', 'mâm cơm gia đình', 'sum họp gia đình', 'họp mặt cả nhà', 'cả nhà đông đủ', 'đoàn tụ gia đình',
+    'family dinner', 'family gathering', 'dinner with family', 'meal together with family', 'family reunion dinner', 'eating dinner with my family',
+  ],
+  sym_155: [
+    'mất liên lạc với người thân', 'mất liên lạc', 'mất dấu người thân', 'không tìm thấy người thân', 'thất lạc gia đình', 'lạc mất người thân', 'không liên lạc được',
+    'losing contact with loved ones', 'lost contact with family', 'lost contact', 'separated from family', 'unable to reach family', 'cannot reach loved ones', 'missing family',
+  ],
+  sym_156: [
+    'bảo vệ người yếu thế', 'bảo vệ trẻ nhỏ', 'che chở người yếu thế', 'che chở đứa trẻ', 'đứng ra bảo vệ', 'cứu đứa bé', 'bênh vực người khác', 'bảo vệ người thân',
+    'protecting the vulnerable', 'protecting a child', 'protected a child', 'shielding a child', 'defending someone', 'standing up for the weak', 'safeguarding',
+  ],
+  sym_157: [
+    'khiêu vũ', 'nhảy cùng ai đó', 'nhảy cùng người yêu', 'nhảy đôi', 'vũ điệu xoay vòng', 'khiêu vũ vui vẻ', 'cùng nhau khiêu vũ',
+    'dancing with someone', 'danced with someone', 'slow dance', 'dancing together', 'waltz', 'partner dance',
+  ],
+  sym_158: [
+    'nắm tay đi dạo', 'nắm tay nhau', 'cầm tay nhau', 'dắt tay nhau', 'tay trong tay', 'nắm tay đi bộ', 'cùng nhau đi dạo',
+    'holding hands', 'held hands', 'walking hand in hand', 'hand in hand', 'strolling together', 'peaceful walk together',
+  ],
+  sym_159: [
+    'đứng nhìn người khác hạnh phúc', 'nhìn người khác hạnh phúc', 'đứng từ xa nhìn', 'đứng ngoài cuộc', 'nhìn người ta vui', 'cô đơn nhìn từ xa', 'người yêu với người khác',
+    'watching others from afar', 'watching others be happy', 'watched from afar', 'outsider looking in', 'feeling left out', 'standing on the sidelines',
+  ],
+  sym_160: [
+    'tranh chấp tài sản', 'chia tài sản', 'phân chia đồ đạc', 'giành giật tài sản', 'cãi nhau chia nhà', 'tranh chấp tiền bạc', 'chia gia tài', 'chia đồ đạc',
+    'dividing belongings', 'property dispute', 'splitting possessions', 'inheritance fight', 'asset conflict', 'unfair share', 'arguing over belongings',
+  ],
+  sym_161: [
+    'bị hiểu lầm', 'hiểu lầm', 'thanh minh không được', 'giải thích không ai tin', 'bị đổ oan', 'oan ức', 'nói không ai tin', 'không ai tin mình',
+    'being misunderstood', 'misunderstood', 'wrongly blamed', 'cannot explain myself', 'nobody believes me', 'no one believed me', 'unfair accusation',
+  ],
+  sym_162: [
+    'phiên bản trẻ hơn', 'chính mình hồi nhỏ', 'gặp lại mình lúc nhỏ', 'gặp lại tuổi thơ', 'nhìn thấy mình lúc nhỏ', 'đứa trẻ là mình', 'bản thân quá khứ', 'phiên bản quá khứ',
+    'younger self', 'meeting my younger self', 'met my younger self', 'younger version of myself', 'inner child', 'seeing myself as a child', 'past self',
+  ],
+  sym_163: [
+    'bị ép buộc', 'ép buộc', 'bị bắt làm', 'bắt phải làm', 'không muốn làm', 'bị áp đặt', 'cưỡng ép', 'miễn cưỡng phải làm', 'bị ép làm',
+    'being forced', 'forced me to', 'forced into something', 'coerced', 'pressured into something', 'against my will', 'pushed unwillingly',
+  ],
+  sym_164: [
+    'tặng quà', 'cho quà', 'biếu quà', 'tặng đồ cho người khác', 'trao quà', 'gửi tặng quà', 'tặng món quà',
+    'giving a gift', 'gave a gift', 'offered a gift', 'offering a present', 'giving a present', 'gave a present', 'gift giving',
+  ],
+  sym_165: [
+    'trò chuyện xuyên đêm', 'ngồi trò chuyện xuyên đêm', 'tâm sự cả đêm', 'nói chuyện khuya', 'tâm sự xuyên đêm', 'ngồi tâm sự sâu', 'nói chuyện xuyên đêm', 'tâm sự suốt đêm',
+    'late-night conversation', 'late night conversation', 'deep talk all night', 'talked all night', 'talking all night', 'heart to heart at night', 'midnight chat',
+  ],
+  sym_166: [
+    'chia tay ở sân ga', 'chia tay sân ga', 'sân ga', 'tiễn nhau ở ga tàu', 'chia tay bến xe', 'chia tay bến tàu', 'vẫy tay tạm biệt sân ga', 'tàu rời bến', 'tiễn người đi',
+    'goodbye at a station', 'goodbye at station', 'said goodbye at the station', 'train platform farewell', 'parting at terminal', 'boat dock farewell', 'waving goodbye at the platform',
   ],
 };
 
@@ -844,6 +944,66 @@ const PAIRWISE_INTERACTIONS: Record<
       en: 'When outward answers go dim, turning quietly inward to core ethics and stillness steadies the entire path.',
     },
   },
+  'sym_142+sym_150': {
+    headline: {
+      vi: 'Người yêu cũ & Mối tình đầu: Nỗi nhớ về phiên bản hồn nhiên trước những vết xước',
+      en: 'Ex-Partner & First Love: Longing for Unguarded Warmth Before Old Scars',
+    },
+    analysis: {
+      vi: 'Hai hình bóng quá khứ cùng xuất hiện cho thấy tâm trí không hẳn muốn quay lại với một con người cụ thể, mà đang nhớ cảm giác yêu tin trọn vẹn, ít phòng bị. Hãy đem sự dịu dàng ấy quay về làm mới đời sống hiện tại thay vì sống ngược về kỷ niệm.',
+      en: 'Two past faces converging usually points toward missing open-hearted simplicity rather than any literal person. Carry that tenderness gently forward into today.',
+    },
+  },
+  'sym_144+sym_149': {
+    headline: {
+      vi: 'Cãi vã với cha mẹ & Bị phớt lờ: Nhu cầu vừa tự chủ vừa thực sự được lắng nghe',
+      en: 'Arguing with Parents & Feeling Unheard: Autonomy Meeting a Need to Be Seen',
+    },
+    analysis: {
+      vi: 'Cặp biểu tượng này làm nổi bật cảm giác vừa muốn khẳng định lựa chọn riêng, vừa khao khát được người thân thấu hiểu thật lòng. Sự bình tĩnh và nói thẳng 1 nhu cầu rõ ràng sẽ hiệu quả hơn cả tranh luận gay gắt lẫn im lặng chịu đựng.',
+      en: 'Tension beside invisibility reveals a dual longing: to own adult choices while still being genuinely witnessed by family. Steady, plain honesty bridges both better than shouting or shutting down.',
+    },
+  },
+  'sym_148+sym_166': {
+    headline: {
+      vi: 'Đám tang & Chia tay sân ga: Nghi thức trưởng thành để tiễn đưa một chặng đường cũ',
+      en: 'Funeral & Station Farewell: A Dignified Closing Before the Next Route',
+    },
+    analysis: {
+      vi: 'Hoàn toàn không mang điềm xui rủi — cả hai hình ảnh đều làm nhiệm vụ tâm lý tuyệt đẹp: công nhận nỗi tiếc nuối chân thật để bạn chính thức khép lại chương cũ và bước lên chuyến tàu kế tiếp với lòng nhẹ nhõm hơn.',
+      en: 'Far from any omen, both images perform healthy closure — honoring genuine grief so you can board the next stretch of life lighter and clearer.',
+    },
+  },
+  'sym_145+sym_162': {
+    headline: {
+      vi: 'Bế em bé & Gặp lại chính mình lúc nhỏ: Năng lượng tự chữa lành sâu sắc nhất',
+      en: 'Holding a Baby & Meeting Your Younger Self: Deep Self-Parenting & Renewal',
+    },
+    analysis: {
+      vi: 'Đây là tổ hợp chữa lành đặc biệt đẹp trong tâm lý học chiều sâu: bạn đã đủ trưởng thành, vững chãi để tự ôm lấy và chở che cho phần mềm yếu non nớt nhất của chính mình. Hãy giữ gìn sự dịu dàng kiên nhẫn ấy cho hành trình sắp tới.',
+      en: 'A deeply restorative motif: your steadier adult self is finally stepping in to cherish and protect the tenderest younger corner within.',
+    },
+  },
+  'sym_143+sym_153': {
+    headline: {
+      vi: 'Phản bội tình cảm & Bạn thân quay lưng: Nỗi lo rạn nứt lòng tin cần được kiểm chứng bằng thực tế',
+      en: 'Infidelity & Friend Betrayal: Heightened Trust Alarm Seeking Calm Reality Checks',
+    },
+    analysis: {
+      vi: 'Khi hai nỗi sợ bị phản bội chồng lên nhau, hệ thần kinh xã hội đang bật báo động quá mức — thường sau giai đoạn mệt mỏi hoặc nhạy cảm về giá trị bản thân. Tách rõ cảm xúc mơ và bằng chứng đời thật trước khi kết luận về bất kỳ ai.',
+      en: 'Double betrayal imagery signals an overworked social threat alarm rather than automatic waking deceit. Separate raw dream dread from steady real-world facts before acting.',
+    },
+  },
+  'sym_154+sym_165': {
+    headline: {
+      vi: 'Bữa cơm gia đình & Trò chuyện xuyên đêm: Nhu cầu kết nối chân thật, không mặt nạ',
+      en: 'Family Dinner & Late-Night Talk: Hunger for Genuine, Unguarded Belonging',
+    },
+    analysis: {
+      vi: 'Sự giao thoa giữa mâm cơm ấm áp và cuộc tâm sự thâu đêm chỉ rõ điều tâm trí bạn trân quý nhất lúc này: không phải thành tích phô trương, mà là những khoảng thời gian ngồi cạnh nhau thật sự hiện diện và thấu hiểu.',
+      en: 'Warmth at the table beside honest midnight candor reminds you what matters most now: rare, unhurried presence with people who truly know you.',
+    },
+  },
 };
 
 type PsychAxis = 'structure' | 'emotion' | 'direction' | 'pressure' | 'insight' | 'bond' | 'vitality';
@@ -982,6 +1142,31 @@ const SYMBOL_AXIS: Record<string, PsychAxis> = {
   sym_139: 'pressure',
   sym_140: 'insight',
   sym_141: 'emotion',
+  sym_142: 'bond',
+  sym_143: 'bond',
+  sym_144: 'bond',
+  sym_145: 'vitality',
+  sym_146: 'insight',
+  sym_147: 'direction',
+  sym_148: 'structure',
+  sym_149: 'emotion',
+  sym_150: 'emotion',
+  sym_151: 'vitality',
+  sym_152: 'bond',
+  sym_153: 'bond',
+  sym_154: 'bond',
+  sym_155: 'emotion',
+  sym_156: 'structure',
+  sym_157: 'vitality',
+  sym_158: 'bond',
+  sym_159: 'emotion',
+  sym_160: 'structure',
+  sym_161: 'pressure',
+  sym_162: 'insight',
+  sym_163: 'pressure',
+  sym_164: 'bond',
+  sym_165: 'insight',
+  sym_166: 'direction',
 };
 
 const AXIS_LABEL: Record<PsychAxis, BilingualText> = {
@@ -1147,6 +1332,13 @@ const STRESS_SYMBOL_IDS = new Set([
   'sym_134',
   'sym_139',
   'sym_140',
+  'sym_143',
+  'sym_144',
+  'sym_149',
+  'sym_153',
+  'sym_160',
+  'sym_161',
+  'sym_163',
 ]);
 
 const LOSS_OR_REUNION_IDS = new Set([
@@ -1157,6 +1349,12 @@ const LOSS_OR_REUNION_IDS = new Set([
   'sym_088',
   'sym_129',
   'sym_136',
+  'sym_142',
+  'sym_148',
+  'sym_150',
+  'sym_155',
+  'sym_159',
+  'sym_166',
 ]);
 
 const MINDFUL_PRACTICES: Record<MindfulPractice['id'], MindfulPractice> = {
@@ -1267,7 +1465,7 @@ function selectMindfulPractice(
 }
 
 /**
- * Scan dream title & content across all 133 symbols in DREAM_SYMBOLS.
+ * Scan dream title & content across all 158 symbols in DREAM_SYMBOLS.
  */
 export function detectSymbolsFromText(title: string, content: string): string[] {
   const combined = `${title} ${content}`.toLowerCase();
@@ -1585,8 +1783,8 @@ function buildHolisticConclusion(
         : `Plain phrasing plus ${moodBrief.en} reflects everyday memory consolidation without needing dramatic archetype imagery.`;
 
     bigPicture = {
-      vi: `Câu chuyện này mang dấu ấn trải nghiệm cá nhân rất riêng nên nằm ngoài 133 biểu tượng phổ biến trong từ điển. ${toneVi} Trong trị liệu Gestalt, chính cảm giác cơ thể và chi tiết phụ bạn nhớ rõ nhất lại giữ chìa khóa thật sự.`,
-      en: `This narrative carries personal imagery outside our 133 common symbols. ${toneEn} In Gestalt work, the bodily shift and the oddest background detail you still recall hold the real clue.`,
+      vi: `Câu chuyện này mang dấu ấn trải nghiệm cá nhân rất riêng nên nằm ngoài 158 biểu tượng phổ biến trong từ điển. ${toneVi} Trong trị liệu Gestalt, chính cảm giác cơ thể và chi tiết phụ bạn nhớ rõ nhất lại giữ chìa khóa thật sự.`,
+      en: `This narrative carries personal imagery outside our 158 common symbols. ${toneEn} In Gestalt work, the bodily shift and the oddest background detail you still recall hold the real clue.`,
     };
   }
 
