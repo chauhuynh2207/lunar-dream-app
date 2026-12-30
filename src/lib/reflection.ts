@@ -25,7 +25,7 @@ export const REFLECTION_DISCLAIMER: BilingualText = {
 };
 
 /**
- * High-precision trigger phrases for all 183 dream symbols.
+ * High-precision trigger phrases for all 208 dream symbols.
  */
 const SYMBOL_TRIGGERS: Record<string, string[]> = {
   water: ['nước', 'biển', 'đại dương', 'sóng', 'bơi', 'hồ nước', 'nước đục', 'water', 'sea', 'ocean', 'wave', 'waves', 'swim', 'swimming'],
@@ -610,6 +610,106 @@ const SYMBOL_TRIGGERS: Record<string, string[]> = {
     'dọn dẹp rác', 'dọn rác', 'đống đồ bừa bộn', 'dọn đồ bừa bộn', 'vứt rác', 'dọn dẹp đống đồ', 'quét dọn rác', 'dọn bừa bộn',
     'cleaning up clutter', 'cleaning clutter', 'cleaning up mess', 'throwing out trash', 'decluttering', 'tidying a messy room', 'garbage mess',
   ],
+  sym_192: [
+    'hoa sen nở', 'hoa sen', 'sen nở', 'đầm sen', 'hồ sen', 'sen trắng', 'sen hồng', 'búp sen', 'đóa sen',
+    'lotus blooming', 'lotus flower', 'lotus pond', 'sacred lotus', 'pink lotus', 'white lotus', 'lotus',
+  ],
+  sym_193: [
+    'đèn lồng đỏ', 'đèn lồng', 'đèn hoa đăng', 'hoa đăng', 'thả hoa đăng', 'phố đèn lồng', 'lễ hội hoa đăng', 'đèn giấy đỏ',
+    'red lanterns', 'red lantern', 'floating lights', 'floating lanterns', 'lantern festival', 'paper lanterns', 'river lanterns',
+  ],
+  sym_194: [
+    'mưa sao băng', 'sao băng', 'sao rơi', 'ngắm sao băng', 'dải sao băng', 'ước dưới sao băng',
+    'meteor shower', 'shooting stars', 'shooting star', 'falling stars', 'celestial shower',
+  ],
+  sym_195: [
+    'suối nước nóng', 'tắm suối', 'tắm suối nước nóng', 'ngâm mình nước nóng', 'suối khoáng', 'hồ nước nóng',
+    'hot spring', 'hot springs', 'onsen', 'thermal bath', 'bathing in nature', 'warm spring',
+  ],
+  sym_196: [
+    'bãi cát trắng', 'sa mạc có ốc đảo', 'ốc đảo', 'sa mạc', 'ốc đảo xanh', 'bãi biển cát trắng',
+    'sandy beach', 'desert oasis', 'oasis', 'palm oasis', 'white sand beach', 'sanctuary in desert',
+  ],
+  sym_197: [
+    'núi lửa phun trào', 'núi lửa', 'dung nham', 'nham thạch', 'phun trào núi lửa',
+    'volcanic eruption', 'volcano erupting', 'volcano', 'lava', 'magma eruption',
+  ],
+  sym_198: [
+    'sóng thần khổng lồ', 'sóng thần', 'đợt sóng thần', 'cơn sóng thần', 'nước biển dâng cao dữ dội',
+    'giant tsunami', 'tsunami', 'tidal wave', 'massive tidal wave', 'wall of water',
+  ],
+  sym_199: [
+    'rừng tre xào xạc', 'rừng tre', 'lũy tre', 'bụi tre', 'tre xanh', 'tiếng tre xào xạc', 'đường rừng tre',
+    'rustling bamboo forest', 'bamboo forest', 'bamboo grove', 'rustling bamboo', 'green bamboo',
+  ],
+  sym_200: [
+    'cây đa cổ thụ', 'cây đa', 'bến nước sân đình', 'sân đình', 'mái đình', 'gốc đa', 'cây đa đầu làng',
+    'banyan tree', 'ancient banyan', 'village courtyard', 'ancestral shade tree',
+  ],
+  sym_201: [
+    'hương trầm', 'khói nhang', 'trầm hương', 'nén nhang', 'thắp nhang', 'mùi trầm', 'khói hương',
+    'incense smoke', 'incense', 'sandalwood incense', 'burning incense', 'fragrant incense',
+  ],
+  sym_202: [
+    'tách trà nóng', 'thưởng trà', 'uống trà', 'chén trà', 'ấm trà', 'trà đạo', 'nhâm nhi trà',
+    'hot cup of tea', 'cup of tea', 'drinking tea', 'tea ceremony', 'warm tea', 'sipping tea',
+  ],
+  sym_203: [
+    'đàn cá chép bơi ngược dòng', 'cá chép bơi ngược dòng', 'cá chép vượt vũ môn', 'cá chép koi', 'cá chép', 'bơi ngược dòng',
+    'koi fish swimming upstream', 'koi swimming upstream', 'koi fish', 'carp swimming upstream', 'swimming upstream',
+  ],
+  sym_204: [
+    'chim hạc', 'hạc trắng', 'đàn hạc', 'chim phượng', 'chim thần', 'cánh hạc', 'hạc bay',
+    'white crane', 'crane bird', 'soaring crane', 'crane', 'mythical bird', 'celestial bird',
+  ],
+  sym_205: [
+    'bướm đậu trên tay', 'con bướm đậu', 'đậu trên tay', 'con bướm', 'cánh bướm', 'hồ điệp', 'hóa bướm',
+    'butterfly landing on hand', 'butterfly on my hand', 'butterfly on hand', 'delicate butterfly', 'butterfly',
+  ],
+  sym_206: [
+    'tổ ong đầy mật', 'tổ ong', 'mật ong', 'sáp ong', 'giọt mật vàng', 'ong mật',
+    'honeycomb full of honey', 'honeycomb', 'dripping honey', 'golden honey', 'beehive full of honey',
+  ],
+  sym_207: [
+    'bầu trời bình minh rực rỡ', 'bầu trời bình minh', 'bình minh rực rỡ', 'bình minh', 'ánh bình minh', 'rạng đông', 'hừng đông',
+    'vibrant dawn sky', 'dawn sky', 'golden sunrise', 'morning dawn', 'vibrant dawn',
+  ],
+  sym_208: [
+    'hoàng hôn tím', 'hoàng hôn', 'ráng chiều', 'chiều tà', 'trời tím', 'ánh hoàng hôn',
+    'purple sunset', 'violet sunset', 'violet dusk', 'twilight sunset', 'sunset',
+  ],
+  sym_209: [
+    'cơn gió mùa thu', 'gió mùa thu', 'lá vàng rơi', 'lá rụng', 'trời thu', 'mùa thu lá rơi', 'lá vàng',
+    'autumn wind', 'falling leaves', 'yellow leaves falling', 'autumn breeze', 'shedding leaves',
+  ],
+  sym_210: [
+    'băng tan', 'mùa xuân về', 'tuyết tan', 'dòng nước tan băng', 'xuân sang', 'cây đâm chồi',
+    'melting ice', 'ice thawing', 'spring arrival', 'winter ending', 'fresh thaw',
+  ],
+  sym_211: [
+    'giếng ngọc', 'nước suối trong vắt', 'suối trong vắt', 'suối trong', 'nước trong veo', 'nhìn thấy đáy', 'mạch nước ngầm',
+    'crystal clear spring water', 'crystal clear spring', 'clear spring water', 'jade well', 'pure spring water',
+  ],
+  sym_212: [
+    'cây cầu gỗ bắc qua suối', 'cầu gỗ bắc qua suối', 'cầu gỗ qua suối', 'cây cầu gỗ', 'cầu gỗ',
+    'wooden bridge over a stream', 'wooden bridge', 'footbridge over stream', 'bridge over a stream', 'rustic bridge',
+  ],
+  sym_213: [
+    'đỉnh núi phủ mây mù', 'đỉnh núi phủ mây', 'núi phủ mây mù', 'biển mây', 'đỉnh non mờ sương', 'đỉnh núi mây mù',
+    'cloud-covered mountain peak', 'cloud covered peak', 'misty mountain peak', 'mountain above clouds', 'foggy summit',
+  ],
+  sym_214: [
+    'hang đá có ánh sáng lọt vào', 'ánh sáng lọt vào hang', 'hang đá sáng', 'tia sáng cuối hang', 'cửa hang sáng', 'hang động có ánh nắng',
+    'cave with ray of light', 'cave with a ray of light', 'ray of light in cave', 'light entering a cave', 'light entering the cave', 'sunlight in cave', 'light inside a cave', 'illuminated cave',
+  ],
+  sym_215: [
+    'cánh đồng hoa hướng dương', 'hoa hướng dương', 'đồi hướng dương', 'đồng hoa vàng',
+    'field of sunflowers', 'sunflower field', 'sunflowers',
+  ],
+  sym_216: [
+    'mặt trăng máu', 'trăng máu', 'trăng đỏ', 'trăng khuyết đầu tháng', 'trăng khuyết', 'trăng lưỡi liềm',
+    'blood moon', 'red moon', 'crescent moon', 'new crescent moon', 'lunar eclipse moon',
+  ],
 };
 
 /**
@@ -1164,6 +1264,66 @@ const PAIRWISE_INTERACTIONS: Record<
       en: 'A crisp practical insight: your sharpest energy and ideas sit right beneath the messy clutter waiting to be cleared out.',
     },
   },
+  'sym_192+sym_211': {
+    headline: {
+      vi: 'Hoa sen nở & Nước suối trong vắt: Sự minh mẫn thanh khiết sau khi gạn lọc ồn ào',
+      en: 'Lotus & Clear Spring Water: Lucid Stillness After Settling the Mud',
+    },
+    analysis: {
+      vi: 'Cặp biểu tượng này phản ánh trạng thái nội tâm rất hiếm và đẹp: bạn đang nhìn thấy bản chất vấn đề rõ tận đáy mà vẫn giữ được sự bình an, không nhiễm cay đắng từ hoàn cảnh xung quanh.',
+      en: 'A rare, lucid pairing: seeing straight to the clear bottom while keeping poise unstained by surrounding noise.',
+    },
+  },
+  'sym_197+sym_198': {
+    headline: {
+      vi: 'Núi lửa phun trào & Sóng thần: Hai luồng cảm xúc nén chặt chạm ngưỡng tràn bờ',
+      en: 'Volcano & Tsunami: Stacked Tension Breaking Both Fire and Water',
+    },
+    analysis: {
+      vi: 'Khi cả lửa giận lẫn nỗi choáng ngợp xuất hiện cùng lúc, cơ thể đang báo động đỏ rằng bạn đã chịu đựng im lặng quá lâu. Ưu tiên xả áp an toàn ngay lập tức và lùi về khoảng nghỉ trước khi đối thoại lớn.',
+      en: 'Fire meeting flood signals acute emotional saturation — discharge heat safely and climb to calm recovery before making big moves.',
+    },
+  },
+  'sym_201+sym_202': {
+    headline: {
+      vi: 'Hương trầm & Tách trà nóng: Nghi thức sống chậm đưa tâm trí quay về hiện tại',
+      en: 'Incense & Hot Tea: A Quiet Ritual Calling You Back to Presence',
+    },
+    analysis: {
+      vi: 'Giấc mơ mang nét đẹp Á Đông sâu lắng: tiềm thức không cần thêm chiến thuật phức tạp nào nữa mà chỉ khao khát một khoảng nghỉ thật sự tĩnh tại, ấm áp và không vội vã.',
+      en: 'Pure contemplative ease: your mind asks for less strategy and one honest, warm sanctuary free from hurry.',
+    },
+  },
+  'sym_203+sym_212': {
+    headline: {
+      vi: 'Cá chép ngược dòng & Cây cầu gỗ: Kiên trì bền bỉ nối liền sang chặng trưởng thành mới',
+      en: 'Koi Upstream & Wooden Bridge: Steady Grit Crossing into New Ground',
+    },
+    analysis: {
+      vi: 'Sự giao thoa giữa nghị lực ngược dòng và nhịp cầu mộc khẳng định bạn đang tự tay xây lối vượt khó bền vững. Giữ nhịp đều đặn từng bước, không nóng vội mà cũng không bỏ dở giữa chừng.',
+      en: 'Resilience meets calm crossing — steady daily rhythm carries you safely past choppy current into calmer ground.',
+    },
+  },
+  'sym_209+sym_210': {
+    headline: {
+      vi: 'Lá vàng rơi & Băng tan mùa xuân: Quy luật buông điều cũ để đón sinh khí mới',
+      en: 'Falling Leaves & Melting Ice: Natural Turning from Release to Renewal',
+    },
+    analysis: {
+      vi: 'Hai mùa tưởng đối lập lại hoàn thiện nhau: chính sự can đảm thả rơi những thói quen hay nỗi buồn cũ giúp lớp băng trì trệ bên trong bắt đầu tan chảy để đón nhựa sống mới.',
+      en: 'Release unlocks thaw: letting expired leaves drop creates warmth for frozen energy to move smoothly again.',
+    },
+  },
+  'sym_213+sym_214': {
+    headline: {
+      vi: 'Đỉnh núi phủ mây & Hang đá có tia sáng: Hy vọng mở lối ngay cả khi tầm xa còn mờ sương',
+      en: 'Misty Peak & Lit Cave: Clear Breakthrough Guiding Steps Through Uncertainty',
+    },
+    analysis: {
+      vi: 'Bạn chưa cần thấy rõ toàn bộ đỉnh núi phía xa; chỉ cần đi theo đúng tia sáng khả thi đang lọt vào ngay trước mặt, từng lớp sương mờ sẽ tự động lùi lại sau mỗi bước chân.',
+      en: 'You need not see the entire summit through cloud — follow the single bright opening already lit right in front of you.',
+    },
+  },
 };
 
 type PsychAxis = 'structure' | 'emotion' | 'direction' | 'pressure' | 'insight' | 'bond' | 'vitality';
@@ -1352,6 +1512,31 @@ const SYMBOL_AXIS: Record<string, PsychAxis> = {
   sym_189: 'direction',
   sym_190: 'insight',
   sym_191: 'structure',
+  sym_192: 'insight',
+  sym_193: 'emotion',
+  sym_194: 'insight',
+  sym_195: 'vitality',
+  sym_196: 'vitality',
+  sym_197: 'pressure',
+  sym_198: 'pressure',
+  sym_199: 'structure',
+  sym_200: 'bond',
+  sym_201: 'insight',
+  sym_202: 'vitality',
+  sym_203: 'direction',
+  sym_204: 'insight',
+  sym_205: 'vitality',
+  sym_206: 'vitality',
+  sym_207: 'vitality',
+  sym_208: 'emotion',
+  sym_209: 'emotion',
+  sym_210: 'vitality',
+  sym_211: 'insight',
+  sym_212: 'direction',
+  sym_213: 'direction',
+  sym_214: 'insight',
+  sym_215: 'vitality',
+  sym_216: 'emotion',
 };
 
 const AXIS_LABEL: Record<PsychAxis, BilingualText> = {
@@ -1536,6 +1721,8 @@ const STRESS_SYMBOL_IDS = new Set([
   'sym_185',
   'sym_188',
   'sym_189',
+  'sym_197',
+  'sym_198',
 ]);
 
 const LOSS_OR_REUNION_IDS = new Set([
@@ -1556,6 +1743,10 @@ const LOSS_OR_REUNION_IDS = new Set([
   'sym_171',
   'sym_173',
   'sym_174',
+  'sym_200',
+  'sym_208',
+  'sym_209',
+  'sym_216',
 ]);
 
 const MINDFUL_PRACTICES: Record<MindfulPractice['id'], MindfulPractice> = {
@@ -1666,7 +1857,7 @@ function selectMindfulPractice(
 }
 
 /**
- * Scan dream title & content across all 183 symbols in DREAM_SYMBOLS.
+ * Scan dream title & content across all 208 symbols in DREAM_SYMBOLS.
  */
 export function detectSymbolsFromText(title: string, content: string): string[] {
   const combined = `${title} ${content}`.toLowerCase();
@@ -1984,8 +2175,8 @@ function buildHolisticConclusion(
         : `Plain phrasing plus ${moodBrief.en} reflects everyday memory consolidation without needing dramatic archetype imagery.`;
 
     bigPicture = {
-      vi: `Câu chuyện này mang dấu ấn trải nghiệm cá nhân rất riêng nên nằm ngoài 183 biểu tượng phổ biến trong từ điển. ${toneVi} Trong trị liệu Gestalt, chính cảm giác cơ thể và chi tiết phụ bạn nhớ rõ nhất lại giữ chìa khóa thật sự.`,
-      en: `This narrative carries personal imagery outside our 183 common symbols. ${toneEn} In Gestalt work, the bodily shift and the oddest background detail you still recall hold the real clue.`,
+      vi: `Câu chuyện này mang dấu ấn trải nghiệm cá nhân rất riêng nên nằm ngoài 208 biểu tượng phổ biến trong từ điển. ${toneVi} Trong trị liệu Gestalt, chính cảm giác cơ thể và chi tiết phụ bạn nhớ rõ nhất lại giữ chìa khóa thật sự.`,
+      en: `This narrative carries personal imagery outside our 208 common symbols. ${toneEn} In Gestalt work, the bodily shift and the oddest background detail you still recall hold the real clue.`,
     };
   }
 
