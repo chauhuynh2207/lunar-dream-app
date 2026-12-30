@@ -2,6 +2,7 @@ import React, {useMemo, useState} from 'react';
 import {Compass, Heart, Leaf, PenLine, Search, Users, X} from 'lucide-react';
 import {DREAM_SYMBOLS} from '../data/symbols';
 import {CATEGORY_LABELS, UI_COPY, normalizeText} from '../lib/i18n';
+import {recordSymbolDetailOpened} from '../lib/adManager';
 import type {DreamSymbol, Lang, SymbolCategory} from '../types';
 import {MysticForestSvg} from './IllustratedBackgrounds';
 
@@ -10,6 +11,7 @@ interface SymbolsViewProps {
   initialOpenSymbolId: string | null;
   onClearInitialSymbol: () => void;
   onJournalWithSymbol: (symbolId: string) => void;
+  onSymbolDetailClosed?: () => void;
 }
 
 const CATEGORIES: Array<'all' | SymbolCategory> = [
@@ -34,6 +36,7 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
   initialOpenSymbolId,
   onClearInitialSymbol,
   onJournalWithSymbol,
+  onSymbolDetailClosed,
 }) => {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<'all' | SymbolCategory>('all');
@@ -42,10 +45,23 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
     return DREAM_SYMBOLS.find((s) => s.id === initialOpenSymbolId) ?? null;
   });
 
+  const handleOpenSymbolDetail = (sym: DreamSymbol) => {
+    setSelectedSymbol(sym);
+    recordSymbolDetailOpened();
+  };
+
+  const handleCloseSymbolDetail = () => {
+    setSelectedSymbol(null);
+    onSymbolDetailClosed?.();
+  };
+
   React.useEffect(() => {
     if (initialOpenSymbolId) {
       const found = DREAM_SYMBOLS.find((s) => s.id === initialOpenSymbolId);
-      if (found) setSelectedSymbol(found);
+      if (found) {
+        setSelectedSymbol(found);
+        recordSymbolDetailOpened();
+      }
       onClearInitialSymbol();
     }
   }, [initialOpenSymbolId, onClearInitialSymbol]);
@@ -137,7 +153,7 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
               <button
                 key={sym.id}
                 type="button"
-                onClick={() => setSelectedSymbol(sym)}
+                onClick={() => handleOpenSymbolDetail(sym)}
                 className="group flex min-h-[122px] flex-col items-start rounded-2xl border border-white/10 bg-[#0B0F1D]/70 p-3.5 text-left backdrop-blur-md transition-all hover:border-[#EAB308]/45 hover:bg-[#0B0F1D]/82 active:scale-[0.99] cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.3)]"
               >
                 <span className="text-[10px] font-medium text-slate-400">
@@ -163,7 +179,7 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
           aria-modal="true"
           aria-labelledby="symbol-sheet-title"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedSymbol(null);
+            if (e.target === e.currentTarget) handleCloseSymbolDetail();
           }}
         >
           {/* Full-screen Mystic Midnight Forest SVG behind the detail sheet */}
@@ -189,7 +205,7 @@ export const SymbolsView: React.FC<SymbolsViewProps> = ({
               </div>
               <button
                 type="button"
-                onClick={() => setSelectedSymbol(null)}
+                onClick={handleCloseSymbolDetail}
                 aria-label={UI_COPY.today.closeBtn[lang]}
                 className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#0B0F1D]/60 text-slate-200 hover:text-white cursor-pointer"
               >

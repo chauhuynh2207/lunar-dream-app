@@ -1,5 +1,6 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {BookOpen, CalendarDays, Moon} from 'lucide-react';
+import {AdPreviewOverlay} from './components/AdPreviewOverlay';
 import {CalendarView} from './components/CalendarView';
 import {DreamDetailSheet} from './components/DreamDetailSheet';
 import {DreamEntrySheet} from './components/DreamEntrySheet';
@@ -9,6 +10,13 @@ import {OfflineBanner} from './components/OfflineBanner';
 import {PWAInstallButton} from './components/PWAInstallButton';
 import {SymbolsView} from './components/SymbolsView';
 import {TodayView} from './components/TodayView';
+import {
+  handleAppLaunchAd,
+  maybeShowInterstitialAfterSave,
+  maybeShowInterstitialAfterSymbolClose,
+  registerAdPreviewPresenter,
+  type PreviewAdRequest,
+} from './lib/adManager';
 import {UI_COPY} from './lib/i18n';
 import {getTodayIso} from './lib/lunar';
 import {
@@ -36,6 +44,26 @@ export default function App() {
   const [openSymbolId, setOpenSymbolId] = useState<string | null>(null);
   const [seedSymbolIds, setSeedSymbolIds] = useState<string[]>([]);
   const [toast, setToast] = useState<string | null>(null);
+  const [adPreviewRequest, setAdPreviewRequest] = useState<PreviewAdRequest | null>(null);
+  const busyRef = useRef(false);
+  const appOpenCheckedRef = useRef(false);
+
+  useEffect(() => {
+    busyRef.current = entrySheetOpen || archiveSheetOpen || Boolean(selectedEntry);
+  }, [entrySheetOpen, archiveSheetOpen, selectedEntry]);
+
+  useEffect(() => {
+    registerAdPreviewPresenter((req) => {
+      setAdPreviewRequest(req);
+    });
+    if (!appOpenCheckedRef.current) {
+      appOpenCheckedRef.current = true;
+      void handleAppLaunchAd(() => busyRef.current);
+    }
+    return () => {
+      registerAdPreviewPresenter(null);
+    };
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -79,6 +107,10 @@ export default function App() {
     setSelectedEntry(null);
     setActiveTab('today');
     showToast(UI_COPY.today.savedToast[lang]);
+    // Trigger interstitial only AFTER confirming save and closing reflection view
+    window.setTimeout(() => {
+      void maybeShowInterstitialAfterSave(() => busyRef.current);
+    }, 350);
   };
 
   const handleOpenExistingEntry = (entry: DreamEntry) => {
@@ -252,6 +284,11 @@ export default function App() {
               initialOpenSymbolId={openSymbolId}
               onClearInitialSymbol={() => setOpenSymbolId(null)}
               onJournalWithSymbol={handleJournalWithSymbol}
+              onSymbolDetailClosed={() => {
+                window.setTimeout(() => {
+                  void maybeShowInterstitialAfterSymbolClose(() => busyRef.current);
+                }, 180);
+              }}
             />
           )}
 
@@ -346,6 +383,13 @@ export default function App() {
             {toast}
           </div>
         )}
+
+        {/* Fullscreen Web Preview Overlay for AdMob (never appears natively) */}
+        <AdPreviewOverlay
+          request={adPreviewRequest}
+          lang={lang}
+          onDismiss={() => setAdPreviewRequest(null)}
+        />
       </div>
     </div>
   );
