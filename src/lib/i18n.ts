@@ -202,8 +202,8 @@ export const UI_COPY = {
   symbols: {
     heading: {vi: 'Từ điển Biểu tượng Tâm lý', en: 'Mindful Symbol Dictionary'},
     subtitle: {
-      vi: '83 hình ảnh phổ biến được phân tích chuyên sâu theo 4 khía cạnh tâm lý học chiều sâu.',
-      en: '83 common dream motifs analyzed across 4 depth-psychology aspects.',
+      vi: '108 hình ảnh phổ biến được phân tích chuyên sâu theo 4 khía cạnh tâm lý học chiều sâu.',
+      en: '108 common dream motifs analyzed across 4 depth-psychology aspects.',
     },
     searchPlaceholder: {
       vi: 'Tìm biểu tượng (vd: rụng răng, rắn, rượt đuổi, thi cử…)',
@@ -301,6 +301,7 @@ export const CATEGORY_LABELS: Record<SymbolCategory, {vi: string; en: string}> =
   objects: {vi: 'Vật phẩm', en: 'Objects'},
   sensations: {vi: 'Cảm giác', en: 'Sensations'},
   people: {vi: 'Con người & Xã hội', en: 'People & Social'},
+  wildlife: {vi: 'Động vật & Hiện tượng', en: 'Animals & Phenomena'},
 };
 
 const SOLAR_MONTHS_EN = [

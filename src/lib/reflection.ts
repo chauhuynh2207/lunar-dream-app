@@ -25,7 +25,7 @@ export const REFLECTION_DISCLAIMER: BilingualText = {
 };
 
 /**
- * High-precision trigger phrases for all 83 dream symbols.
+ * High-precision trigger phrases for all 108 dream symbols.
  */
 const SYMBOL_TRIGGERS: Record<string, string[]> = {
   water: ['nước', 'biển', 'đại dương', 'sóng', 'bơi', 'hồ nước', 'nước đục', 'water', 'sea', 'ocean', 'wave', 'waves', 'swim', 'swimming'],
@@ -209,6 +209,106 @@ const SYMBOL_TRIGGERS: Record<string, string[]> = {
   sym_091: [
     'ăn uống', 'bữa tiệc', 'tiệc tùng', 'ăn ngon', 'bàn tiệc', 'ăn cơm cùng nhau', 'cỗ bàn', 'no nê', 'đói khát', 'ăn một mình',
     'eating', 'feast', 'feasting', 'banquet', 'party', 'meal', 'dinner table', 'sharing food', 'dining',
+  ],
+  sym_092: [
+    'con chó', 'chó đuổi', 'chó quấn quýt', 'chó sủa', 'chó cắn', 'cún con', 'chú chó', 'chó trung thành', 'đàn chó', 'chó',
+    'dog', 'dogs', 'puppy', 'barking dog', 'chased by dog', 'dog bite', 'loyal dog', 'barking',
+  ],
+  sym_093: [
+    'con mèo', 'mèo con', 'mèo đen', 'mèo trắng', 'mèo kêu', 'mèo cào', 'đàn mèo', 'mèo',
+    'cat', 'cats', 'kitten', 'black cat', 'white cat', 'purring cat', 'cat scratch',
+  ],
+  sym_094: [
+    'con hổ', 'cọp', 'sư tử', 'thú dữ', 'dã thú', 'hổ đuổi', 'hổ gầm', 'mãnh thú', 'thú rừng', 'hổ', 'báo dữ', 'gấu dữ',
+    'tiger', 'lion', 'wild beast', 'wild animal', 'panther', 'bear', 'predator', 'roaring tiger',
+  ],
+  sym_095: [
+    'con voi', 'đàn voi', 'voi trắng', 'ngà voi', 'cưỡi voi', 'voi to lớn', 'voi',
+    'elephant', 'elephants', 'herd of elephants', 'white elephant', 'ivory',
+  ],
+  sym_096: [
+    'con ngựa', 'cưỡi ngựa', 'ngựa chạy', 'ngựa trắng', 'ngựa đen', 'đàn ngựa', 'phi nước đại', 'ngựa hoang', 'ngựa',
+    'horse', 'horses', 'riding a horse', 'galloping', 'white horse', 'black horse', 'wild horse',
+  ],
+  sym_097: [
+    'con trâu', 'con bò', 'đàn trâu', 'đàn bò', 'trâu cày', 'bò húc', 'trâu vàng', 'trâu', 'bò',
+    'buffalo', 'water buffalo', 'ox', 'cow', 'bull', 'herd of cattle', 'plowing',
+  ],
+  sym_098: [
+    'con nhện', 'mạng nhện', 'tơ nhện', 'giăng tơ', 'nhện bò', 'dính mạng nhện', 'nhện lớn', 'nhện',
+    'spider', 'spiders', 'spiderweb', 'cobweb', 'web', 'tangled in web', 'weaving web',
+  ],
+  sym_099: [
+    'con kiến', 'đàn kiến', 'con ong', 'đàn ong', 'tổ ong', 'ong đốt', 'bầy kiến', 'kiến', 'ong',
+    'ant', 'ants', 'bee', 'bees', 'beehive', 'swarm', 'honeybee', 'bee sting',
+  ],
+  sym_100: [
+    'con chuột', 'chuột cống', 'chuột nhắt', 'đàn chuột', 'chuột cắn', 'chuột chạy', 'bẫy chuột', 'chuột',
+    'mouse', 'mice', 'rat', 'rats', 'rodent', 'mouse bite', 'rats running',
+  ],
+  sym_101: [
+    'con rùa', 'rùa biển', 'ba ba', 'mai rùa', 'rùa bò', 'rùa lớn', 'rùa',
+    'turtle', 'tortoise', 'sea turtle', 'turtle shell',
+  ],
+  sym_102: [
+    'con rồng', 'phượng hoàng', 'chim phượng', 'rồng bay', 'rồng phun lửa', 'linh vật', 'rồng',
+    'dragon', 'phoenix', 'mythical bird', 'flying dragon', 'rising from ashes',
+  ],
+  sym_103: [
+    'con dơi', 'con cú', 'cú mèo', 'cú đêm', 'chim cú', 'đàn dơi', 'dơi',
+    'bat', 'bats', 'owl', 'owls', 'night vision', 'nocturnal bird',
+  ],
+  sym_104: [
+    'giếng nước sâu', 'giếng nước', 'cái giếng', 'múc nước', 'giếng cạn', 'rơi xuống giếng', 'đáy giếng', 'giếng trong',
+    'deep well', 'water well', 'well', 'drawing water', 'dry well', 'falling down a well',
+  ],
+  sym_105: [
+    'thác nước đổ', 'thác nước', 'dòng thác', 'đứng dưới thác', 'thác lớn', 'thác dữ', 'suối thác',
+    'waterfall', 'cascade', 'falling water', 'under a waterfall', 'rushing stream',
+  ],
+  sym_106: [
+    'bùn lầy', 'đầm lầy', 'lún bùn', 'sình lầy', 'lầy lội', 'chân dính bùn', 'vũng bùn', 'sa lầy', 'mắc kẹt bùn',
+    'mud', 'swamp', 'quicksand', 'bog', 'muddy', 'stuck in mud', 'sinking in swamp', 'marsh',
+  ],
+  sym_107: [
+    'động đất', 'mặt đất rung chuyển', 'rung lắc', 'nhà rung', 'nứt đất', 'dư chấn', 'chấn động',
+    'earthquake', 'quake', 'ground shaking', 'tremor', 'earth trembling', 'seismic',
+  ],
+  sym_108: [
+    'sấm sét', 'bão tố', 'giông bão', 'tia chớp', 'sét đánh', 'mưa bão', 'sấm chớp', 'bão lớn', 'giông lốc',
+    'thunderstorm', 'lightning', 'thunder', 'heavy storm', 'tempest', 'raging storm', 'storm',
+  ],
+  sym_109: [
+    'cầu vồng', 'bảy sắc', 'cầu vồng đôi', 'ánh cầu vồng', 'vòm cầu vồng',
+    'rainbow', 'rainbows', 'double rainbow', 'after the rain',
+  ],
+  sym_110: [
+    'nhật thực', 'nguyệt thực', 'mặt trời bị che', 'mặt trăng bị che', 'trăng máu', 'vòng tròn lửa',
+    'eclipse', 'solar eclipse', 'lunar eclipse', 'blood moon', 'darkened sun',
+  ],
+  sym_111: [
+    'sa mạc khô cằn', 'sa mạc', 'cát nóng', 'hoang mạc', 'nắng gắt', 'ốc đảo', 'cồn cát', 'đi giữa sa mạc',
+    'desert', 'arid wasteland', 'sand dunes', 'oasis', 'barren land', 'scorching desert',
+  ],
+  sym_112: [
+    'hang động tối', 'hang động', 'hang tối', 'động sâu', 'hang đá', 'vào hang', 'mắc kẹt trong hang', 'hang núi', 'lối ra hang',
+    'dark cave', 'cave', 'cavern', 'underground tunnel', 'entering a cave', 'trapped in cave',
+  ],
+  sym_113: [
+    'hòn đảo cô lập', 'hòn đảo', 'đảo hoang', 'đảo cô lập', 'mắc kẹt trên đảo', 'một mình trên đảo', 'đảo nhỏ', 'đảo',
+    'island', 'deserted island', 'isolated island', 'stranded on island', 'lone island',
+  ],
+  sym_114: [
+    'bầu trời đêm đầy mây đen', 'mây đen', 'mây mù', 'trời tối sầm', 'trời âm u', 'mây vần vũ', 'bầu trời giông', 'mây phủ kín',
+    'overcast sky', 'dark clouds', 'stormy sky', 'night clouds', 'heavy clouds', 'gloomy sky', 'brooding sky',
+  ],
+  sym_115: [
+    'cánh đồng lúa', 'đồng lúa', 'ruộng lúa', 'mùa màng', 'gặt lúa', 'lúa chín', 'đồng xanh', 'bội thu', 'nông trại',
+    'rice field', 'harvest', 'crop', 'golden field', 'paddy field', 'reaping', 'farmland',
+  ],
+  sym_116: [
+    'ngọn gió lớn', 'gió lớn', 'lốc xoáy', 'bão gió', 'gió cuốn', 'cơn lốc', 'vòi rồng', 'gió mạnh', 'gió thổi bay',
+    'strong wind', 'tornado', 'whirlwind', 'cyclone', 'gale', 'windstorm', 'swept away', 'fierce wind',
   ],
 };
 
@@ -652,6 +752,31 @@ const SYMBOL_AXIS: Record<string, PsychAxis> = {
   sym_089: 'vitality',
   sym_090: 'pressure',
   sym_091: 'vitality',
+  sym_092: 'bond',
+  sym_093: 'insight',
+  sym_094: 'pressure',
+  sym_095: 'structure',
+  sym_096: 'direction',
+  sym_097: 'structure',
+  sym_098: 'structure',
+  sym_099: 'pressure',
+  sym_100: 'pressure',
+  sym_101: 'structure',
+  sym_102: 'vitality',
+  sym_103: 'insight',
+  sym_104: 'emotion',
+  sym_105: 'emotion',
+  sym_106: 'pressure',
+  sym_107: 'pressure',
+  sym_108: 'pressure',
+  sym_109: 'vitality',
+  sym_110: 'insight',
+  sym_111: 'emotion',
+  sym_112: 'insight',
+  sym_113: 'bond',
+  sym_114: 'emotion',
+  sym_115: 'vitality',
+  sym_116: 'pressure',
 };
 
 const AXIS_LABEL: Record<PsychAxis, BilingualText> = {
@@ -804,6 +929,12 @@ const STRESS_SYMBOL_IDS = new Set([
   'sym_086',
   'sym_087',
   'sym_090',
+  'sym_094',
+  'sym_100',
+  'sym_106',
+  'sym_107',
+  'sym_108',
+  'sym_116',
 ]);
 
 const LOSS_OR_REUNION_IDS = new Set(['sym_062', 'sym_065', 'sym_072', 'sym_085', 'sym_088']);
@@ -916,7 +1047,7 @@ function selectMindfulPractice(
 }
 
 /**
- * Scan dream title & content across all 83 symbols in DREAM_SYMBOLS.
+ * Scan dream title & content across all 108 symbols in DREAM_SYMBOLS.
  */
 export function detectSymbolsFromText(title: string, content: string): string[] {
   const combined = `${title} ${content}`.toLowerCase();
@@ -1234,8 +1365,8 @@ function buildHolisticConclusion(
         : `Plain phrasing plus ${moodBrief.en} reflects everyday memory consolidation without needing dramatic archetype imagery.`;
 
     bigPicture = {
-      vi: `Câu chuyện này mang dấu ấn trải nghiệm cá nhân rất riêng nên nằm ngoài 83 biểu tượng phổ biến trong từ điển. ${toneVi} Trong trị liệu Gestalt, chính cảm giác cơ thể và chi tiết phụ bạn nhớ rõ nhất lại giữ chìa khóa thật sự.`,
-      en: `This narrative carries personal imagery outside our 83 common symbols. ${toneEn} In Gestalt work, the bodily shift and the oddest background detail you still recall hold the real clue.`,
+      vi: `Câu chuyện này mang dấu ấn trải nghiệm cá nhân rất riêng nên nằm ngoài 108 biểu tượng phổ biến trong từ điển. ${toneVi} Trong trị liệu Gestalt, chính cảm giác cơ thể và chi tiết phụ bạn nhớ rõ nhất lại giữ chìa khóa thật sự.`,
+      en: `This narrative carries personal imagery outside our 108 common symbols. ${toneEn} In Gestalt work, the bodily shift and the oddest background detail you still recall hold the real clue.`,
     };
   }
 

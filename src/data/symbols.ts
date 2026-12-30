@@ -6,6 +6,7 @@ import {SYMBOLS_GROUP_4} from './symbols/group4';
 import {SYMBOLS_GROUP_5} from './symbols/group5';
 import {SYMBOLS_GROUP_6} from './symbols/group6';
 import {SYMBOLS_GROUP_7} from './symbols/group7';
+import {SYMBOLS_GROUP_8} from './symbols/group8';
 
 export const DREAM_SYMBOLS: DreamSymbol[] = [
   ...SYMBOLS_GROUP_1,
@@ -15,4 +16,5 @@ export const DREAM_SYMBOLS: DreamSymbol[] = [
   ...SYMBOLS_GROUP_5,
   ...SYMBOLS_GROUP_6,
   ...SYMBOLS_GROUP_7,
+  ...SYMBOLS_GROUP_8,
 ];

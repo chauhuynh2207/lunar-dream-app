@@ -9,7 +9,8 @@ export type SymbolCategory =
   | 'architecture'
   | 'objects'
   | 'sensations'
-  | 'people';
+  | 'people'
+  | 'wildlife';
 
 export interface BilingualText {
   vi: string;
