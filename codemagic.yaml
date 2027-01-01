@@ -6,12 +6,10 @@ workflows:
     integrations:
       app_store_connect: AppStoreConnectKey
     environment:
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.chauhuynh.lunardream
       vars:
         XCODE_WORKSPACE: "ios/App/App.xcworkspace"
         XCODE_SCHEME: "App"
+        BUNDLE_ID: "com.chauhuynh.lunardream"
         APP_STORE_APPLE_ID: 6854877708
       node: latest
       xcode: latest
@@ -20,7 +18,7 @@ workflows:
       - name: Fetch or create signing files from Apple
         script: |
           keychain initialize
-          app-store-connect fetch-signing-files "com.chauhuynh.lunardream" \
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
             --type IOS_APP_STORE \
             --create
           keychain add-certificates
