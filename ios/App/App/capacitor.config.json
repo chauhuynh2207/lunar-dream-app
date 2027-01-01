@@ -1,7 +1,10 @@
 {
 	"appId": "com.chauhuynh.lunardream",
-	"appName": "Lịch và Sổ tay giấc mơ",
+	"appName": "Lich & Giac mo",
 	"webDir": "dist",
+	"ios": {
+		"contentInset": "always"
+	},
 	"packageClassList": [
 		"AdMobPlugin"
 	]
