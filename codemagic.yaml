@@ -7,7 +7,6 @@ workflows:
       app_store_connect: AppStoreConnectKey
     environment:
       vars:
-        XCODE_WORKSPACE: "ios/App/App.xcworkspace"
         XCODE_SCHEME: "App"
         BUNDLE_ID: "com.chauhuynh.lunardream"
         APP_STORE_APPLE_ID: 6854877708
@@ -43,9 +42,15 @@ workflows:
           agvtool new-version -all $(($LATEST_BUILD_NUMBER + 1))
       - name: Build ipa for distribution
         script: |
-          xcode-project build-ipa \
-            --workspace "$CM_BUILD_DIR/$XCODE_WORKSPACE" \
-            --scheme "$XCODE_SCHEME"
+          if [ -d "$CM_BUILD_DIR/ios/App/App.xcworkspace" ]; then
+            xcode-project build-ipa \
+              --workspace "$CM_BUILD_DIR/ios/App/App.xcworkspace" \
+              --scheme "$XCODE_SCHEME"
+          else
+            xcode-project build-ipa \
+              --project "$CM_BUILD_DIR/ios/App/App.xcodeproj" \
+              --scheme "$XCODE_SCHEME"
+          fi
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
